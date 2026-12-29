@@ -141,4 +141,7 @@ Crie uma pasta como a `csharp/`, com os mesmos arquivos. Em `base/realce.py`, en
 conferir os exemplos, o `conferir.py` sabe rodar Python, C#, Java, C++, Go, COBOL, Rust, C, Bash, SQL, JavaScript,
 TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly e Regex: outra linguagem precisa do seu próprio jeito.
 
-As letras são livres (SIL OFL): a licença está em `base/letras/OFL.txt`.
+## Licença
+
+[MIT](LICENSE), como os cursos. Pode copiar, imprimir, mudar e distribuir, mantendo o aviso de licença. As letras têm outra
+licença, também livre, a SIL OFL: está em `base/letras/OFL.txt`.
