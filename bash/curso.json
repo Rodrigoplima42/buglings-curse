@@ -1,0 +1,13 @@
+{
+  "linguagem": "Bash",
+  "curso": "bashlings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/bashlings",
+  "subtitulo": "A teoria dos 100 exercícios do bashlings, com desenhos",
+  "versao": "Os exemplos foram conferidos no Bash 5.3, no Linux. O curso pede o Bash 5 ou mais novo.",
+  "pdf": "apostila-bash.pdf",
+  "exemplos": "O que vem depois do `#`, em verde, é o que aparece na tela, ao lado do comando ou logo abaixo. O `erro:` marca a saída de erros, e `(nada)`, um comando que não mostra nada. Cada seção começa em uma pasta vazia, e um bloco que começa com `# nome.sh` é um arquivo.",
+  "exemplo": "echo \"Oi!\"                 # Oi!\ncat nada.txt               # erro: cat: nada.txt: No such file or directory\nmkdir lago                 # (nada)",
+  "marca": "A tartaruga de pernas para o ar"
+}

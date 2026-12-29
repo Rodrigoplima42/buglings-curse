@@ -1,0 +1,13 @@
+{
+  "linguagem": "JavaScript",
+  "curso": "jslings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/jslings",
+  "subtitulo": "A teoria dos 100 exercícios do jslings, com desenhos",
+  "versao": "Os exemplos foram conferidos no Node 26.13. O curso pede o Node 22 ou mais novo.",
+  "pdf": "apostila-javascript.pdf",
+  "exemplos": "O que vem depois do `//`, em verde, é o resultado da linha: quanto ela vale ou o que aparece na tela. O nome de um erro, como `TypeError`, marca a linha que derruba o programa. Só o `SyntaxError` nem deixa ele começar.",
+  "exemplo": "2 + 2                   // 4\nconsole.log(\"Oi\");      // Oi\nnull.nome               // TypeError",
+  "marca": "A vespa"
+}

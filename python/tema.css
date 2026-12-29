@@ -1,0 +1,10 @@
+/* As cores saem do logo do snakelings: a gema do fundo, o verde da cobra e a casca do ovo. */
+:root {
+  --faixa: #ffcb3d; --sobre-faixa: #7a5200; --marcador: #de9f14;
+  --numero: #36934f; --codigo: #26703a;
+  --papel: #fff9ee; --papel-escuro: #e4d8c2;
+  --palavra: #b02a33; --texto: #8a5a00; --classe: #2c62be; --resultado: #2b7a45;
+}
+
+/* O número da seção fica em uma gema. */
+.secao h2 > i { background: var(--faixa); border: 0.7mm solid var(--marcador); border-radius: 50% / 58% 58% 42% 42%; }

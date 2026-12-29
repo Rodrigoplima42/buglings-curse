@@ -1,0 +1,13 @@
+{
+  "linguagem": "C",
+  "curso": "c_lings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/c_lings",
+  "subtitulo": "A teoria dos 100 exercícios do c_lings, com desenhos",
+  "versao": "Os exemplos foram conferidos no gcc 16, com C17. O curso pede o gcc 13 ou mais novo.",
+  "pdf": "apostila-c.pdf",
+  "exemplos": "O que vem depois do `//`, em verde, é o resultado da linha. Uma linha sem `;` é uma expressão, e mostra quanto ela vale. O recado `não compila` marca o que o compilador recusa, `o gcc avisa`, o que ele aceita com um aviso, e `indefinido`, o que compila e não tem resultado certo.",
+  "exemplo": "2 + 2   // 4\nprintf(\"Oi\");   // Oi\nint idade[2] = 20;   // não compila",
+  "marca": "O meteoro"
+}

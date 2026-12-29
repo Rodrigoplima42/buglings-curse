@@ -1,0 +1,13 @@
+{
+  "linguagem": "Python",
+  "curso": "snakelings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/snakelings",
+  "subtitulo": "A teoria dos 100 exercícios do snakelings, com desenhos",
+  "versao": "Os exemplos foram conferidos no Python 3.15. O curso pede o 3.12 ou mais novo.",
+  "pdf": "apostila-python.pdf",
+  "exemplos": "O que vem depois do `#`, em verde, é o resultado da linha. Quando o código mostra várias linhas na tela, elas aparecem no fim.",
+  "exemplo": "2 + 2   # 4\nprint(\"Oi\")   # Oi",
+  "marca": "O ovo quebrado"
+}

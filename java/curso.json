@@ -1,0 +1,13 @@
+{
+  "linguagem": "Java",
+  "curso": "javalings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/javalings",
+  "subtitulo": "A teoria dos 100 exercícios do javalings, com desenhos",
+  "versao": "Os exemplos foram conferidos no Java 25. O curso pede o JDK 25 ou mais novo.",
+  "pdf": "apostila-java.pdf",
+  "exemplos": "O que vem depois do `//`, em verde, é o resultado da linha. Uma linha sem `;` é uma expressão, e mostra quanto ela vale. O recado `não compila` marca o que o compilador recusa.",
+  "exemplo": "2 + 2   // 4\nIO.println(\"Oi\");   // Oi\nint idade = \"vinte\";   // não compila",
+  "marca": "A xícara virada"
+}

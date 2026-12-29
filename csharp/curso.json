@@ -1,0 +1,13 @@
+{
+  "linguagem": "C#",
+  "curso": "sharplings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/sharplings",
+  "subtitulo": "A teoria dos 100 exercícios do sharplings, com desenhos",
+  "versao": "Os exemplos foram conferidos no .NET 10, com o C# 14. O curso pede o SDK do .NET 10 ou mais novo.",
+  "pdf": "apostila-csharp.pdf",
+  "exemplos": "O que vem depois do `//`, em verde, é o resultado da linha. Uma linha sem `;` é uma expressão, e mostra quanto ela vale. O recado `não compila` marca o que o compilador recusa.",
+  "exemplo": "2 + 2   // 4\nConsole.WriteLine(\"Oi\");   // Oi\nint idade = \"vinte\";   // não compila",
+  "marca": "A espinha de peixe"
+}

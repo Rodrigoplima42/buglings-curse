@@ -1,0 +1,56 @@
+/* As cores saem do logo do regexlings: o verde do fundo e o preto e branco da zebra. */
+:root {
+  --faixa: #1f8f63; --sobre-faixa: #ffe9a8; --marcador: #1f8f63;
+  --numero: #146546; --codigo: #146546;
+  --papel: #f8faf8; --papel-escuro: #d6ddd8;
+  --palavra: #66429c; --texto: #a94a12; --classe: #22638f; --resultado: #146546;
+}
+
+/* Sobre o verde, o título do capítulo só se lê em branco. */
+.abertura h1 { color: #fff; }
+
+/* No padrão, cada papel tem a cor que tem nos desenhos. No texto, o que foi achado ganha um fundo. */
+pre .xk { color: var(--grafite); }
+pre .xp { font-weight: 700; }
+pre .xe { color: #22638f; }
+pre .xv { color: #a94a12; }
+pre .xs { color: #66429c; }
+pre .xu { color: #a32a58; }
+pre .xb { color: #8a6508; }
+pre .xa { background: #a9dcc4; border-radius: 0.8mm; box-shadow: 0 0 0 0.25mm #a9dcc4; }
+pre .xa + .xa { margin-left: 0.7mm; }
+pre .xn { color: var(--erro); }
+
+/* Os exemplos que não são de Python dizem de onde são. */
+pre[data-lingua] { padding-top: 4.4mm; }
+pre[data-lingua]::before {
+  content: attr(data-lingua); float: right; margin: -4.4mm 0 0; padding: 0 2mm; border-radius: 0 0 1.6mm 1.6mm;
+  background: #e3e6ec; color: #3d4657; font: 700 7.5pt/4mm Nunito; letter-spacing: 0.02em;
+}
+pre[data-lingua="JavaScript"]::before { background: #fff0c2; color: #7d5607; }
+pre + pre { margin-top: 2.4mm; }
+
+/* O número da seção fica na placa que a zebra segura. */
+.secao h2 { min-height: 18.4mm; padding-top: 1mm; margin-bottom: 0.8mm; } /* a cabeça precisa caber no título, senão a quebra de página a corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 17.6mm; top: 0.6mm; padding-top: 8.8mm; font-size: 13.5pt; color: #1c2733; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 14.5mm; height: 17.6mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 176'%3E%3Cg transform='translate(72.5 57) scale(0.68)'%3E%3Cg transform='translate(-120 -92) scale(1)'%3E%3Cpath d='M96 52 C92 30 100 16 108 22 C109 12 119 10 121 19 C127 10 136 13 134 23 C143 18 150 32 144 52 Z' fill='%232A2F38' stroke='%23171A20' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M112 24 V40 M127 24 V40' fill='none' stroke='%23F7F7F4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M82 66 C62 62 50 46 50 28 C68 28 86 38 94 54 Z' fill='%23F7F7F4' stroke='%232A2F38' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M79 58 C68 54 61 46 58 37 C68 39 78 45 85 53 Z' fill='%23F2B7B0'/%3E%3Cpath d='M50 28 C58 28 64 29 70 32 C66 36 60 40 54 42 C51 38 50 33 50 28 Z' fill='%232A2F38'/%3E%3Cg transform='translate(240 0) scale(-1 1)'%3E%3Cpath d='M82 66 C62 62 50 46 50 28 C68 28 86 38 94 54 Z' fill='%23F7F7F4' stroke='%232A2F38' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M79 58 C68 54 61 46 58 37 C68 39 78 45 85 53 Z' fill='%23F2B7B0'/%3E%3Cpath d='M50 28 C58 28 64 29 70 32 C66 36 60 40 54 42 C51 38 50 33 50 28 Z' fill='%232A2F38'/%3E%3C/g%3E%3Cpath d='M120 44 C154 44 170 66 170 92 C170 108 164 116 164 130 C164 154 146 168 120 168 C94 168 76 154 76 130 C76 116 70 108 70 92 C70 66 86 44 120 44 Z' fill='%23F7F7F4' stroke='%232A2F38' stroke-width='3'/%3E%3Cpath d='M71 84 C78 84 83 81 86 76 C81 74 77 72 75 69 C72 74 71 79 71 84 Z M71 101 C78 103 84 102 88 98 C82 96 76 93 71 92 Z M77 118 C83 118 88 115 91 110 C85 110 79 109 74 107 C75 111 76 115 77 118 Z M100 48 C102 58 107 66 114 71 C114 62 112 53 109 45 C106 46 103 47 100 48 Z' fill='%232A2F38'/%3E%3Cg transform='translate(240 0) scale(-1 1)'%3E%3Cpath d='M71 84 C78 84 83 81 86 76 C81 74 77 72 75 69 C72 74 71 79 71 84 Z M71 101 C78 103 84 102 88 98 C82 96 76 93 71 92 Z M77 118 C83 118 88 115 91 110 C85 110 79 109 74 107 C75 111 76 115 77 118 Z M100 48 C102 58 107 66 114 71 C114 62 112 53 109 45 C106 46 103 47 100 48 Z' fill='%232A2F38'/%3E%3C/g%3E%3Cpath d='M120 62 C124 70 124 80 120 90 C116 80 116 70 120 62 Z' fill='%232A2F38'/%3E%3Cpath d='M120 98 C147 98 162 109 162 124 C162 142 145 152 120 152 C95 152 78 142 78 124 C78 109 93 98 120 98 Z' fill='%234A515E'/%3E%3Cpath d='M105 109 q5 -5 8 1 M135 109 q-5 -5 -8 1' fill='none' stroke='%231B1E25' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M102 118 Q120 130 138 118' fill='none' stroke='%231B1E25' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='93' cy='85' rx='9' ry='11' fill='%232B1B12'/%3E%3Ccircle cx='96' cy='81' r='3.4' fill='%23FFFFFF'/%3E%3Cellipse cx='147' cy='85' rx='9' ry='11' fill='%232B1B12'/%3E%3Ccircle cx='150' cy='81' r='3.4' fill='%23FFFFFF'/%3E%3Cg fill='%23F08E86' opacity='0.9'%3E%3Cellipse cx='83' cy='104' rx='8' ry='5'/%3E%3Cellipse cx='157' cy='104' rx='8' ry='5'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Crect x='4' y='86' width='137' height='84' rx='14' fill='%23FFFFFF' stroke='%232A2F38' stroke-width='6'/%3E%3Cg transform='translate(72.5 90) scale(0.62)'%3E%3Cg transform='translate(-50.0 0) scale(1)'%3E%3Cpath d='M-13 -7 h26 l4 14 h-34 Z' fill='%232A2F38' stroke='%23171A20' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M-11 -16 h22 l2 10 h-26 Z' fill='%23F7F7F4' stroke='%232A2F38' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(50.0 0) scale(1)'%3E%3Cpath d='M-13 -7 h26 l4 14 h-34 Z' fill='%232A2F38' stroke='%23171A20' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M-11 -16 h22 l2 10 h-26 Z' fill='%23F7F7F4' stroke='%232A2F38' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
+
+/* Uma seção não começa no pé da página, longe do primeiro exemplo. */
+.secao > h2 + p:has(+ pre, + p + pre), .secao > h2 + p + p:has(+ pre) { break-after: avoid; break-inside: avoid; }
+
+/* O código que explica um engano não se separa dele. */
+.erra:has(+ pre) { break-after: avoid; }
+
+/* A página 2 tem de caber em uma folha. */
+.frente h1 { margin-bottom: 5mm; }
+.frente .tema { margin-top: 6mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 5mm; padding-top: 4mm; }

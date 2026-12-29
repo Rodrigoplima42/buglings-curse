@@ -1,0 +1,25 @@
+/* As cores saem do logo do coblings: o vinho do fundo, o marrom do mamute e o amarelo do cartão perfurado. */
+:root {
+  --faixa: #8e2f47; --sobre-faixa: #ffd9b0; --marcador: #8e2f47;
+  --numero: #8e2f47; --codigo: #86293f;
+  --papel: #fdf8f6; --papel-escuro: #e2d0c9;
+  --palavra: #8e2f47; --texto: #96600f; --classe: #24708f; --resultado: #23774f;
+}
+
+.abertura h1 { color: #fff; }
+
+/* A legenda daqui tem uma linha a mais que as outras. */
+.frente h1 { margin-bottom: 4mm; }
+.frente .tema { margin-top: 4.5mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 4mm; padding-top: 3mm; }
+
+/* O número da seção fica em um cartão perfurado, com o mamute espiando por cima. */
+.secao h2 { min-height: 20mm; padding-top: 4mm; margin-bottom: 0.5mm; } /* a cabeça precisa caber no título, senão a quebra de página a corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 11.4mm; top: 8mm; padding-top: 0; color: #5e351a; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 104' preserveAspectRatio='none'%3E%3Cpath d='M4 4 H106 L128 26 V100 H4 Z' fill='%23FFF1C9' stroke='%23C39A4E' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M18 82 v10 M34 82 v10 M66 82 v10 M82 82 v10 M114 82 v10' stroke='%23C39A4E' stroke-width='6'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.secao h2 > i::before, .secao h2 > i::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); }
+.secao h2 > i::before { width: 14mm; height: 8mm; top: -7.4mm; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='22 8 196 112'%3E%3Cpath d='M70 78 C44 62 24 76 26 102 C28 126 46 138 66 128 Z' fill='%23B87443' stroke='%237E4A28' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M62 88 C48 80 37 88 38 102 C39 115 49 122 60 117 Z' fill='%23E8B08A'/%3E%3Cg transform='translate(240 0) scale(-1 1)'%3E%3Cpath d='M70 78 C44 62 24 76 26 102 C28 126 46 138 66 128 Z' fill='%23B87443' stroke='%237E4A28' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M62 88 C48 80 37 88 38 102 C39 115 49 122 60 117 Z' fill='%23E8B08A'/%3E%3C/g%3E%3Cpath d='M120 30 C156 30 176 62 176 100 C176 142 156 168 120 168 C84 168 64 142 64 100 C64 62 84 30 120 30 Z' fill='%23C98552' stroke='%237E4A28' stroke-width='3'/%3E%3Cpath d='M74 66 C76 40 92 22 108 22 C105 17 108 13 114 13 C116 18 120 19 122 15 C129 13 133 17 130 22 C148 22 164 40 166 66 C158 60 154 62 150 70 C146 60 140 60 136 69 C131 59 125 59 120 69 C115 59 109 59 104 69 C100 60 94 60 90 70 C86 62 82 60 74 66 Z' fill='%237E4A28' stroke='%235E351A' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M96 40 C100 32 106 28 112 27 M144 40 C141 34 137 31 132 29' fill='none' stroke='%23A9693C' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='89' cy='92' rx='9' ry='11' fill='%232B1B12'/%3E%3Ccircle cx='92' cy='88' r='3.4' fill='%23fff'/%3E%3Cellipse cx='151' cy='92' rx='9' ry='11' fill='%232B1B12'/%3E%3Ccircle cx='154' cy='88' r='3.4' fill='%23fff'/%3E%3Cellipse cx='77' cy='112' rx='8' ry='5' fill='%23F0876A' opacity='0.75'/%3E%3Cellipse cx='163' cy='112' rx='8' ry='5' fill='%23F0876A' opacity='0.75'/%3E%3C/svg%3E") center / 100% 100% no-repeat; z-index: -1; }
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }

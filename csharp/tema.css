@@ -1,0 +1,26 @@
+/* As cores saem do logo do sharplings: o roxo do fundo, o azul do tubarão e o gelo da barriga. */
+:root {
+  --faixa: #7d4fd0; --sobre-faixa: #ddccfa; --marcador: #7d4fd0;
+  --numero: #7d4fd0; --codigo: #5a33a3;
+  --papel: #f8f6fd; --papel-escuro: #dcd5ec;
+  --palavra: #6a3cc0; --texto: #9a4a12; --classe: #1f6a9c; --resultado: #23774f;
+}
+
+.capa .colecao, .abertura h1 { color: #ffffff; }
+
+/* A legenda daqui tem uma linha a mais que as outras. */
+.frente .tema { margin-top: 6.5mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 6mm; padding-top: 4mm; }
+
+/* O número da seção fica em uma boia roxa, com a barbatana do tubarão em cima. */
+.secao h2 { min-height: 20mm; padding-top: 4mm; margin-bottom: 0.5mm; } /* a barbatana precisa caber no título, senão a quebra de página a corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 14.5mm; top: 4.6mm; padding-top: 0; color: #ffffff; background: var(--faixa); border: 0.7mm solid #5a33a3; border-radius: 50%; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 3.6mm; top: -4.4mm; width: 7.5mm; height: 4.6mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 75 46'%3E%3Cpath d='M2 46 C6 22 26 4 64 2 C56 16 58 32 72 46 Z' fill='%235c8db5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }

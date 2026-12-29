@@ -1,0 +1,13 @@
+{
+  "linguagem": "C++",
+  "curso": "cpplings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/cpplings",
+  "subtitulo": "A teoria dos 100 exercícios do cpplings, com desenhos",
+  "versao": "Os exemplos foram conferidos no g++ 16, com C++20. O curso pede o g++ 13 ou mais novo.",
+  "pdf": "apostila-cpp.pdf",
+  "exemplos": "O que vem depois do `//`, em verde, é o resultado da linha. Uma linha sem `;` é uma expressão, e mostra quanto ela vale. O recado `não compila` marca o que o compilador recusa, e `indefinido`, o que compila e não tem resultado certo.",
+  "exemplo": "2 + 2   // 4\nstd::cout << \"Oi\";   // Oi\nint idade = \"vinte\";   // não compila",
+  "marca": "O ouriço enrolado"
+}

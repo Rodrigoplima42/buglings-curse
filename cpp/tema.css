@@ -1,0 +1,28 @@
+/* As cores saem do logo do cpplings: o azul do fundo, o marrom dos espinhos e o amarelo dos sinais de mais. */
+:root {
+  --faixa: #2c62be; --sobre-faixa: #ffd25e; --marcador: #2c62be;
+  --numero: #1f51a6; --codigo: #1c458c;
+  --papel: #f6f9fe; --papel-escuro: #d3ddec;
+  --palavra: #1f55b5; --texto: #96305c; --classe: #7a5012; --resultado: #23774f;
+}
+
+/* A legenda daqui tem uma linha a mais que as outras. */
+.frente h1 { margin-bottom: 5mm; }
+.frente .tema { margin-top: 6mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 5mm; padding-top: 4mm; }
+
+.abertura h1 { color: #fff; }
+
+/* O número da seção fica em um círculo azul, com os espinhos do ouriço em volta. */
+.secao h2 { min-height: 20mm; padding-top: 4mm; margin-bottom: 0.5mm; } /* os espinhos precisam caber no título, senão a quebra de página os corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 14.5mm; top: 4.6mm; padding-top: 0; color: #fff; background: var(--faixa); border: 0.7mm solid #5a4030; border-radius: 50%; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: -2.95mm; top: -2.95mm; width: 19mm; height: 19mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 190'%3E%3Cpath d='M33 118 L3 114 L29 99 L1 86 L31 79 L8 59 L38 61 L22 36 L51 46 L43 17 L67 35 L68 5 L85 30 L95 1 L105 30 L122 5 L123 35 L147 17 L139 46 L168 36 L152 61 L182 59 L159 79 L189 86 L161 99 L187 114 L157 118 Z' fill='%235a4030'/%3E%3Cpath d='M35 110 L12 103 L33 91 L14 78 L37 73 L23 54 L46 57 L38 35 L60 44 L59 20 L77 36 L82 13 L95 33 L108 13 L113 36 L131 20 L130 44 L152 35 L144 57 L167 54 L153 73 L176 78 L157 91 L178 103 L155 110 Z' fill='%238a644a'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }

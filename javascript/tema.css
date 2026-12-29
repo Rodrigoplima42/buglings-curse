@@ -1,0 +1,28 @@
+/* As cores saem do logo do jslings: o verde do campo, o amarelo da abelha e o mel dos favos. */
+:root {
+  --faixa: #a8db7c; --sobre-faixa: #2f5f1a; --marcador: #e0a21b;
+  --numero: #4b7f25; --codigo: #3f6b1f;
+  --papel: #f7fbf2; --papel-escuro: #d5e5c6;
+  --palavra: #8a5a00; --texto: #1f6a92; --classe: #6748a8; --resultado: #23774f;
+}
+
+/* O número da seção fica em um alvéolo de mel. */
+.secao h2 { min-height: 15mm; padding-top: 1.6mm; }
+.secao h2 > i { height: 15mm; top: 0; padding-top: 3.1mm; color: #4a3207; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 14.6mm; height: 15mm; margin-left: -7.3mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 146 150'%3E%3Cpath d='M73 5 L141 39 V111 L73 145 L5 111 V39 Z' fill='%23F6D98A' stroke='%23B9862A' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M73 19 L128 47 V103 L73 131 L18 103 V47 Z' fill='%23FFCB2E' stroke='%23B9862A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
+
+/* Uma seção não começa no pé da página, longe do primeiro exemplo. */
+.secao > h2 + p:has(+ pre, + p + pre), .secao > h2 + p + p:has(+ pre) { break-after: avoid; break-inside: avoid; }
+
+/* A página 2 tem de caber em uma folha. */
+.frente h1 { margin-bottom: 5mm; }
+.frente .tema { margin-top: 6mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 5mm; padding-top: 4mm; }

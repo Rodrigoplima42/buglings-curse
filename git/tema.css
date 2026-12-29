@@ -1,0 +1,32 @@
+/* As cores saem do logo do gitlings: o coral do fundo, o marrom do galho e o verde das folhas. */
+:root {
+  --faixa: #ff8a73; --sobre-faixa: #6e1f10; --marcador: #c24a32;
+  --numero: #a63a24; --codigo: #96321e;
+  --papel: #fffaf6; --papel-escuro: #ecd9cd;
+  --palavra: #a03a22; --texto: #8a5a08; --classe: #2a6f99; --resultado: #23774f;
+}
+
+/* O número da seção fica na placa que a preguiça segura. */
+.secao h2 { min-height: 18.4mm; padding-top: 1mm; margin-bottom: 0.8mm; } /* a cabeça precisa caber no título, senão a quebra de página a corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 17.6mm; top: 0.6mm; padding-top: 8.2mm; font-size: 13.5pt; color: #3a261a; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 14.5mm; height: 17.6mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 176'%3E%3Cg transform='translate(72.5 50) scale(0.86)'%3E%3Cg transform='translate(-120 -110) scale(1)'%3E%3Cpath d='M120 58 C156 58 174 82 174 110 C174 146 152 168 120 168 C88 168 66 146 66 110 C66 82 84 58 120 58 Z' fill='%23A98468' stroke='%237D5E48' stroke-width='4'/%3E%3Cpath d='M106 62 C110 52 116 50 120 56 C124 48 132 50 134 62 Z' fill='%237D5E48'/%3E%3Cpath d='M120 76 C148 76 160 92 160 110 C160 134 144 148 120 148 C96 148 80 134 80 110 C80 92 92 76 120 76 Z' fill='%23F3E3CB'/%3E%3Cpath d='M106 88 C116 94 114 110 102 114 C90 120 76 124 76 114 C78 102 94 84 106 88 Z M134 88 C124 94 126 110 138 114 C150 120 164 124 164 114 C162 102 146 84 134 88 Z' fill='%237D5E48'/%3E%3Cpath d='M111 109 Q120 104 129 109 Q128 118 120 119 Q112 118 111 109 Z' fill='%233A261A'/%3E%3Cpath d='M106 122 Q120 134 134 122' fill='none' stroke='%233A261A' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='99' cy='101' r='8' fill='%232B1B12' stroke='none' stroke-width='0'/%3E%3Ccircle cx='102' cy='98' r='3' fill='%23FFFFFF' stroke='none' stroke-width='0'/%3E%3Ccircle cx='141' cy='101' r='8' fill='%232B1B12' stroke='none' stroke-width='0'/%3E%3Ccircle cx='144' cy='98' r='3' fill='%23FFFFFF' stroke='none' stroke-width='0'/%3E%3Cg fill='%23F2917A' opacity='0.8'%3E%3Cellipse cx='87' cy='127' rx='8' ry='5'/%3E%3Cellipse cx='153' cy='127' rx='8' ry='5'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Crect x='4' y='86' width='137' height='84' rx='12' fill='%23EBD3B4' stroke='%236B4226' stroke-width='6'/%3E%3Cpath d='M36 98 C34 84 38 78 42 80 M46 99 C45 83 50 78 54 81 M99 99 C100 83 95 78 91 81 M109 98 C111 84 107 78 103 80' fill='none' stroke='%23F3E3CB' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
+
+/* Uma seção não começa no pé da página, longe do primeiro exemplo. */
+.secao > h2 + p:has(+ pre, + p + pre), .secao > h2 + p + p:has(+ pre) { break-after: avoid; break-inside: avoid; }
+
+/* O código que explica um engano não se separa dele. */
+.erra:has(+ pre) { break-after: avoid; }
+
+/* A página 2 tem de caber em uma folha. */
+.frente h1 { margin-bottom: 5mm; }
+.frente .tema { margin-top: 6mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 5mm; padding-top: 4mm; }

@@ -1,0 +1,14 @@
+{
+  "linguagem": "WebAssembly",
+  "curso": "wasmlings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "exercicios": 50,
+  "repositorio": "https://github.com/Rodrigoplima42/wasmlings",
+  "subtitulo": "A teoria dos 50 exercícios do wasmlings, com desenhos",
+  "versao": "Os exemplos foram conferidos no wabt 1.0.41, no Rust 1.101 e no Node 26.13. O curso pede o Rust 1.85 e o Node 22, ou mais novos.",
+  "pdf": "apostila-webassembly.pdf",
+  "exemplos": "A etiqueta no canto diz em que linguagem está o exemplo. No WAT, `;; pilha:` mostra o que há na pilha depois da linha, com o topo à direita. No JavaScript e no Rust, o resultado vem depois do `//`, em verde, e `modulo` é o módulo do exemplo de cima, já carregado.",
+  "exemplo": "i32.const 10    ;; pilha: 10\ni32.const 4     ;; pilha: 10 4\ni32.sub         ;; pilha: 6",
+  "marca": "O nó"
+}

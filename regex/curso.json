@@ -1,0 +1,14 @@
+{
+  "linguagem": "Regex",
+  "curso": "regexlings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/regexlings",
+  "subtitulo": "A teoria dos 100 exercícios do regexlings, com desenhos",
+  "versao": "Os exemplos foram conferidos no Python 3.15, no grep 3.12, no sed 4.10 e no Node 26. O curso pede o Python 3.12 ou mais novo.",
+  "pdf": "apostila-regex.pdf",
+  "pratica": "padrões com defeito, que você conserta e vê na hora o que acham",
+  "exemplos": "Em cada texto, o fundo verde mostra o que o padrão achou. O `acha` repete isso por escrito, e o `guarda` mostra o que ficou nos grupos. No padrão, cada cor é um papel. Os outros exemplos são de Python, com o `import re` já feito e o resultado depois do `#`.",
+  "exemplo": "padrão  \\b\\d+(?= km)\ntexto   10 kg por 42 km\nacha    42",
+  "marca": "O leão"
+}

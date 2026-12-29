@@ -1,0 +1,15 @@
+"""As cores da apostila de C#, tiradas do logo do sharplings."""
+
+ROXO, ROXO_E, ROXO_M, ROXO_C = "#7D4FD0", "#5A33A3", "#C6AEF0", "#EAE1FB"
+PELE, PELE_M, PELE_E, FUNDO_DO_MAR = "#7FB0D6", "#5C8DB5", "#46749A", "#2F5A7E"
+AGUA, AGUA_M, GELO = "#D3E7F6", "#A9CDE8", "#F2F8FC"
+AREIA, AREIA_M, AREIA_E = "#FFE9B8", "#FFC043", "#B97D0E"
+VERDE, VERDE_C = "#23875A", "#CDEFDC"
+PAPEL, PAPEL_E = "#F8F6FD", "#C9C2DE"
+
+# O papel de cada uma nas peças de base/traco.py.
+BORDA = PAPEL_E
+DESTAQUE, DESTAQUE_E = ROXO_C, ROXO
+MAQUINA, MAQUINA_M, MAQUINA_E = PELE_M, PELE_E, FUNDO_DO_MAR
+CERTO = VERDE
+FIO = "#8A6A3A"

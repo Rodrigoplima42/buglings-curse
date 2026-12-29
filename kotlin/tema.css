@@ -1,0 +1,35 @@
+/* As cores saem do logo do kotlings: o magenta do fundo, o cinza-azulado da foca e o azul do gelo. */
+:root {
+  --faixa: #c2419b; --sobre-faixa: #ffffff; --marcador: #c2419b;
+  --numero: #8f2a72; --codigo: #8f2a72;
+  --papel: #f7f9fc; --papel-escuro: #d5dde8;
+  --palavra: #a3278a; --texto: #1d6a94; --classe: #8a5a08; --resultado: #23774f;
+}
+
+/* Sobre o magenta, o título do capítulo só se lê em branco. */
+.abertura h1 { color: #fff; }
+
+/* O número da seção fica na bola que a foca equilibra. */
+.secao h2 { min-height: 20.4mm; padding-top: 1mm; margin-bottom: 0.5mm; } /* a foca precisa caber no título, senão a quebra de página a corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 20.2mm; top: 0.2mm; padding-top: 0; padding-bottom: 8.6mm; font-size: 14pt; color: #fff; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 14.5mm; height: 20.2mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 202'%3E%3Cg transform='translate(72.5 146) scale(0.8)'%3E%3Cg transform='translate(-120 -101) scale(1)'%3E%3Cpath d='M120 34 C160 34 184 66 184 104 C184 144 160 168 120 168 C80 168 56 144 56 104 C56 66 80 34 120 34 Z' fill='%23EDF2F8' stroke='%238494AB' stroke-width='3'/%3E%3Cpath d='M96 41 C104 54 136 54 144 41 C136 36 128 34 120 34 C112 34 104 36 96 41 Z' fill='%23C3CEDC'/%3E%3Cg fill='%23C3CEDC'%3E%3Cellipse cx='80' cy='66' rx='7' ry='5' transform='rotate(-35 80 66)'/%3E%3Cellipse cx='160' cy='66' rx='7' ry='5' transform='rotate(35 160 66)'/%3E%3Ccircle cx='106' cy='66' r='4'/%3E%3Ccircle cx='133' cy='64' r='5'/%3E%3C/g%3E%3Cellipse cx='104' cy='118' rx='21' ry='17' fill='%23FFFFFF' stroke='%23C3CEDC' stroke-width='2.5'/%3E%3Cellipse cx='136' cy='118' rx='21' ry='17' fill='%23FFFFFF' stroke='%23C3CEDC' stroke-width='2.5'/%3E%3Cpath d='M106 104 Q120 97 134 104 Q133 114 120 116 Q107 114 106 104 Z' fill='%2333404F'/%3E%3Cpath d='M120 116 V124 M108 126 Q115 133 120 125 Q125 133 132 126' fill='none' stroke='%2333404F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M97 116 h.1 M94 124 h.1 M103 124 h.1 M143 116 h.1 M146 124 h.1 M137 124 h.1' fill='none' stroke='%238494AB' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M84 113 C70 108 58 107 46 109 M84 122 C70 121 58 124 47 129 M156 113 C170 108 182 107 194 109 M156 122 C170 121 182 124 193 129' fill='none' stroke='%235F6F86' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='86' cy='87' r='13.5' fill='%232B1B12' stroke='none' stroke-width='0'/%3E%3Ccircle cx='90.5' cy='81.5' r='5' fill='%23FFFFFF' stroke='none' stroke-width='0'/%3E%3Ccircle cx='81.5' cy='92' r='2.4' fill='%23FFFFFF' stroke='none' stroke-width='0'/%3E%3Ccircle cx='154' cy='87' r='13.5' fill='%232B1B12' stroke='none' stroke-width='0'/%3E%3Ccircle cx='158.5' cy='81.5' r='5' fill='%23FFFFFF' stroke='none' stroke-width='0'/%3E%3Ccircle cx='149.5' cy='92' r='2.4' fill='%23FFFFFF' stroke='none' stroke-width='0'/%3E%3Cg fill='%23F59AB5' opacity='0.75'%3E%3Cellipse cx='70' cy='107' rx='8' ry='5'/%3E%3Cellipse cx='170' cy='107' rx='8' ry='5'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Ccircle cx='72.5' cy='57' r='54' fill='%23C2419B' stroke='%23932B74' stroke-width='3.2'/%3E%3Cpath d='M42.8 32.7 Q56.3 18.1 75.2 16.0' fill='none' stroke='%23EFA9D9' stroke-width='6.4799999999999995' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
+
+/* Uma seção não começa no pé da página, longe do primeiro exemplo. */
+.secao > h2 + p:has(+ pre, + p + pre), .secao > h2 + p + p:has(+ pre) { break-after: avoid; break-inside: avoid; }
+
+/* O código que explica um engano não se separa dele. */
+.erra:has(+ pre) { break-after: avoid; }
+
+/* A página 2 tem de caber em uma folha. */
+.frente h1 { margin-bottom: 5mm; }
+.frente .tema { margin-top: 6mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 5mm; padding-top: 4mm; }

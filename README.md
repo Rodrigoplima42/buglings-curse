@@ -1,0 +1,144 @@
+# Apostilas do buglings
+
+A teoria dos cursos em PDF, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
+
+| Curso | Apostila |
+|-------|----------|
+| [snakelings](https://github.com/Rodrigoplima42/snakelings), de Python | `pdf/apostila-python.pdf` |
+| [sharplings](https://github.com/Rodrigoplima42/sharplings), de C# | `pdf/apostila-csharp.pdf` |
+| [javalings](https://github.com/Rodrigoplima42/javalings), de Java | `pdf/apostila-java.pdf` |
+| [cpplings](https://github.com/Rodrigoplima42/cpplings), de C++ | `pdf/apostila-cpp.pdf` |
+| [gopherlings](https://github.com/Rodrigoplima42/gopherlings), de Go | `pdf/apostila-go.pdf` |
+| [coblings](https://github.com/Rodrigoplima42/coblings), de COBOL | `pdf/apostila-cobol.pdf` |
+| [crablings](https://github.com/Rodrigoplima42/crablings), de Rust | `pdf/apostila-rust.pdf` |
+| [c_lings](https://github.com/Rodrigoplima42/c_lings), de C | `pdf/apostila-c.pdf` |
+| [bashlings](https://github.com/Rodrigoplima42/bashlings), de Bash | `pdf/apostila-bash.pdf` |
+| [querylings](https://github.com/Rodrigoplima42/querylings), de SQL | `pdf/apostila-sql.pdf` |
+| [jslings](https://github.com/Rodrigoplima42/jslings), de JavaScript | `pdf/apostila-javascript.pdf` |
+| [typelings](https://github.com/Rodrigoplima42/typelings), de TypeScript | `pdf/apostila-typescript.pdf` |
+| [wasmlings](https://github.com/Rodrigoplima42/wasmlings), de WebAssembly | `pdf/apostila-webassembly.pdf` |
+| [elephantlings](https://github.com/Rodrigoplima42/elephantlings), de PHP | `pdf/apostila-php.pdf` |
+| [kotlings](https://github.com/Rodrigoplima42/kotlings), de Kotlin | `pdf/apostila-kotlin.pdf` |
+| [gitlings](https://github.com/Rodrigoplima42/gitlings), de Git | `pdf/apostila-git.pdf` |
+| [ooplings](https://github.com/Rodrigoplima42/ooplings), de POO | `pdf/apostila-poo.pdf` |
+| [asmlings](https://github.com/Rodrigoplima42/asmlings), de Assembly x64 | `pdf/apostila-assembly-x64.pdf` |
+| [armlings](https://github.com/Rodrigoplima42/armlings), de Assembly ARM | `pdf/apostila-assembly-arm.pdf` |
+| [regexlings](https://github.com/Rodrigoplima42/regexlings), de Regex | `pdf/apostila-regex.pdf` |
+
+O número de cada seção é o do exercício correspondente no curso. As marcadas com `+` são extras, sem exercício.
+
+Tudo aqui foi gerado por IA, com o Claude Code, da Anthropic. Pode haver erros.
+
+## Mudar e montar de novo
+
+```sh
+python3 conferir.py python   # roda os exemplos e compara com os resultados escritos
+python3 montar.py python     # gera o PDF, em uns 15 segundos
+```
+
+Para os outros, troque `python` por `csharp`, `java`, `cpp`, `go`, `cobol`, `rust`, `c`, `bash`, `sql`, `javascript`,
+`typescript`, `webassembly`, `php`, `kotlin`, `git`, `poo`, `asm`, `arm` ou `regex`. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
+conferir os exemplos de C#, também do SDK do .NET 10; os de Java, do JDK 25; os de C++ e os de C, do g++ e do gcc no
+Linux (foram conferidos na versão 16); os de Go, do Go 1.27; os de COBOL, do GnuCOBOL 3.2; os de Rust, do Rust 1.88 ou
+mais novo (foram conferidos no 1.101); e os de Bash, do Bash 5 no Linux (foram conferidos no 5.3). Os de SQL usam o
+SQLite que vem com o Python (foram conferidos no 3.54). Os de JavaScript e os de TypeScript precisam do Node 26 (foram
+conferidos no 26.13). Os de TypeScript, também do TypeScript 7, que a conferência procura em
+`typescript/conferir/node_modules` e na pasta do typelings, ao lado desta. Os de WebAssembly precisam do wabt, que tem o
+`wat2wasm` (foram conferidos no 1.0.41), do Node 26 e do Rust com o alvo `wasm32-unknown-unknown`.
+Os de PHP, do PHP 8.3 ou mais novo com a extensão mbstring (foram conferidos no 8.5). Os de Kotlin, do `kotlinc` 2.4 e
+do JDK 25. Os de Git, do Git 2.30 ou mais novo (foram conferidos no 2.98). Os de POO, do que pedem Java, C#, Python, PHP e C++.
+Os de Assembly x64, de um Linux de 64 bits com processador Intel ou AMD, do NASM e do gcc (foram conferidos no NASM 3.02). Os de
+Assembly ARM, do `binutils` e do `gcc` para `aarch64-linux-gnu`, com a biblioteca do C estática, e do QEMU, com o
+`qemu-aarch64-static` e o `qemu-system-aarch64` (foram conferidos no 11.1). Os de Regex, do
+GNU grep, do GNU sed e do Node (foram conferidos no 3.12, no 4.10 e no 26.13).
+
+Menos no Python e no C#, dá para conferir só alguns capítulos, com `python3 conferir.py java 05 06`. Com `--erros`,
+aparece o que o compilador disse em cada linha marcada com `não compila`.
+
+No C++ há também a marca `indefinido`, para o que compila e não tem resultado certo. A conferência exige que o g++
+avise ou que o programa caia com as proteções ligadas.
+
+No Go, as marcas são `panic` e `deadlock`, para o que derruba o programa, e `o vet avisa`, para o que compila mas o
+`go vet` aponta. Os exemplos com goroutines rodam com o detector de corridas ligado.
+
+No COBOL, são `cai`, para o que derruba o programa, e `o cobc avisa`, para o que compila com um aviso. Os exemplos vêm
+sem os cabeçalhos e sem a margem, e a conferência põe cada parte na sua divisão. Ela também cria e confere os arquivos
+que eles leem e gravam.
+
+No Rust, são `panic`, para o que derruba o programa, e `o rustc avisa`, para o que compila com um aviso.
+
+No C, são `o gcc avisa`, para o que compila com um aviso, e `indefinido`, como no C++. A conferência também acusa um
+exemplo que pede memória e não devolve, que escreve fora do pedaço pedido ou que o usa depois do `free`.
+
+No Bash, são `erro:`, para o que sai pela saída de erros, `(nada)`, para um comando que não mostra nada, e `por exemplo`,
+para um valor que muda a cada vez, como o número de um processo. Cada seção roda como um script só, em uma pasta vazia,
+e um bloco que começa com `# nome.sh` vira um arquivo.
+
+No SQL, são `erro:`, para o comando que o banco recusa, `nenhuma linha`, para um resultado vazio, e `por exemplo`, como no
+Bash. Cada seção começa em um banco vazio, na memória. As tabelas com que ela trabalha se escrevem `[tabela nome]`, com as
+colunas e as linhas embaixo, separadas por `|`: elas aparecem na página e são criadas na conferência.
+
+No JavaScript, o nome de um erro, como `TypeError`, marca o que derruba o programa, como no Python.
+
+No TypeScript, `não compila` marca o que ele recusa, e `tipo:`, o tipo exato que ele vê naquela linha. Uma mensagem em
+inglês embaixo de um erro também é comparada. Depois, os tipos são apagados, e o programa roda como no JavaScript.
+
+No WebAssembly, uma seção mistura linguagens, e a etiqueta no canto de cada exemplo diz qual é: o `montar.py` a descobre
+pelo código. No WAT, `;; pilha:` mostra o que há na pilha depois da linha, e `o wat2wasm recusa` marca o que nem vira
+módulo. No JavaScript, `modulo` é o módulo do exemplo de cima, já carregado. Nos programas de CHIP-8, `no fim:` diz como
+ficam os registradores, e a conferência os roda em um emulador próprio. Dois exemplos seguidos, de linguagens
+diferentes, se separam com uma linha `[separa]`.
+
+No PHP, o nome de um erro, como `TypeError`, marca o que derruba o programa, e `com o aviso:`, o que só avisa. Um exemplo
+sem essa marca não pode dar nenhum aviso. Um bloco que começa com `<?php` é um arquivo inteiro, e um servidor de verdade
+responde por ele: o HTML que vem depois é comparado com a resposta.
+
+No Kotlin, são `não compila` e o nome de um erro, como `NumberFormatException`. Uma linha `// digitado:` é o que a pessoa
+digita. Com `--recusas`, aparece o motivo de cada `não compila`.
+
+No Git, são `(nada)`, para o comando que não mostra nada, `(recusado)`, para o que o git não quis fazer, e `(conflito)`,
+para o que parou no meio. Cada seção roda em uma pasta só dela, com o que o `git/conferir/preparos.sh` põe lá antes. Os
+códigos dos commits, como `3f2a91c`, mudam a cada vez, e a conferência aceita qualquer um.
+
+No POO, cada seção começa pela ideia, que vale para todas, e depois vem uma linha `[java]`, `[csharp]`, `[python]`, `[php]`
+ou `[cpp]`: o que está embaixo dela é daquela linguagem. A conferência entrega cada parte à da própria linguagem, com as
+marcas de lá, e dá para escolher: `python3 conferir.py poo java 05`.
+
+Nos dois de Assembly, a conferência anda pelo programa uma instrução de cada vez e compara com os comentários o que ficou no
+registrador, na flag ou na memória: `rax = 15`, `ZF = 1`, `x5 = 9`, `v0.4s = [7, -3, 5, -1]`. Valores separados por
+vírgula são os de cada volta de um laço. As outras marcas são `salta`, `não salta`, `tela:`, `não monta` e `cai`. No alto do
+exemplo, `digitado:` e `chamado com:` dizem o que a pessoa digitou e as palavras depois do nome. Com `--notas`, aparecem os
+comentários que são só explicação. As peças do shell, no x64, e as do mini sistema, no ARM, são juntadas em um programa só. O
+do ARM roda em uma placa sem Linux, que o QEMU imita.
+
+No Regex, um exemplo tem uma linha `padrão`, uma `texto` e o que se espera: `acha`, com os trechos separados por vírgula ou
+`nada`, `guarda`, com os grupos separados por `|`, ou `troca por` e `vira`. A conferência faz a busca de verdade, e o verde
+na página também sai dela. Um bloco que começa com `$ ` roda no terminal, um com `  // ` no JavaScript, e o resto no Python.
+
+Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol/`, `rust/`, `c/`, `bash/`,
+`sql/`, `javascript/`, `typescript/`, `webassembly/`, `php/`, `kotlin/`,
+`git/`, `poo/`, `asm/`, `arm/` ou `regex/`:
+
+- `capitulos/`: o texto, um arquivo por capítulo. Veio da teoria e dos cabeçalhos dos exercícios do curso, mas é
+  uma cópia: mudar lá não muda aqui, nem o contrário. Uma seção extra se escreve `## +75 Título`, com o número da que
+  vem depois.
+- `desenhos.py`: os desenhos. O texto chama cada um com `[desenho nome] legenda`.
+- `mascote.py`: a cobra, o tubarão, o javali, o ouriço, a marmota, o mamute, o caranguejo, o dinossauro, a
+  tartaruga, o esquilo, a abelha, a coruja, a aranha, o elefante, a foca, a preguiça, o
+  camaleão, a formiga, o tatu ou a zebra, com as formas do logo.
+- `cores.py` e `tema.css`: as cores do logo, para os desenhos e para as páginas.
+- `curso.json`: o nome, os créditos e as frases que mudam de um curso para o outro. `exercicios` diz quantos são, quando
+  não são 100, e `pratica`, como eles são.
+- `conferir/`, em todos menos no Python: o programa que compila e roda os exemplos. O `conferir.py` o chama sozinho.
+
+Em `base/` está o que serve para todas: o visual, as letras, as peças dos desenhos e as cores do código. O `exemplos.py`,
+que parte os exemplos em comandos, serve às conferências de PHP e de Kotlin. O
+`passos.py` anda pelos programas em Assembly, e o `assembly.py` tem os desenhos que os dois usam.
+
+## Fazer a de outro curso
+
+Crie uma pasta como a `csharp/`, com os mesmos arquivos. Em `base/realce.py`, ensine a colorir a linguagem nova. Para
+conferir os exemplos, o `conferir.py` sabe rodar Python, C#, Java, C++, Go, COBOL, Rust, C, Bash, SQL, JavaScript,
+TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly e Regex: outra linguagem precisa do seu próprio jeito.
+
+As letras são livres (SIL OFL): a licença está em `base/letras/OFL.txt`.

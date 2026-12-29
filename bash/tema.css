@@ -1,0 +1,28 @@
+/* As cores saem do logo do bashlings: o cinza-ardósia do fundo, o verde do casco e o amarelo do cifrão. */
+:root {
+  --faixa: #59626c; --sobre-faixa: #ffd25e; --marcador: #2f7d4f;
+  --numero: #215c39; --codigo: #215c39;
+  --papel: #f6f8f9; --papel-escuro: #d3dae0;
+  --palavra: #7a3f9d; --texto: #9a5a08; --classe: #1f6f93; --resultado: #23774f;
+}
+
+/* A legenda daqui tem uma linha a mais que as outras. */
+.frente h1 { margin-bottom: 5mm; }
+.frente .tema { margin-top: 6mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 5mm; padding-top: 4mm; }
+
+.abertura h1 { color: #fff; }
+
+/* O número da seção fica no casco de uma tartaruga vista de cima. */
+.secao h2 { min-height: 20mm; padding-top: 4mm; margin-bottom: 0.5mm; } /* a cabeça precisa caber no título, senão a quebra de página a corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 14.5mm; top: 5.6mm; padding-top: 0; color: #fff; background: none; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 50%; top: -4.9mm; width: 14.4mm; height: 20mm; margin-left: -7.2mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 200'%3E%3Cpath d='M64 180 Q72 204 80 180 Z' fill='%23A5DB82' stroke='%236FAE52' stroke-width='4' stroke-linejoin='round'/%3E%3Cg transform='translate(20 82) rotate(-42)'%3E%3Cellipse rx='13' ry='19' fill='%23A5DB82' stroke='%236FAE52' stroke-width='4'/%3E%3Cpath d='M-5 -15 v8 M5 -15 v8' stroke='%236FAE52' stroke-width='3.4' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(124 82) rotate(42)'%3E%3Cellipse rx='13' ry='19' fill='%23A5DB82' stroke='%236FAE52' stroke-width='4'/%3E%3Cpath d='M-5 -15 v8 M5 -15 v8' stroke='%236FAE52' stroke-width='3.4' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(26 172) rotate(-140)'%3E%3Cellipse rx='13' ry='19' fill='%23A5DB82' stroke='%236FAE52' stroke-width='4'/%3E%3Cpath d='M-5 -15 v8 M5 -15 v8' stroke='%236FAE52' stroke-width='3.4' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(118 172) rotate(140)'%3E%3Cellipse rx='13' ry='19' fill='%23A5DB82' stroke='%236FAE52' stroke-width='4'/%3E%3Cpath d='M-5 -15 v8 M5 -15 v8' stroke='%236FAE52' stroke-width='3.4' stroke-linecap='round'/%3E%3C/g%3E%3Cellipse cx='72' cy='124' rx='56' ry='61' fill='%232F7D4F' stroke='%23215C39' stroke-width='5'/%3E%3Cpath d='M46 73 L56 88 M98 73 L88 88 M17 124 H26 M127 124 H118 M46 176 L54 164 M98 176 L90 164' stroke='%2346A66B' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M72 5 C98 5 110 22 110 41 C110 62 94 74 72 74 C50 74 34 62 34 41 C34 22 46 5 72 5 Z' fill='%23A5DB82' stroke='%236FAE52' stroke-width='4'/%3E%3Cellipse cx='54' cy='35' rx='8' ry='10' fill='%232B1B12'/%3E%3Ccircle cx='57' cy='31' r='3.2' fill='%23fff'/%3E%3Cellipse cx='45' cy='51' rx='7' ry='4.6' fill='%23F59A7E' opacity='.75'/%3E%3Cellipse cx='90' cy='35' rx='8' ry='10' fill='%232B1B12'/%3E%3Ccircle cx='93' cy='31' r='3.2' fill='%23fff'/%3E%3Cellipse cx='99' cy='51' rx='7' ry='4.6' fill='%23F59A7E' opacity='.75'/%3E%3Ccircle cx='68.5' cy='46' r='1.8' fill='%234E8A38'/%3E%3Ccircle cx='75.5' cy='46' r='1.8' fill='%234E8A38'/%3E%3Cpath d='M62 54 Q72 64 82 54' fill='none' stroke='%233B6B2B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }

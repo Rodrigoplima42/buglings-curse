@@ -1,0 +1,25 @@
+/* As cores saem do logo do javalings: o laranja do fundo, o marrom do javali e o creme das listras. */
+:root {
+  --faixa: #f59331; --sobre-faixa: #5e3820; --marcador: #c9691a;
+  --numero: #b0500f; --codigo: #8a3f0c;
+  --papel: #fff9f2; --papel-escuro: #ecdcc8;
+  --palavra: #b4460b; --texto: #8e2f5c; --classe: #1b6b80; --resultado: #23774f;
+}
+
+/* A legenda daqui tem uma linha a mais que as outras. */
+.frente .tema { margin-top: 6.5mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 6mm; padding-top: 4mm; }
+
+/* O número da seção fica em um círculo laranja, com as orelhas do javali em cima. */
+.secao h2 { min-height: 20mm; padding-top: 4mm; margin-bottom: 0.5mm; } /* as orelhas precisam caber no título, senão a quebra de página as corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 14.5mm; top: 4.6mm; padding-top: 0; color: #1c2733; background: var(--faixa); border: 0.7mm solid #5e3820; border-radius: 50%; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: -0.9mm; top: -3.2mm; width: 14.9mm; height: 6mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 149 60'%3E%3Cg id='o'%3E%3Cpath d='M12 52 C2 38 0 18 4 2 C24 6 42 16 52 32 Z' fill='%235e3820'/%3E%3Cpath d='M18 42 C12 32 11 22 13 12 C24 16 34 22 41 31 Z' fill='%23e9a48c'/%3E%3C/g%3E%3Cg transform='matrix(-1 0 0 1 149 0)'%3E%3Cpath d='M12 52 C2 38 0 18 4 2 C24 6 42 16 52 32 Z' fill='%235e3820'/%3E%3Cpath d='M18 42 C12 32 11 22 13 12 C24 16 34 22 41 31 Z' fill='%23e9a48c'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }

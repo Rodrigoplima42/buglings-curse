@@ -1,0 +1,26 @@
+/* As cores saem do logo do c_lings: o lilás do fundo, o verde-água do dinossauro e o laranja das placas. */
+:root {
+  --faixa: #dccbf7; --sobre-faixa: #54339a; --marcador: #7a52c2;
+  --numero: #6a43b3; --codigo: #17695f;
+  --papel: #faf7fe; --papel-escuro: #dacfec;
+  --palavra: #6a3fb8; --texto: #a04a0c; --classe: #0f6f80; --resultado: #23774f;
+}
+
+/* A legenda daqui tem uma linha a mais que as outras. */
+.frente h1 { margin-bottom: 5mm; }
+.frente .tema { margin-top: 6mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 5mm; padding-top: 4mm; }
+
+/* O número da seção fica na palma de uma pegada de dinossauro. */
+.secao h2 { min-height: 20mm; padding-top: 4mm; margin-bottom: 0.5mm; } /* os dedos precisam caber no título, senão a quebra de página os corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 14.5mm; top: 5.6mm; padding-top: 0; color: #fff; background: none; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 50%; top: -4.9mm; width: 14.4mm; height: 20mm; margin-left: -7.2mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 200'%3E%3Cg stroke-linejoin='round' stroke-width='4'%3E%3Cpath d='M59 40 Q62 14 72 3 Q82 14 85 40 Z M8 62 Q2 36 7 20 Q24 28 37 52 Z M136 62 Q142 36 137 20 Q120 28 107 52 Z' fill='%23ff9f45' stroke='%23c96c14'/%3E%3Cpath d='M72 196 C34 196 14 172 16 142 C17 130 21 120 28 112 C12 92 2 56 20 46 C36 38 50 62 57 88 C52 62 52 30 72 30 C92 30 92 62 87 88 C94 62 108 38 124 46 C142 56 132 92 116 112 C123 120 127 130 128 142 C130 172 110 196 72 196 Z' fill='%232e9c8f' stroke='%231f7a70'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }

@@ -1,0 +1,28 @@
+/* As cores saem do logo do typelings: o rosa do fundo, o azul da coruja e o amarelo dos olhos. */
+:root {
+  --faixa: #f7bfd4; --sobre-faixa: #7c2a4e; --marcador: #d9789f;
+  --numero: #245c9c; --codigo: #245c9c;
+  --papel: #fdf7fa; --papel-escuro: #efd3de;
+  --palavra: #a93568; --texto: #1b6f9e; --classe: #6748a8; --resultado: #23774f;
+}
+
+/* O número da seção fica na barriga da coruja. */
+.secao h2 { min-height: 15.4mm; padding-top: 0.8mm; }
+.secao h2 > i { height: 14.6mm; top: 0.6mm; padding-top: 6mm; font-size: 11.5pt; color: #14233d; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 14.4mm; height: 14.6mm; margin-left: -7.2mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='44 32 152 154'%3E%3Cpath d='M94 170 V181 M104 170 V183 M114 170 V181 M126 170 V181 M136 170 V183 M146 170 V181' stroke='%23FF9F2E' stroke-width='6' stroke-linecap='round'/%3E%3Cg fill='%23245C9C' stroke='%231D4A7F' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M66 98 C50 108 46 130 54 150 L84 150 Z'/%3E%3Cpath d='M66 98 C50 108 46 130 54 150 L84 150 Z' transform='translate(240 0) scale(-1 1)'/%3E%3C/g%3E%3Cpath d='M68 34 C76 42 92 48 120 48 C148 48 164 42 172 34 C178 50 181 70 181 94 C183 146 164 172 120 172 C76 172 57 146 59 94 C59 70 62 50 68 34 Z' fill='%233E86D4' stroke='%23245C9C' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M120 104 C152 104 167 118 166 138 C165 158 148 169 120 169 C92 169 75 158 74 138 C73 118 88 104 120 104 Z' fill='%23CFE4FA'/%3E%3Ccircle cx='94' cy='82' r='27' fill='%23CFE4FA'/%3E%3Ccircle cx='94' cy='82' r='19' fill='%23fff' stroke='%23FFC23D' stroke-width='5'/%3E%3Ccircle cx='96' cy='83' r='11' fill='%231E2A38'/%3E%3Ccircle cx='100' cy='78' r='4' fill='%23fff'/%3E%3Ccircle cx='146' cy='82' r='27' fill='%23CFE4FA'/%3E%3Ccircle cx='146' cy='82' r='19' fill='%23fff' stroke='%23FFC23D' stroke-width='5'/%3E%3Ccircle cx='144' cy='83' r='11' fill='%231E2A38'/%3E%3Ccircle cx='148' cy='78' r='4' fill='%23fff'/%3E%3Cpath d='M112 92 Q120 87 128 92 L120 107 Z' fill='%23FF9F2E' stroke='%23D97C12' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
+
+/* Uma seção não começa no pé da página, longe do primeiro exemplo. */
+.secao > h2 + p:has(+ pre, + p + pre), .secao > h2 + p + p:has(+ pre) { break-after: avoid; break-inside: avoid; }
+
+/* A página 2 tem de caber em uma folha. */
+.frente h1 { margin-bottom: 5mm; }
+.frente .tema { margin-top: 6mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 5mm; padding-top: 4mm; }

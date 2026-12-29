@@ -1,0 +1,24 @@
+/* As cores saem do logo do gopherlings: o ciano do fundo, o marrom da marmota e o escuro do terminal. */
+:root {
+  --faixa: #12a5c6; --sobre-faixa: #073f4e; --marcador: #12a5c6;
+  --numero: #0a7690; --codigo: #0b6377;
+  --papel: #f4fbfd; --papel-escuro: #cde3ea;
+  --palavra: #0a7892; --texto: #96305c; --classe: #7a4a1f; --resultado: #23774f;
+}
+
+/* A legenda daqui tem uma linha a mais que as outras. */
+.frente h1 { margin-bottom: 5mm; }
+.frente .tema { margin-top: 6mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 5mm; padding-top: 4mm; }
+
+/* O número da seção fica em um terminal, com a marmota espiando por cima. */
+.secao h2 { min-height: 20mm; padding-top: 4mm; margin-bottom: 0.5mm; } /* a cabeça precisa caber no título, senão a quebra de página a corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 11mm; top: 8.2mm; padding-top: 1mm; color: #fff; background: #1c2733; border: 0.6mm solid #46586b; border-radius: 2.4mm; }
+.secao h2 > i::before, .secao h2 > i::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); }
+.secao h2 > i::before { width: 11.6mm; height: 8.62mm; top: -7.6mm; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='50 22 140 104'%3E%3Ccircle cx='72' cy='62' r='15' fill='%23a9682f'/%3E%3Ccircle cx='72' cy='63' r='8' fill='%23f2b8a0'/%3E%3Ccircle cx='168' cy='62' r='15' fill='%23a9682f'/%3E%3Ccircle cx='168' cy='63' r='8' fill='%23f2b8a0'/%3E%3Cpath d='M120 36 C164 36 184 66 184 104 V126 H56 V104 C56 66 76 36 120 36 Z' fill='%23c98643'/%3E%3Cpath d='M112 38 Q116 24 126 26 Q121 31 124 37 Z' fill='%23a9682f'/%3E%3Cellipse cx='90' cy='78' rx='9' ry='11' fill='%232b1b12'/%3E%3Ccircle cx='93' cy='74' r='3.4' fill='%23fff'/%3E%3Cellipse cx='150' cy='78' rx='9' ry='11' fill='%232b1b12'/%3E%3Ccircle cx='153' cy='74' r='3.4' fill='%23fff'/%3E%3Cpath d='M110 92 Q120 86 130 92 Q128 102 120 103 Q112 102 110 92 Z' fill='%234a2c1a'/%3E%3C/svg%3E") center / 100% 100% no-repeat; z-index: -1; }
+.secao h2 > i::after { width: 13.4mm; height: 3mm; top: -1.5mm; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 36'%3E%3Cellipse cx='32' cy='14' rx='15' ry='11' fill='%23c98643' stroke='%23a9682f' stroke-width='3'/%3E%3Cpath d='M27 14 v8 M37 14 v8' stroke='%23a9682f' stroke-width='3' stroke-linecap='round'/%3E%3Cellipse cx='128' cy='14' rx='15' ry='11' fill='%23c98643' stroke='%23a9682f' stroke-width='3'/%3E%3Cpath d='M123 14 v8 M133 14 v8' stroke='%23a9682f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }

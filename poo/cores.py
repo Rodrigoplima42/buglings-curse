@@ -1,0 +1,20 @@
+"""As cores da apostila de POO: as cinco faixas do camaleão do ooplings, uma para cada linguagem."""
+
+LARANJA, LARANJA_E, LARANJA_C = "#F47C48", "#A9441A", "#FDE6DA"
+ROXO, ROXO_E, ROXO_C = "#9A72D9", "#5B3AA0", "#EDE5F9"
+AMARELO, AMARELO_E, AMARELO_C = "#FFC93C", "#8A5E00", "#FFF3CF"
+VERDE, VERDE_E, VERDE_C = "#57C26B", "#2C6B46", "#DFF5E3"
+AZUL, AZUL_E, AZUL_C = "#3E9BE0", "#1D5C92", "#DEEEFB"
+CINZA, CINZA_E, CINZA_C = "#C3CCD5", "#66758A", "#EEF1F5"
+
+PELE, PELE_C, OLHO = "#7FD68E", "#D6F5DB", "#2B1B12"
+GALHO, GALHO_E = "#A9805A", "#6F4E32"
+PAPEL_E = "#CFD8E0"
+SIM_C = "#D3F0D9"
+
+# O papel de cada uma nas peças de base/traco.py.
+BORDA = PAPEL_E
+DESTAQUE, DESTAQUE_E = "#FFFFFF", "#46586B"
+MAQUINA, MAQUINA_M, MAQUINA_E = AZUL_E, AZUL_C, "#123B5E"
+CERTO = VERDE_E
+FIO = CINZA_E

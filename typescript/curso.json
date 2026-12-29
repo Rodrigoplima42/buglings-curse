@@ -1,0 +1,13 @@
+{
+  "linguagem": "TypeScript",
+  "curso": "typelings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/typelings",
+  "subtitulo": "A teoria dos 100 exercícios do typelings, com desenhos",
+  "versao": "Os exemplos foram conferidos no TypeScript 7.1 e no Node 26.13. O curso pede o Node 22.18 ou mais novo.",
+  "pdf": "apostila-typescript.pdf",
+  "exemplos": "O que vem depois do `//`, em verde, é o resultado da linha. O recado `não compila` marca o que o TypeScript recusa antes de rodar, e `tipo:`, o tipo que ele vê ali. O nome de um erro, como `TypeError`, marca o que passa por ele e derruba o programa.",
+  "exemplo": "2 + 2                    // 4\nlet nome = \"Lia\";        // tipo: string\nconst n: number = \"4\";   // não compila",
+  "marca": "O rato"
+}
