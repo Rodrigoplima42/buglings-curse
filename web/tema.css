@@ -1,0 +1,57 @@
+/* As cores saem do logo do weblings: o azul do céu, o amarelo do pato e o laranja do bico. */
+:root {
+  --faixa: #a9d8f5; --sobre-faixa: #1f5f86; --marcador: #ff9838;
+  --numero: #2f7ba8; --codigo: #24658c;
+  --papel: #f6fbfe; --papel-escuro: #c8dfed;
+  --palavra: #a5520f; --texto: #2b7a3e; --classe: #6748a8; --resultado: #23774f;
+}
+.capa h1 { width: 180mm; font-size: 52pt; }
+
+/* O número da seção fica em uma janelinha que o pato segura, como no logo. */
+.secao h2 { min-height: 17.4mm; padding-top: 1mm; }
+.secao h2 > i { height: 17.4mm; top: 0; padding-top: 9.6mm; font-size: 13pt; color: #1c2733; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 14.4mm; height: 17.4mm; margin-left: -7.2mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='34 12 172 208'%3E%3Cg stroke='%23A8741A' stroke-width='3.5' stroke-linejoin='round'%3E%3Cpath d='M112 42 C104 30 106 20 114 16 C113 24 117 28 121 32 C122 24 128 18 136 19 C131 25 131 34 129 42 Z' fill='%23FFD84F'/%3E%3Cpath d='M120 38 C152 38 172 60 172 90 C172 104 167 113 167 128 C167 154 148 168 120 168 C92 168 73 154 73 128 C73 113 68 104 68 90 C68 60 88 38 120 38 Z' fill='%23FFD84F'/%3E%3C/g%3E%3Cellipse cx='84' cy='105' rx='9' ry='6' fill='%23FFAE7A'/%3E%3Cellipse cx='156' cy='105' rx='9' ry='6' fill='%23FFAE7A'/%3E%3Ccircle cx='97' cy='84' r='10' fill='%232A2F38'/%3E%3Ccircle cx='143' cy='84' r='10' fill='%232A2F38'/%3E%3Ccircle cx='100.5' cy='80' r='3.6' fill='%23fff'/%3E%3Ccircle cx='146.5' cy='80' r='3.6' fill='%23fff'/%3E%3Cpath d='M98 108 C98 98 109 92 120 92 C131 92 142 98 142 108 C142 118 131 122 120 122 C109 122 98 118 98 108 Z' fill='%23FF9838' stroke='%23A5520F' stroke-width='3'/%3E%3Cpath d='M100 109 C108 114 132 114 140 109' fill='none' stroke='%23A5520F' stroke-width='3'/%3E%3Crect x='38' y='132' width='164' height='84' rx='12' fill='%23fff' stroke='%232F7BA8' stroke-width='5'/%3E%3Cpath d='M66 126 L55 141 Q59 146 62 142 Q66 147 70 142 Q73 146 77 141 Z M174 126 L163 141 Q167 146 170 142 Q174 147 178 142 Q181 146 185 141 Z' fill='%23FF9838' stroke='%23A5520F' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* A linguagem de cada exemplo: uma etiqueta que pende da borda. Com position, um risco da caixa aparece no pé da página anterior. */
+pre[data-lingua] { padding-top: 4.4mm; }
+pre[data-lingua]::before {
+  content: attr(data-lingua); float: right; margin: -4.4mm 0 0; padding: 0 2mm; border-radius: 0 0 1.6mm 1.6mm;
+  background: #ffe6cc; color: #8a440c; font: 700 7.5pt/4mm Nunito; letter-spacing: 0.02em;
+}
+pre[data-lingua="CSS"]::before { background: #d6ecfa; color: #1f5f86; }
+pre[data-lingua="JavaScript"]::before { background: #fff0b8; color: #7a530b; }
+pre[data-lingua$=".json"]::before { background: #e2f3dc; color: #2f6428; }
+pre + pre { margin-top: 2.4mm; }
+
+/* As páginas de verdade, cada uma em uma janela. */
+.paginas > div { display: flex; flex-wrap: wrap; gap: 3mm; align-items: flex-start; }
+.janela { border: 1px solid #2f7ba8; border-radius: 2mm; overflow: hidden; background: #fff; }
+.janela .barra { display: flex; align-items: center; gap: 1mm; height: 4.4mm; padding: 0 1.8mm; background: #a9d8f5; border-bottom: 1px solid #2f7ba8; }
+.janela .barra i { width: 1.5mm; height: 1.5mm; border-radius: 50%; background: #ff6b5e; }
+.janela .barra i:nth-child(2) { background: #ffc043; }
+.janela .barra i:nth-child(3) { background: #3dd68c; }
+.janela .barra span { margin: auto; font: 700 7.5pt/1 Nunito; color: #1f5f86; }
+.janela.noite { background: #121212; }
+.paginas > div, .janela { break-inside: avoid; }
+.vidro { overflow: hidden; }
+.vidro iframe { display: block; border: 0; transform: scale(0.8); transform-origin: 0 0; }
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
+
+/* Uma seção não começa no pé da página, longe do primeiro exemplo. */
+.secao > h2 + p:has(+ pre, + figure, + p + pre), .secao > h2 + p + p:has(+ pre) { break-after: avoid; break-inside: avoid; }
+
+/* A janela fica junto do código que a fez. */
+pre:has(+ .paginas) { break-after: avoid; }
+
+/* A página 2 tem de caber em uma folha. */
+.frente h1 { margin-bottom: 4mm; }
+.frente .tema { margin-top: 4.4mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 4mm; padding-top: 3mm; }
+.creditos p + p { margin-top: 1.5mm; }

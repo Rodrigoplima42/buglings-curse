@@ -258,6 +258,19 @@ PEDACO_PHP = re.compile(r"<\?(?:php|=)?[\s\S]*?(?:\?>|\Z)")
 
 HTML = re.compile(r"""(?P<r><!--[\s\S]*?-->)|(?P<t>"[^"\n]*"|&\w+;)|(?P<p></?[a-z][\w-]*|(?<=[\w"'\s])/?>|<!doctype[^>]*>)|(?P<k>(?<=\s)[a-z-]+(?==))""", re.MULTILINE | re.IGNORECASE)
 
+# Antes de uma chave é um seletor, e antes de dois-pontos, uma propriedade. Uma linha solta, fora de uma regra, só tem a propriedade e o valor.
+CSS = re.compile(
+    r"""
+    (?P<r>/\*[\s\S]*?\*/)
+    |(?P<t>"[^"\n]*"|\#(?:[\da-fA-F]{3}){1,2}\b(?=[^{\n]*[;,)]))
+    |(?P<k>(?:(?<=^)|(?<=[ ;{]))-{0,2}[a-z][\w-]*(?=:\ )(?![^;\n]*\{))
+    |(?P<c>--[\w-]+)
+    |(?P<p>@[\w-]+|(?:(?<=^)|(?<=\n))[ ]*[.\#:*a-z\d%][^{};@/\n]*?(?=\ *(?:\{|,\n)))
+    |(?P<n>(?<![\w-])-?\d*\.?\d+(?:px|rem|em|fr|vw|vh|dvh|ch|deg|s|%)?(?![\w]))
+    """,
+    re.VERBOSE | re.MULTILINE,
+)
+
 PALAVRAS_KT = """abstract as break catch class companion const constructor continue do else enum false finally for fun if import in infix inline
 interface internal is lateinit null object operator override package private protected public reified return sealed super suspend tailrec this throw
 true try typealias val var vararg when while"""
@@ -387,7 +400,7 @@ def do_terminal(codigo):
     return "\n".join(f'<span class="xk">$</span> {colorir(l[2:], "Bash")}' if l.startswith("$ ") else f'<span class="r">{escape(l, quote=False)}</span>' for l in codigo.split("\n"))
 
 
-LINGUAGENS = {"Python": PYTHON, "C#": CSHARP, "Java": JAVA, "C++": CPP, "Go": GO, "COBOL": COBOL, "Rust": RUST, "C": C, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON}
+LINGUAGENS = {"Python": PYTHON, "C#": CSHARP, "Java": JAVA, "C++": CPP, "Go": GO, "COBOL": COBOL, "Rust": RUST, "C": C, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON}
 
 
 def lingua(codigo, linguagem):
@@ -398,6 +411,10 @@ def lingua(codigo, linguagem):
         if re.search(r"\bawait \w", codigo):
             return "JavaScript"
         return "HTML" if re.match(r"\s*<[a-z!]", codigo) and "<?" not in codigo else "PHP"
+    if linguagem == "HTML, CSS e JS":
+        from paginas import lingua_da_web
+
+        return lingua_da_web(codigo)
     if linguagem.startswith("Assembly"):  # a função em Assembly, o programa em C que a chama e os comandos que juntam os dois
         if codigo.startswith("#include"):
             return "C"

@@ -65,6 +65,8 @@ def ler_capitulo(arquivo):
             blocos.append(("parte", PARTES[trecho[1:-1]]))
         elif trecho == "[separa]":  # dois códigos seguidos que não são um só, como um módulo e o programa que o usa
             blocos.append(("separa", ""))
+        elif re.match(r"\[(?:nova|usa|confere(?: \d)?|arquivo [^\]]+|pagina [^\]]+)\]", trecho):  # as páginas da apostila de HTML, CSS e JS: ver base/paginas.py
+            blocos.append(("web", trecho))
         elif trecho.startswith("[desenho "):
             blocos.append(("desenho", trecho))
         elif trecho.startswith("[tabela "):  # os dados com que um exemplo de SQL começa. Tabelas seguidas ficam lado a lado
@@ -129,7 +131,7 @@ class Apostila:
 
     def blocos(self, lista):
         """Os blocos de uma seção. Na de POO, os de cada linguagem ficam em uma faixa da cor dela, com o nome na margem."""
-        saida, parte = "", ""
+        saida, parte, self.cena = "", "", []
         for tipo, t in lista:
             if tipo == "parte":
                 saida += ("</div>" if parte else "") + f'<div class="parte" data-parte="{t}"><div class="nome"><b>{t}</b></div>'
@@ -143,11 +145,14 @@ class Apostila:
             longas = [l for l in t.split("\n") if len(l) > COLUNAS]
             if longas:
                 sys.exit(f"Linhas de código com mais de {COLUNAS} colunas:\n" + "\n".join(longas))
+            self.cena.append((t, True))
             if parte:
                 return f"<pre>{self.colorir(t, parte)}</pre>"
             lingua = self.lingua(t)  # a que não é a da apostila tem o nome escrito no canto
             longo = ' class="longo"' if t.count("\n") >= LONGO else ""  # o tema do curso decide se ele se divide entre folhas
             return f'<pre{longo}{"" if lingua == self.dados["linguagem"] else f' data-lingua="{lingua}"'}>{self.colorir(t)}</pre>'
+        if tipo == "web":
+            return self.web(t)
         if tipo == "separa":
             return ""
         if tipo == "desenho":
@@ -169,6 +174,24 @@ class Apostila:
         # Um parágrafo que apresenta o que vem a seguir não pode ficar sozinho no pé da página.
         puxa = ' class="puxa"' if t.endswith(":") else ""
         return f"<p{puxa}>{em_linha(t)}</p>"
+
+    def web(self, t):
+        """O que mexe na cena de uma seção de HTML, CSS e JS, e a janela com a página dela."""
+        import paginas
+
+        comando, _, resto = t.partition("]")
+        nome, _, opcoes = comando[1:].partition(" ")
+        if nome == "nova":
+            self.cena = []
+        elif nome == "usa":
+            self.cena.append((resto.strip("\n"), False))
+        elif nome == "arquivo":
+            return f'<pre data-lingua="{opcoes}">{self.colorir(resto.strip(chr(10)), "JavaScript")}</pre>'
+        elif nome == "pagina":
+            raiz = (self.pasta / "imagens").resolve().as_uri() + "/"
+            janelas = "".join(paginas.janela(self.cena, v, raiz) for v in paginas.ler_variantes(opcoes))
+            return f'<figure class="paginas"><div>{janelas}</div><figcaption>{em_linha(resto.strip())}</figcaption></figure>'
+        return ""
 
     def capa(self):
         d = self.dados

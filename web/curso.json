@@ -1,0 +1,15 @@
+{
+  "linguagem": "HTML, CSS e JS",
+  "curso": "weblings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/weblings",
+  "subtitulo": "A teoria dos 100 exercícios do weblings, com desenhos e páginas de verdade",
+  "pratica": "páginas quebradas, que você conserta e vê mudar na hora",
+  "versao": "Os exemplos foram conferidos no Chrome 159. O curso funciona no Chrome, no Chromium e no Firefox.",
+  "pdf": "apostila-web.pdf",
+  "exemplos": "A etiqueta no canto diz em que linguagem está o exemplo. Cada janela é a página que o código produz, desenhada pelo próprio navegador: só a letra foi trocada, e às vezes há um retoque para caber no papel. No JavaScript, o resultado vem depois do `//`, em verde. No CSS, `ignorada` marca a linha que o navegador não entende.",
+  "exemplo": "2 + 2                      // 4\n\"pato\".toUpperCase()       // \"PATO\"\nnull.textContent           // TypeError",
+  "lingua": "JavaScript",
+  "marca": "O jacaré"
+}

@@ -17,6 +17,7 @@ A teoria dos cursos em PDF, com desenhos, para ler ou imprimir. Os exercícios f
 | [jslings](https://github.com/Rodrigoplima42/jslings), de JavaScript | `pdf/apostila-javascript.pdf` |
 | [typelings](https://github.com/Rodrigoplima42/typelings), de TypeScript | `pdf/apostila-typescript.pdf` |
 | [wasmlings](https://github.com/Rodrigoplima42/wasmlings), de WebAssembly | `pdf/apostila-webassembly.pdf` |
+| [weblings](https://github.com/Rodrigoplima42/weblings), de HTML, CSS e JS | `pdf/apostila-web.pdf` |
 | [elephantlings](https://github.com/Rodrigoplima42/elephantlings), de PHP | `pdf/apostila-php.pdf` |
 | [kotlings](https://github.com/Rodrigoplima42/kotlings), de Kotlin | `pdf/apostila-kotlin.pdf` |
 | [gitlings](https://github.com/Rodrigoplima42/gitlings), de Git | `pdf/apostila-git.pdf` |
@@ -37,7 +38,7 @@ python3 montar.py python     # gera o PDF, em uns 15 segundos
 ```
 
 Para os outros, troque `python` por `csharp`, `java`, `cpp`, `go`, `cobol`, `rust`, `c`, `bash`, `sql`, `javascript`,
-`typescript`, `webassembly`, `php`, `kotlin`, `git`, `poo`, `asm`, `arm` ou `regex`. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
+`typescript`, `webassembly`, `php`, `kotlin`, `git`, `poo`, `asm`, `arm`, `regex` ou `web`. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
 conferir os exemplos de C#, também do SDK do .NET 10; os de Java, do JDK 25; os de C++ e os de C, do g++ e do gcc no
 Linux (foram conferidos na versão 16); os de Go, do Go 1.27; os de COBOL, do GnuCOBOL 3.2; os de Rust, do Rust 1.88 ou
 mais novo (foram conferidos no 1.101); e os de Bash, do Bash 5 no Linux (foram conferidos no 5.3). Os de SQL usam o
@@ -50,7 +51,8 @@ do JDK 25. Os de Git, do Git 2.30 ou mais novo (foram conferidos no 2.98). Os de
 Os de Assembly x64, de um Linux de 64 bits com processador Intel ou AMD, do NASM e do gcc (foram conferidos no NASM 3.02). Os de
 Assembly ARM, do `binutils` e do `gcc` para `aarch64-linux-gnu`, com a biblioteca do C estática, e do QEMU, com o
 `qemu-aarch64-static` e o `qemu-system-aarch64` (foram conferidos no 11.1). Os de Regex, do
-GNU grep, do GNU sed e do Node (foram conferidos no 3.12, no 4.10 e no 26.13).
+GNU grep, do GNU sed e do Node (foram conferidos no 3.12, no 4.10 e no 26.13). Os de
+HTML, CSS e JS rodam no mesmo Chrome que faz o PDF (foram conferidos no 159).
 
 Menos no Python e no C#, dá para conferir só alguns capítulos, com `python3 conferir.py java 05 06`. Com `--erros`,
 aparece o que o compilador disse em cada linha marcada com `não compila`.
@@ -115,9 +117,16 @@ No Regex, um exemplo tem uma linha `padrão`, uma `texto` e o que se espera: `ac
 `nada`, `guarda`, com os grupos separados por `|`, ou `troca por` e `vira`. A conferência faz a busca de verdade, e o verde
 na página também sai dela. Um bloco que começa com `$ ` roda no terminal, um com `  // ` no JavaScript, e o resto no Python.
 
+No de HTML, CSS e JS, as janelas mostram páginas de verdade, que o Chrome desenha com o código da seção. Uma linha
+`[pagina 300x120 "título" | 160] legenda` põe na folha uma janela por largura; a altura e o título são opcionais, `-css` e
+`-1` deixam de fora o CSS ou o primeiro exemplo, e `escuro` liga o modo escuro. `[nova]` começa outra página, `[usa]` traz
+código que não aparece na folha, e `[arquivo clima.json]`, um arquivo que o `fetch` encontra. `[confere]` traz condições em
+JavaScript, que têm de valer na página, e também não aparece. As marcas são `/* ignorada: ... */`, para a linha de CSS que
+o navegador recusa, `<!-- errado: ... -->`, para o HTML com um engano, e, no JavaScript, as da apostila de JavaScript.
+
 Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol/`, `rust/`, `c/`, `bash/`,
 `sql/`, `javascript/`, `typescript/`, `webassembly/`, `php/`, `kotlin/`,
-`git/`, `poo/`, `asm/`, `arm/` ou `regex/`:
+`git/`, `poo/`, `asm/`, `arm/`, `regex/` ou `web/`:
 
 - `capitulos/`: o texto, um arquivo por capítulo. Veio da teoria e dos cabeçalhos dos exercícios do curso, mas é
   uma cópia: mudar lá não muda aqui, nem o contrário. Uma seção extra se escreve `## +75 Título`, com o número da que
@@ -125,7 +134,7 @@ Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol
 - `desenhos.py`: os desenhos. O texto chama cada um com `[desenho nome] legenda`.
 - `mascote.py`: a cobra, o tubarão, o javali, o ouriço, a marmota, o mamute, o caranguejo, o dinossauro, a
   tartaruga, o esquilo, a abelha, a coruja, a aranha, o elefante, a foca, a preguiça, o
-  camaleão, a formiga, o tatu ou a zebra, com as formas do logo.
+  camaleão, a formiga, o tatu, a zebra ou o pato, com as formas do logo.
 - `cores.py` e `tema.css`: as cores do logo, para os desenhos e para as páginas.
 - `curso.json`: o nome, os créditos e as frases que mudam de um curso para o outro. `exercicios` diz quantos são, quando
   não são 100, e `pratica`, como eles são.
@@ -133,13 +142,14 @@ Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol
 
 Em `base/` está o que serve para todas: o visual, as letras, as peças dos desenhos e as cores do código. O `exemplos.py`,
 que parte os exemplos em comandos, serve às conferências de PHP e de Kotlin. O
-`passos.py` anda pelos programas em Assembly, e o `assembly.py` tem os desenhos que os dois usam.
+`passos.py` anda pelos programas em Assembly, e o `assembly.py` tem os desenhos que os dois usam. O
+`paginas.py` monta as páginas de verdade da apostila de HTML, CSS e JS, com as imagens de `web/imagens/`.
 
 ## Fazer a de outro curso
 
 Crie uma pasta como a `csharp/`, com os mesmos arquivos. Em `base/realce.py`, ensine a colorir a linguagem nova. Para
 conferir os exemplos, o `conferir.py` sabe rodar Python, C#, Java, C++, Go, COBOL, Rust, C, Bash, SQL, JavaScript,
-TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly e Regex: outra linguagem precisa do seu próprio jeito.
+TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly, Regex, HTML e CSS: outra linguagem precisa do seu próprio jeito.
 
 ## Licença
 
