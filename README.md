@@ -1,6 +1,6 @@
 # Apostilas do buglings
 
-A teoria dos cursos em PDF, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
+São 21 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
 
 | Curso | Apostila |
 |-------|----------|
