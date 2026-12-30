@@ -4,27 +4,27 @@ A teoria dos cursos em PDF, com desenhos, para ler ou imprimir. Os exercícios f
 
 | Curso | Apostila |
 |-------|----------|
-| [snakelings](https://github.com/Rodrigoplima42/snakelings), de Python | `pdf/apostila-python.pdf` |
-| [sharplings](https://github.com/Rodrigoplima42/sharplings), de C# | `pdf/apostila-csharp.pdf` |
-| [javalings](https://github.com/Rodrigoplima42/javalings), de Java | `pdf/apostila-java.pdf` |
-| [cpplings](https://github.com/Rodrigoplima42/cpplings), de C++ | `pdf/apostila-cpp.pdf` |
-| [gopherlings](https://github.com/Rodrigoplima42/gopherlings), de Go | `pdf/apostila-go.pdf` |
-| [coblings](https://github.com/Rodrigoplima42/coblings), de COBOL | `pdf/apostila-cobol.pdf` |
-| [crablings](https://github.com/Rodrigoplima42/crablings), de Rust | `pdf/apostila-rust.pdf` |
-| [c_lings](https://github.com/Rodrigoplima42/c_lings), de C | `pdf/apostila-c.pdf` |
-| [bashlings](https://github.com/Rodrigoplima42/bashlings), de Bash | `pdf/apostila-bash.pdf` |
-| [querylings](https://github.com/Rodrigoplima42/querylings), de SQL | `pdf/apostila-sql.pdf` |
-| [jslings](https://github.com/Rodrigoplima42/jslings), de JavaScript | `pdf/apostila-javascript.pdf` |
-| [typelings](https://github.com/Rodrigoplima42/typelings), de TypeScript | `pdf/apostila-typescript.pdf` |
-| [wasmlings](https://github.com/Rodrigoplima42/wasmlings), de WebAssembly | `pdf/apostila-webassembly.pdf` |
-| [weblings](https://github.com/Rodrigoplima42/weblings), de HTML, CSS e JS | `pdf/apostila-web.pdf` |
-| [elephantlings](https://github.com/Rodrigoplima42/elephantlings), de PHP | `pdf/apostila-php.pdf` |
-| [kotlings](https://github.com/Rodrigoplima42/kotlings), de Kotlin | `pdf/apostila-kotlin.pdf` |
-| [gitlings](https://github.com/Rodrigoplima42/gitlings), de Git | `pdf/apostila-git.pdf` |
-| [ooplings](https://github.com/Rodrigoplima42/ooplings), de POO | `pdf/apostila-poo.pdf` |
-| [asmlings](https://github.com/Rodrigoplima42/asmlings), de Assembly x64 | `pdf/apostila-assembly-x64.pdf` |
-| [armlings](https://github.com/Rodrigoplima42/armlings), de Assembly ARM | `pdf/apostila-assembly-arm.pdf` |
-| [regexlings](https://github.com/Rodrigoplima42/regexlings), de Regex | `pdf/apostila-regex.pdf` |
+| [snakelings](https://github.com/Rodrigoplima42/snakelings), de Python | [apostila-python.pdf](pdf/apostila-python.pdf) |
+| [sharplings](https://github.com/Rodrigoplima42/sharplings), de C# | [apostila-csharp.pdf](pdf/apostila-csharp.pdf) |
+| [javalings](https://github.com/Rodrigoplima42/javalings), de Java | [apostila-java.pdf](pdf/apostila-java.pdf) |
+| [cpplings](https://github.com/Rodrigoplima42/cpplings), de C++ | [apostila-cpp.pdf](pdf/apostila-cpp.pdf) |
+| [gopherlings](https://github.com/Rodrigoplima42/gopherlings), de Go | [apostila-go.pdf](pdf/apostila-go.pdf) |
+| [coblings](https://github.com/Rodrigoplima42/coblings), de COBOL | [apostila-cobol.pdf](pdf/apostila-cobol.pdf) |
+| [crablings](https://github.com/Rodrigoplima42/crablings), de Rust | [apostila-rust.pdf](pdf/apostila-rust.pdf) |
+| [c_lings](https://github.com/Rodrigoplima42/c_lings), de C | [apostila-c.pdf](pdf/apostila-c.pdf) |
+| [bashlings](https://github.com/Rodrigoplima42/bashlings), de Bash | [apostila-bash.pdf](pdf/apostila-bash.pdf) |
+| [querylings](https://github.com/Rodrigoplima42/querylings), de SQL | [apostila-sql.pdf](pdf/apostila-sql.pdf) |
+| [jslings](https://github.com/Rodrigoplima42/jslings), de JavaScript | [apostila-javascript.pdf](pdf/apostila-javascript.pdf) |
+| [typelings](https://github.com/Rodrigoplima42/typelings), de TypeScript | [apostila-typescript.pdf](pdf/apostila-typescript.pdf) |
+| [wasmlings](https://github.com/Rodrigoplima42/wasmlings), de WebAssembly | [apostila-webassembly.pdf](pdf/apostila-webassembly.pdf) |
+| [weblings](https://github.com/Rodrigoplima42/weblings), de HTML, CSS e JS | [apostila-web.pdf](pdf/apostila-web.pdf) |
+| [elephantlings](https://github.com/Rodrigoplima42/elephantlings), de PHP | [apostila-php.pdf](pdf/apostila-php.pdf) |
+| [kotlings](https://github.com/Rodrigoplima42/kotlings), de Kotlin | [apostila-kotlin.pdf](pdf/apostila-kotlin.pdf) |
+| [gitlings](https://github.com/Rodrigoplima42/gitlings), de Git | [apostila-git.pdf](pdf/apostila-git.pdf) |
+| [ooplings](https://github.com/Rodrigoplima42/ooplings), de POO | [apostila-poo.pdf](pdf/apostila-poo.pdf) |
+| [asmlings](https://github.com/Rodrigoplima42/asmlings), de Assembly x64 | [apostila-assembly-x64.pdf](pdf/apostila-assembly-x64.pdf) |
+| [armlings](https://github.com/Rodrigoplima42/armlings), de Assembly ARM | [apostila-assembly-arm.pdf](pdf/apostila-assembly-arm.pdf) |
+| [regexlings](https://github.com/Rodrigoplima42/regexlings), de Regex | [apostila-regex.pdf](pdf/apostila-regex.pdf) |
 
 O número de cada seção é o do exercício correspondente no curso. As marcadas com `+` são extras, sem exercício.
 
