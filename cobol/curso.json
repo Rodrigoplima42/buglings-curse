@@ -7,7 +7,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/coblings",
   "subtitulo": "A teoria dos 40 exercícios do coblings, com desenhos",
   "versao": "Os exemplos foram conferidos no GnuCOBOL 3.2, com a opção -debug.",
-  "pdf": "apostila-cobol.pdf",
+  "pdf": "basico/apostila-cobol.pdf",
   "exemplos": "O que vem depois do `*>`, em verde, é o que aparece na tela. O recado `não compila` marca o que o compilador recusa, `o cobc avisa`, o que ele aceita com um aviso, e `cai`, o que derruba o programa.",
   "exemplo": "01 IDADE PIC 9(3) VALUE 35.\nDISPLAY IDADE   *> 035\nDISPLAY 2 + 3   *> não compila",
   "marca": "O cartão rasgado"

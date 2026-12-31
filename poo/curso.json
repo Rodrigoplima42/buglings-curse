@@ -7,7 +7,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/ooplings",
   "subtitulo": "A teoria dos 40 exercícios do ooplings, em cinco linguagens, com desenhos",
   "versao": "Os exemplos foram conferidos no Java 25, no .NET 10, no Python 3.15, no PHP 8.5 e no g++ 16, no Linux. O curso pede o JDK 25, o .NET 10, o Python 3.12, o PHP 8.3 e o g++ 13, ou mais novos.",
-  "pdf": "apostila-poo.pdf",
+  "pdf": "basico/apostila-poo.pdf",
   "pratica": "programas quebrados, que você conserta em Java, C#, Python, PHP ou C++",
   "exemplos": "Cada seção começa pela ideia, que vale para todas as linguagens. Depois vem uma parte para cada uma, com a cor e o nome na margem: leia só a sua, ou compare. O que vem depois do `//` ou do `#`, em verde, é quanto a linha vale, o que ela mostra ou o erro que dá.",
   "exemplo": "Porta sala = new Porta(true);\nsala.aberta                // true\nsala.fechadura             // não compila",

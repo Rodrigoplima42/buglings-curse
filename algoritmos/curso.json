@@ -6,7 +6,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/steplings",
   "subtitulo": "A teoria dos 100 exercícios do steplings, com desenhos",
   "versao": "Os exemplos foram conferidos no Python 3.15. O curso pede o Python 3.12 ou mais novo.",
-  "pdf": "apostila-algoritmos.pdf",
+  "pdf": "basico/apostila-algoritmos.pdf",
   "pratica": "programas quebrados, incompletos ou lentos demais, que você conserta e vê andar passo a passo",
   "exemplos": "São em Python, e é preciso já saber o básico: funções, listas e dicionários. O que vem depois do `#`, em verde, é o resultado da linha. O(n), que se lê \"ó de ene\", diz como o trabalho cresce, e a seção 1 explica.",
   "exemplo": "sorted([8, 3, 5])     # [3, 5, 8]\nlen([8, 3, 5])        # 3",

@@ -6,7 +6,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/querylings",
   "subtitulo": "A teoria dos 100 exercícios do querylings, com desenhos",
   "versao": "Os exemplos foram conferidos no SQLite 3.54. O curso pede o SQLite 3.39 ou mais novo.",
-  "pdf": "apostila-sql.pdf",
+  "pdf": "basico/apostila-sql.pdf",
   "exemplos": "Um quadro azul é uma tabela que já existe quando o exemplo começa. Depois do `--`, em verde, está a resposta do banco, com uma barra entre as colunas. O `erro:` marca um comando recusado.",
   "exemplo": "SELECT 2 + 3;                -- 5\nSELECT 'lua', 7;             -- lua | 7\nSELECT * FROM nada;          -- erro: no such table: nada",
   "marca": "A bolota com bicho"

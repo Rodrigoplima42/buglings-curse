@@ -6,7 +6,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/lunarlings",
   "subtitulo": "A teoria dos 100 exercícios do lunarlings, com desenhos",
   "versao": "Os exemplos foram conferidos no Lua 5.5, que é também a versão que o curso pede.",
-  "pdf": "apostila-lua.pdf",
+  "pdf": "basico/apostila-lua.pdf",
   "pratica": "programas quebrados ou incompletos, que você conserta até passar nos testes",
   "exemplos": "O que vem depois de `-->`, em verde, é o que aparece na tela. Quando há mais de um valor, eles saem separados por espaços. Um comentário comum começa só com dois traços.",
   "exemplo": "print(\"lua\", 5)      --> lua    5\nprint(gato)          --> nil",

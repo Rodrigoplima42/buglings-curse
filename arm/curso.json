@@ -6,7 +6,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/armlings",
   "subtitulo": "A teoria dos 80 exercícios do armlings, com desenhos",
   "versao": "Os exemplos rodaram no QEMU 11.1.",
-  "pdf": "apostila-assembly-arm.pdf",
+  "pdf": "basico/apostila-assembly-arm.pdf",
   "exercicios": 80,
   "exemplos": "Depois do `//`, em verde, está o que a linha deixou no registrador, na flag ou na memória. O `tela:` é o que apareceu, o `não monta` é o que o montador recusa, e o `cai` derruba o programa.",
   "exemplo": "mov x5, #10\nadd x5, x5, #5   // x5 = 15\ncmp x5, #15      // Z = 1\nmov x31, #5      // não monta",

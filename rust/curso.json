@@ -6,7 +6,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/crablings",
   "subtitulo": "A teoria dos 102 exercícios do crablings, com desenhos",
   "versao": "Os exemplos foram conferidos no Rust 1.101. O curso pede o Rust 1.85 ou mais novo.",
-  "pdf": "apostila-rust.pdf",
+  "pdf": "basico/apostila-rust.pdf",
   "exercicios": 102,
   "exemplos": "O que vem depois do `//`, em verde, é o resultado da linha: quanto ela vale ou o que aparece na tela. O recado `não compila` marca o que o compilador recusa, `o rustc avisa`, o que ele aceita com um aviso, e `panic`, o que derruba o programa.",
   "exemplo": "2 + 2   // 4\nprintln!(\"Oi\");   // Oi\nlet idade: i32 = \"vinte\";   // não compila",

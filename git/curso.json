@@ -6,7 +6,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/gitlings",
   "subtitulo": "A teoria dos 100 exercícios do gitlings, com desenhos",
   "versao": "Os exemplos foram conferidos no Git 2.98, no Linux. O curso pede o Git 2.30 ou mais novo.",
-  "pdf": "apostila-git.pdf",
+  "pdf": "basico/apostila-git.pdf",
   "pratica": "repositórios de verdade, cada um com um problema, que você resolve no terminal",
   "exemplos": "O que vem depois do `#`, em verde, é o que aparece na tela, sem os recados que não importam ali. O `(nada)` marca um comando que não mostra nada, o `(recusado)`, um que o git não quis fazer, e o `(conflito)`, um que parou no meio. Os códigos, como `3f2a91c`, serão outros no seu.",
   "exemplo": "git add ceu.txt\ngit status --short          # A  ceu.txt\ngit merge noite             # (conflito)",

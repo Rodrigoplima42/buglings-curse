@@ -6,7 +6,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/gopherlings",
   "subtitulo": "A teoria dos 100 exercícios do gopherlings, com desenhos",
   "versao": "Os exemplos foram conferidos no Go 1.27. O curso pede o Go 1.27 ou mais novo.",
-  "pdf": "apostila-go.pdf",
+  "pdf": "basico/apostila-go.pdf",
   "exemplos": "O que vem depois do `//`, em verde, é o resultado da linha: quanto ela vale ou o que aparece na tela. O recado `não compila` marca o que o compilador recusa, e `panic`, o que compila e derruba o programa.",
   "exemplo": "2 + 2   // 4\nfmt.Println(\"Oi\")   // Oi\nvar idade int = \"vinte\"   // não compila",
   "marca": "A casca quebrada"

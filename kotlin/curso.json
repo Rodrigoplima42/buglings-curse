@@ -6,7 +6,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/kotlings",
   "subtitulo": "A teoria dos 100 exercícios do kotlings, com desenhos",
   "versao": "Os exemplos foram conferidos no Kotlin 2.4. O curso pede o Kotlin 2.4 e o JDK 25, ou mais novos.",
-  "pdf": "apostila-kotlin.pdf",
+  "pdf": "basico/apostila-kotlin.pdf",
   "exemplos": "O que vem depois do `//`, em verde, é o resultado da linha. O nome de um erro, como `ArithmeticException`, diz que a linha para o programa. O recado `não compila` marca o que o compilador recusa.",
   "exemplo": "2 + 2              // 4\nprintln(\"Oi\")      // Oi\nval n: Int = \"a\"   // não compila",
   "marca": "A orca"

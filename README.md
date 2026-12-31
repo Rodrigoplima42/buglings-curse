@@ -1,32 +1,44 @@
 # Apostilas do buglings
 
-São 23 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
+São 24 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
+
+## Básico
 
 | Curso | Apostila |
 |-------|----------|
-| [snakelings](https://github.com/Rodrigoplima42/snakelings), de Python | [apostila-python.pdf](pdf/apostila-python.pdf) |
-| [sharplings](https://github.com/Rodrigoplima42/sharplings), de C# | [apostila-csharp.pdf](pdf/apostila-csharp.pdf) |
-| [javalings](https://github.com/Rodrigoplima42/javalings), de Java | [apostila-java.pdf](pdf/apostila-java.pdf) |
-| [cpplings](https://github.com/Rodrigoplima42/cpplings), de C++ | [apostila-cpp.pdf](pdf/apostila-cpp.pdf) |
-| [gopherlings](https://github.com/Rodrigoplima42/gopherlings), de Go | [apostila-go.pdf](pdf/apostila-go.pdf) |
-| [coblings](https://github.com/Rodrigoplima42/coblings), de COBOL | [apostila-cobol.pdf](pdf/apostila-cobol.pdf) |
-| [crablings](https://github.com/Rodrigoplima42/crablings), de Rust | [apostila-rust.pdf](pdf/apostila-rust.pdf) |
-| [c_lings](https://github.com/Rodrigoplima42/c_lings), de C | [apostila-c.pdf](pdf/apostila-c.pdf) |
-| [bashlings](https://github.com/Rodrigoplima42/bashlings), de Bash | [apostila-bash.pdf](pdf/apostila-bash.pdf) |
-| [querylings](https://github.com/Rodrigoplima42/querylings), de SQL | [apostila-sql.pdf](pdf/apostila-sql.pdf) |
-| [jslings](https://github.com/Rodrigoplima42/jslings), de JavaScript | [apostila-javascript.pdf](pdf/apostila-javascript.pdf) |
-| [typelings](https://github.com/Rodrigoplima42/typelings), de TypeScript | [apostila-typescript.pdf](pdf/apostila-typescript.pdf) |
-| [wasmlings](https://github.com/Rodrigoplima42/wasmlings), de WebAssembly | [apostila-webassembly.pdf](pdf/apostila-webassembly.pdf) |
-| [weblings](https://github.com/Rodrigoplima42/weblings), de HTML, CSS e JS | [apostila-web.pdf](pdf/apostila-web.pdf) |
-| [elephantlings](https://github.com/Rodrigoplima42/elephantlings), de PHP | [apostila-php.pdf](pdf/apostila-php.pdf) |
-| [kotlings](https://github.com/Rodrigoplima42/kotlings), de Kotlin | [apostila-kotlin.pdf](pdf/apostila-kotlin.pdf) |
-| [gitlings](https://github.com/Rodrigoplima42/gitlings), de Git | [apostila-git.pdf](pdf/apostila-git.pdf) |
-| [ooplings](https://github.com/Rodrigoplima42/ooplings), de POO | [apostila-poo.pdf](pdf/apostila-poo.pdf) |
-| [asmlings](https://github.com/Rodrigoplima42/asmlings), de Assembly x64 | [apostila-assembly-x64.pdf](pdf/apostila-assembly-x64.pdf) |
-| [armlings](https://github.com/Rodrigoplima42/armlings), de Assembly ARM | [apostila-assembly-arm.pdf](pdf/apostila-assembly-arm.pdf) |
-| [regexlings](https://github.com/Rodrigoplima42/regexlings), de Regex | [apostila-regex.pdf](pdf/apostila-regex.pdf) |
-| [steplings](https://github.com/Rodrigoplima42/steplings), de Algoritmos | [apostila-algoritmos.pdf](pdf/apostila-algoritmos.pdf) |
-| [lunarlings](https://github.com/Rodrigoplima42/lunarlings), de Lua | [apostila-lua.pdf](pdf/apostila-lua.pdf) |
+| [snakelings](https://github.com/Rodrigoplima42/snakelings), de Python | [apostila-python.pdf](pdf/basico/apostila-python.pdf) |
+| [sharplings](https://github.com/Rodrigoplima42/sharplings), de C# | [apostila-csharp.pdf](pdf/basico/apostila-csharp.pdf) |
+| [javalings](https://github.com/Rodrigoplima42/javalings), de Java | [apostila-java.pdf](pdf/basico/apostila-java.pdf) |
+| [cpplings](https://github.com/Rodrigoplima42/cpplings), de C++ | [apostila-cpp.pdf](pdf/basico/apostila-cpp.pdf) |
+| [gopherlings](https://github.com/Rodrigoplima42/gopherlings), de Go | [apostila-go.pdf](pdf/basico/apostila-go.pdf) |
+| [coblings](https://github.com/Rodrigoplima42/coblings), de COBOL | [apostila-cobol.pdf](pdf/basico/apostila-cobol.pdf) |
+| [crablings](https://github.com/Rodrigoplima42/crablings), de Rust | [apostila-rust.pdf](pdf/basico/apostila-rust.pdf) |
+| [c_lings](https://github.com/Rodrigoplima42/c_lings), de C | [apostila-c.pdf](pdf/basico/apostila-c.pdf) |
+| [bashlings](https://github.com/Rodrigoplima42/bashlings), de Bash | [apostila-bash.pdf](pdf/basico/apostila-bash.pdf) |
+| [querylings](https://github.com/Rodrigoplima42/querylings), de SQL | [apostila-sql.pdf](pdf/basico/apostila-sql.pdf) |
+| [jslings](https://github.com/Rodrigoplima42/jslings), de JavaScript | [apostila-javascript.pdf](pdf/basico/apostila-javascript.pdf) |
+| [typelings](https://github.com/Rodrigoplima42/typelings), de TypeScript | [apostila-typescript.pdf](pdf/basico/apostila-typescript.pdf) |
+| [wasmlings](https://github.com/Rodrigoplima42/wasmlings), de WebAssembly | [apostila-webassembly.pdf](pdf/basico/apostila-webassembly.pdf) |
+| [weblings](https://github.com/Rodrigoplima42/weblings), de HTML, CSS e JS | [apostila-web.pdf](pdf/basico/apostila-web.pdf) |
+| [elephantlings](https://github.com/Rodrigoplima42/elephantlings), de PHP | [apostila-php.pdf](pdf/basico/apostila-php.pdf) |
+| [kotlings](https://github.com/Rodrigoplima42/kotlings), de Kotlin | [apostila-kotlin.pdf](pdf/basico/apostila-kotlin.pdf) |
+| [gitlings](https://github.com/Rodrigoplima42/gitlings), de Git | [apostila-git.pdf](pdf/basico/apostila-git.pdf) |
+| [ooplings](https://github.com/Rodrigoplima42/ooplings), de POO | [apostila-poo.pdf](pdf/basico/apostila-poo.pdf) |
+| [asmlings](https://github.com/Rodrigoplima42/asmlings), de Assembly x64 | [apostila-assembly-x64.pdf](pdf/basico/apostila-assembly-x64.pdf) |
+| [armlings](https://github.com/Rodrigoplima42/armlings), de Assembly ARM | [apostila-assembly-arm.pdf](pdf/basico/apostila-assembly-arm.pdf) |
+| [regexlings](https://github.com/Rodrigoplima42/regexlings), de Regex | [apostila-regex.pdf](pdf/basico/apostila-regex.pdf) |
+| [steplings](https://github.com/Rodrigoplima42/steplings), de Algoritmos | [apostila-algoritmos.pdf](pdf/basico/apostila-algoritmos.pdf) |
+| [lunarlings](https://github.com/Rodrigoplima42/lunarlings), de Lua | [apostila-lua.pdf](pdf/basico/apostila-lua.pdf) |
+
+## Avançado
+
+Para quem já fez o curso básico da mesma linguagem.
+
+| Curso | Apostila |
+|-------|----------|
+| [sharplings2](https://github.com/Rodrigoplima42/sharplings2), de C# avançado | [apostila-csharp-avancado.pdf](pdf/avan%C3%A7ado/apostila-csharp-avancado.pdf) |
+
+## Sobre as apostilas
 
 O número de cada seção é o do exercício correspondente no curso. As marcadas com `+` são extras, sem exercício.
 
@@ -41,8 +53,8 @@ python3 montar.py python     # gera o PDF, em uns 15 segundos
 
 Para os outros, troque `python` por `csharp`, `java`, `cpp`, `go`, `cobol`, `rust`, `c`, `bash`, `sql`, `javascript`,
 `typescript`, `webassembly`, `php`, `kotlin`, `git`, `poo`, `asm`, `arm`, `regex`, `web`,
-`algoritmos` ou `lua`. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
-conferir os exemplos de C#, também do SDK do .NET 10; os de Java, do JDK 25; os de C++ e os de C, do g++ e do gcc no
+`algoritmos`, `lua` ou `csharp2`, que é o C# avançado. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
+conferir os exemplos dos dois de C#, também do SDK do .NET 10; os de Java, do JDK 25; os de C++ e os de C, do g++ e do gcc no
 Linux (foram conferidos na versão 16); os de Go, do Go 1.27; os de COBOL, do GnuCOBOL 3.2; os de Rust, do Rust 1.88 ou
 mais novo (foram conferidos no 1.101); e os de Bash, do Bash 5 no Linux (foram conferidos no 5.3). Os de SQL usam o
 SQLite que vem com o Python (foram conferidos no 3.54). Os de JavaScript e os de TypeScript precisam do Node 26 (foram
@@ -57,7 +69,7 @@ Assembly ARM, do `binutils` e do `gcc` para `aarch64-linux-gnu`, com a bibliotec
 GNU grep, do GNU sed e do Node (foram conferidos no 3.12, no 4.10 e no 26.13). Os de
 HTML, CSS e JS rodam no mesmo Chrome que faz o PDF (foram conferidos no 159). Os de Algoritmos, só do Python. Os de Lua, do Lua 5.5.
 
-Menos no Python, no de Algoritmos e no C#, dá para conferir só alguns capítulos, com `python3 conferir.py java 05 06`. Com `--erros`,
+Menos no Python, no de Algoritmos e nos dois de C#, dá para conferir só alguns capítulos, com `python3 conferir.py java 05 06`. Com `--erros`,
 aparece o que o compilador disse em cada linha marcada com `não compila`.
 
 No C++ há também a marca `indefinido`, para o que compila e não tem resultado certo. A conferência exige que o g++
@@ -136,19 +148,19 @@ funciona dentro do LÖVE: a conferência só vê se é Lua válido, sem rodar.
 
 Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol/`, `rust/`, `c/`, `bash/`,
 `sql/`, `javascript/`, `typescript/`, `webassembly/`, `php/`, `kotlin/`,
-`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/` ou `lua/`:
+`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/`, `lua/` ou `csharp2/`:
 
 - `capitulos/`: o texto, um arquivo por capítulo. Veio da teoria e dos cabeçalhos dos exercícios do curso, mas é
   uma cópia: mudar lá não muda aqui, nem o contrário. Uma seção extra se escreve `## +75 Título`, com o número da que
   vem depois.
 - `desenhos.py`: os desenhos. O texto chama cada um com `[desenho nome] legenda`.
-- `mascote.py`: a cobra, o tubarão, o javali, o ouriço, a marmota, o mamute, o caranguejo, o dinossauro, a
+- `mascote.py`: a cobra, o tubarão (o filhote e o adulto), o javali, o ouriço, a marmota, o mamute, o caranguejo, o dinossauro, a
   tartaruga, o esquilo, a abelha, a coruja, a aranha, o elefante, a foca, a preguiça, o
   camaleão, a formiga, o tatu, a zebra, o pato, o ratinho ou a oncinha, com as formas do logo.
 - `cores.py` e `tema.css`: as cores do logo, para os desenhos e para as páginas.
-- `curso.json`: o nome, os créditos e as frases que mudam de um curso para o outro. `exercicios` diz quantos são, quando
+- `curso.json`: o nome, a pasta do PDF (`basico` ou `avançado`), os créditos e as frases que mudam de um curso para o outro. `exercicios` diz quantos são, quando
   não são 100, e `pratica`, como eles são.
-- `conferir/`, em todos menos no Python e no de Algoritmos: o programa que compila e roda os exemplos. O `conferir.py` o chama sozinho.
+- `conferir/`, em todos menos no Python e no de Algoritmos: o programa que compila e roda os exemplos. O `conferir.py` o chama sozinho. O de `csharp2/` usa o de `csharp/`.
 
 Em `base/` está o que serve para todas: o visual, as letras, as peças dos desenhos e as cores do código. O `exemplos.py`,
 que parte os exemplos em comandos, serve às conferências de PHP e de Kotlin. O

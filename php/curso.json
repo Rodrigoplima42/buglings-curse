@@ -6,7 +6,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/elephantlings",
   "subtitulo": "A teoria dos 100 exercícios do elephantlings, com desenhos",
   "versao": "Os exemplos foram conferidos no PHP 8.5. O curso pede o PHP 8.3, ou mais novo, com a extensão mbstring.",
-  "pdf": "apostila-php.pdf",
+  "pdf": "basico/apostila-php.pdf",
   "exemplos": "O que vem depois do `//`, em verde, é o resultado da linha. Uma linha sem `;` é uma expressão, e mostra quanto ela vale. O nome de um erro, como `TypeError`, diz que a linha para o programa. A marca `<?php`, que abre todo arquivo, só aparece quando faz falta.",
   "exemplo": "2 + 2              // 4\necho \"Oi, Lia!\";   // Oi, Lia!\nintdiv(1, 0)       // DivisionByZeroError",
   "marca": "O ratinho"

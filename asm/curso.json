@@ -6,7 +6,7 @@
   "repositorio": "https://github.com/Rodrigoplima42/asmlings",
   "subtitulo": "A teoria dos 60 exercícios do asmlings, com desenhos",
   "versao": "Os exemplos rodaram no Linux, com o NASM 3.02. O curso pede o 2.16.",
-  "pdf": "apostila-assembly-x64.pdf",
+  "pdf": "basico/apostila-assembly-x64.pdf",
   "exercicios": 60,
   "exemplos": "Depois do `;`, em verde, está o que a linha deixou no registrador, na flag ou na memória. O `tela:` é o que apareceu, o `não monta` é o que o NASM recusa, e o `cai`, a linha que derruba o programa.",
   "exemplo": "mov rax, 10\nadd rax, 5       ; rax = 15\ncmp rax, 15      ; ZF = 1\nmov rex, 5       ; não monta",
