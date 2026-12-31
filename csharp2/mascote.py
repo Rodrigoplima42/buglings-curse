@@ -148,7 +148,7 @@ def mina(x, y, s=1.0, cor=LINGUA):
 def piloto(x, y, s=1.0, nome="", vira=False, opaco=1):
     """Um peixe-piloto: uma thread. Nada para a direita. x, y é o meio, e o nome vai no corpo."""
     d = f'<path d="M-40 0 L-62 -20 L-56 0 L-62 20 Z" fill="{ACO}" stroke="{PRETO}" stroke-width="2.5" stroke-linejoin="round"/>'
-    d += f'<path d="M-12 -20 Q0 -34 18 -32 L14 -18 Z M-4 20 Q2 30 14 30 L12 18 Z" fill="{ACO}" stroke="{PRETO}" stroke-width="2.5" stroke-linejoin="round"/>'
+    d += f'<path d="M20 -19 Q8 -34 -20 -34 Q-10 -28 -12 -18 Z M12 19 Q6 31 -14 32 Q-6 26 -8 18 Z" fill="{ACO}" stroke="{PRETO}" stroke-width="2.5" stroke-linejoin="round"/>'
     corpo = "M-46 0 C-30 -20 0 -26 24 -20 C42 -15 50 -6 52 0 C50 8 42 16 24 20 C0 26 -30 20 -46 0 Z"
     d += f'<path d="{corpo}" fill="{ACO_C}"/><path d="M-34 -10 L-30 12 L-24 15 L-26 -15 Z M18 -21.5 L14 21.5 L23 20.5 L27 -19 Z" fill="{ACO}"/>'
     d += f'<path d="{corpo}" fill="none" stroke="{PRETO}" stroke-width="2.5"/>' + bola(37, -4, 4, NOITE) + linha("M42 7 Q46 7 49 4", PRETO, 2.5)
