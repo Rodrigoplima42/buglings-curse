@@ -1,6 +1,6 @@
 # Apostilas do buglings
 
-São 21 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
+São 23 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
 
 | Curso | Apostila |
 |-------|----------|
@@ -25,6 +25,8 @@ São 21 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler 
 | [asmlings](https://github.com/Rodrigoplima42/asmlings), de Assembly x64 | [apostila-assembly-x64.pdf](pdf/apostila-assembly-x64.pdf) |
 | [armlings](https://github.com/Rodrigoplima42/armlings), de Assembly ARM | [apostila-assembly-arm.pdf](pdf/apostila-assembly-arm.pdf) |
 | [regexlings](https://github.com/Rodrigoplima42/regexlings), de Regex | [apostila-regex.pdf](pdf/apostila-regex.pdf) |
+| [steplings](https://github.com/Rodrigoplima42/steplings), de Algoritmos | [apostila-algoritmos.pdf](pdf/apostila-algoritmos.pdf) |
+| [lunarlings](https://github.com/Rodrigoplima42/lunarlings), de Lua | [apostila-lua.pdf](pdf/apostila-lua.pdf) |
 
 O número de cada seção é o do exercício correspondente no curso. As marcadas com `+` são extras, sem exercício.
 
@@ -38,7 +40,8 @@ python3 montar.py python     # gera o PDF, em uns 15 segundos
 ```
 
 Para os outros, troque `python` por `csharp`, `java`, `cpp`, `go`, `cobol`, `rust`, `c`, `bash`, `sql`, `javascript`,
-`typescript`, `webassembly`, `php`, `kotlin`, `git`, `poo`, `asm`, `arm`, `regex` ou `web`. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
+`typescript`, `webassembly`, `php`, `kotlin`, `git`, `poo`, `asm`, `arm`, `regex`, `web`,
+`algoritmos` ou `lua`. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
 conferir os exemplos de C#, também do SDK do .NET 10; os de Java, do JDK 25; os de C++ e os de C, do g++ e do gcc no
 Linux (foram conferidos na versão 16); os de Go, do Go 1.27; os de COBOL, do GnuCOBOL 3.2; os de Rust, do Rust 1.88 ou
 mais novo (foram conferidos no 1.101); e os de Bash, do Bash 5 no Linux (foram conferidos no 5.3). Os de SQL usam o
@@ -52,9 +55,9 @@ Os de Assembly x64, de um Linux de 64 bits com processador Intel ou AMD, do NASM
 Assembly ARM, do `binutils` e do `gcc` para `aarch64-linux-gnu`, com a biblioteca do C estática, e do QEMU, com o
 `qemu-aarch64-static` e o `qemu-system-aarch64` (foram conferidos no 11.1). Os de Regex, do
 GNU grep, do GNU sed e do Node (foram conferidos no 3.12, no 4.10 e no 26.13). Os de
-HTML, CSS e JS rodam no mesmo Chrome que faz o PDF (foram conferidos no 159).
+HTML, CSS e JS rodam no mesmo Chrome que faz o PDF (foram conferidos no 159). Os de Algoritmos, só do Python. Os de Lua, do Lua 5.5.
 
-Menos no Python e no C#, dá para conferir só alguns capítulos, com `python3 conferir.py java 05 06`. Com `--erros`,
+Menos no Python, no de Algoritmos e no C#, dá para conferir só alguns capítulos, com `python3 conferir.py java 05 06`. Com `--erros`,
 aparece o que o compilador disse em cada linha marcada com `não compila`.
 
 No C++ há também a marca `indefinido`, para o que compila e não tem resultado certo. A conferência exige que o g++
@@ -124,9 +127,16 @@ código que não aparece na folha, e `[arquivo clima.json]`, um arquivo que o `f
 JavaScript, que têm de valer na página, e também não aparece. As marcas são `/* ignorada: ... */`, para a linha de CSS que
 o navegador recusa, `<!-- errado: ... -->`, para o HTML com um engano, e, no JavaScript, as da apostila de JavaScript.
 
+No de Algoritmos, os exemplos são de Python, com as mesmas marcas. O texto explica cada algoritmo com uma receita e um
+desenho, sem mostrar o código que o exercício pede.
+
+No Lua, `-->` diz o que aparece na tela, e `-- erro:`, a mensagem do que o Lua recusa ou do que derruba o programa.
+`-- digitado:` é o que a pessoa digita, um bloco com `-- nome.lua` vira arquivos, e um que começa com `-- no LÖVE` só
+funciona dentro do LÖVE: a conferência só vê se é Lua válido, sem rodar.
+
 Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol/`, `rust/`, `c/`, `bash/`,
 `sql/`, `javascript/`, `typescript/`, `webassembly/`, `php/`, `kotlin/`,
-`git/`, `poo/`, `asm/`, `arm/`, `regex/` ou `web/`:
+`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/` ou `lua/`:
 
 - `capitulos/`: o texto, um arquivo por capítulo. Veio da teoria e dos cabeçalhos dos exercícios do curso, mas é
   uma cópia: mudar lá não muda aqui, nem o contrário. Uma seção extra se escreve `## +75 Título`, com o número da que
@@ -134,11 +144,11 @@ Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol
 - `desenhos.py`: os desenhos. O texto chama cada um com `[desenho nome] legenda`.
 - `mascote.py`: a cobra, o tubarão, o javali, o ouriço, a marmota, o mamute, o caranguejo, o dinossauro, a
   tartaruga, o esquilo, a abelha, a coruja, a aranha, o elefante, a foca, a preguiça, o
-  camaleão, a formiga, o tatu, a zebra ou o pato, com as formas do logo.
+  camaleão, a formiga, o tatu, a zebra, o pato, o ratinho ou a oncinha, com as formas do logo.
 - `cores.py` e `tema.css`: as cores do logo, para os desenhos e para as páginas.
 - `curso.json`: o nome, os créditos e as frases que mudam de um curso para o outro. `exercicios` diz quantos são, quando
   não são 100, e `pratica`, como eles são.
-- `conferir/`, em todos menos no Python: o programa que compila e roda os exemplos. O `conferir.py` o chama sozinho.
+- `conferir/`, em todos menos no Python e no de Algoritmos: o programa que compila e roda os exemplos. O `conferir.py` o chama sozinho.
 
 Em `base/` está o que serve para todas: o visual, as letras, as peças dos desenhos e as cores do código. O `exemplos.py`,
 que parte os exemplos em comandos, serve às conferências de PHP e de Kotlin. O
@@ -149,7 +159,7 @@ que parte os exemplos em comandos, serve às conferências de PHP e de Kotlin. O
 
 Crie uma pasta como a `csharp/`, com os mesmos arquivos. Em `base/realce.py`, ensine a colorir a linguagem nova. Para
 conferir os exemplos, o `conferir.py` sabe rodar Python, C#, Java, C++, Go, COBOL, Rust, C, Bash, SQL, JavaScript,
-TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly, Regex, HTML e CSS: outra linguagem precisa do seu próprio jeito.
+TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly, Regex, HTML, CSS e Lua: outra linguagem precisa do seu próprio jeito.
 
 ## Licença
 

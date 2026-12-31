@@ -1,0 +1,32 @@
+/* As cores saem do logo do lunarlings: o azul da noite, o amarelo da lua e o laranja da oncinha. */
+:root {
+  --faixa: #353b87; --sobre-faixa: #ffe9a3; --marcador: #c98a1c;
+  --numero: #5a62c0; --codigo: #7a4a12;
+  --papel: #f6f7fd; --papel-escuro: #d5d9f0;
+  --palavra: #96560a; --texto: #3a50b8; --classe: #7a3fa8; --resultado: #23774f;
+}
+
+/* O número da seção fica na lua cheia, e a oncinha espia por trás. */
+.secao h2 { min-height: 18.4mm; padding-top: 1mm; margin-bottom: 0.8mm; }
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 17.6mm; top: 0.6mm; padding-top: 8.6mm; font-size: 13.5pt; color: #4a2d12; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 14.5mm; height: 17.6mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 176'%3E%3Cg transform='translate(-6.700000000000003 -12.899999999999999) scale(0.66)'%3E%3Ccircle cx='76' cy='64' r='21' fill='%23F4B04A' stroke='%236B3E12' stroke-width='3'/%3E%3Ccircle cx='77' cy='66' r='11' fill='%23F3B7A6' stroke='none' stroke-width='0'/%3E%3Cg transform='translate(240 0) scale(-1 1)'%3E%3Ccircle cx='76' cy='64' r='21' fill='%23F4B04A' stroke='%236B3E12' stroke-width='3'/%3E%3Ccircle cx='77' cy='66' r='11' fill='%23F3B7A6' stroke='none' stroke-width='0'/%3E%3C/g%3E%3Cpath d='M120 50 C156 50 178 76 178 106 C178 144 152 168 120 168 C88 168 62 144 62 106 C62 76 84 50 120 50 Z' fill='%23F4B04A' stroke='%236B3E12' stroke-width='3'/%3E%3Ccircle cx='97' cy='67' r='6' fill='%23C97F22' stroke='%236B3E12' stroke-width='3.4' stroke-dasharray='6.8 2.6'/%3E%3Ccircle cx='143' cy='67' r='6' fill='%23C97F22' stroke='%236B3E12' stroke-width='3.4' stroke-dasharray='6.8 2.6'/%3E%3Ccircle cx='120' cy='75' r='5.5' fill='%23C97F22' stroke='%236B3E12' stroke-width='3.4' stroke-dasharray='6.2 2.4'/%3E%3Ccircle cx='74' cy='94' r='4.5' fill='%23C97F22' stroke='%236B3E12' stroke-width='3.4' stroke-dasharray='5.1 2.0'/%3E%3Ccircle cx='166' cy='94' r='4.5' fill='%23C97F22' stroke='%236B3E12' stroke-width='3.4' stroke-dasharray='5.1 2.0'/%3E%3Ccircle cx='73' cy='128' r='5' fill='%23C97F22' stroke='%236B3E12' stroke-width='3.4' stroke-dasharray='5.7 2.2'/%3E%3Ccircle cx='167' cy='128' r='5' fill='%23C97F22' stroke='%236B3E12' stroke-width='3.4' stroke-dasharray='5.7 2.2'/%3E%3Cpath d='M112 58 l3 5 M128 58 l-3 5' fill='none' stroke='%236B3E12' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M120 104 C136 98 152 110 150 126 C148 144 134 150 120 150 C106 150 92 144 90 126 C88 110 104 98 120 104 Z' fill='%23FFF3DC'/%3E%3Cpath d='M80 80 Q90 73 101 79 M139 79 Q150 73 160 80' fill='none' stroke='%23FFF3DC' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='102' cy='119' r='2' fill='%236B3E12' stroke='none' stroke-width='0'/%3E%3Ccircle cx='98' cy='125' r='2' fill='%236B3E12' stroke='none' stroke-width='0'/%3E%3Ccircle cx='138' cy='119' r='2' fill='%236B3E12' stroke='none' stroke-width='0'/%3E%3Ccircle cx='142' cy='125' r='2' fill='%236B3E12' stroke='none' stroke-width='0'/%3E%3Cpath d='M109 125 l3 8 l4 -6 Z M131 125 l-3 8 l-4 -6 Z' fill='%23FFFFFF' stroke='%23C9A27A' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M105 121 Q113 130 120 121 Q127 130 135 121' fill='none' stroke='%236B3E12' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M109 108 Q120 102 131 108 Q129 118 120 119 Q111 118 109 108 Z' fill='%23D9606A'/%3E%3Cellipse cx='91' cy='96' rx='9' ry='11' fill='%232B1B12'/%3E%3Ccircle cx='94' cy='92' r='3.4' fill='%23FFFFFF' stroke='none' stroke-width='0'/%3E%3Cellipse cx='149' cy='96' rx='9' ry='11' fill='%232B1B12'/%3E%3Ccircle cx='152' cy='92' r='3.4' fill='%23FFFFFF' stroke='none' stroke-width='0'/%3E%3Cellipse cx='76' cy='113' rx='8' ry='5' fill='%23F0806A' opacity='0.7'/%3E%3Cellipse cx='164' cy='113' rx='8' ry='5' fill='%23F0806A' opacity='0.7'/%3E%3C/g%3E%3Ccircle cx='72.5' cy='122' r='50' fill='%23FFE9A3' stroke='%23B98A1D' stroke-width='6'/%3E%3Ccircle cx='40' cy='146' r='7' fill='%23F3D37A' stroke='none' stroke-width='0'/%3E%3Ccircle cx='104' cy='150' r='6' fill='%23F3D37A' stroke='none' stroke-width='0'/%3E%3Ccircle cx='108' cy='96' r='5' fill='%23F3D37A' stroke='none' stroke-width='0'/%3E%3Ccircle cx='34' cy='104' r='4' fill='%23F3D37A' stroke='none' stroke-width='0'/%3E%3Cellipse cx='42' cy='81' rx='14' ry='10' fill='%23F4B04A' stroke='%236B3E12' stroke-width='3'/%3E%3Cpath d='M38 82 v6 M46 82 v6' fill='none' stroke='%236B3E12' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='103' cy='81' rx='14' ry='10' fill='%23F4B04A' stroke='%236B3E12' stroke-width='3'/%3E%3Cpath d='M99 82 v6 M107 82 v6' fill='none' stroke='%236B3E12' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
+
+/* Uma seção não começa no pé da página, longe do primeiro exemplo. */
+.secao > h2 + p:has(+ pre, + p + pre, + figure), .secao > h2 + p + p:has(+ pre, + figure) { break-after: avoid; break-inside: avoid; }
+
+/* A página 2 tem de caber em uma folha. */
+.frente h1 { margin-bottom: 5mm; }
+.frente .tema { margin-top: 6mm; }
+.legenda { gap: 2mm 8mm; margin-top: 2mm; }
+.creditos { margin-top: 5mm; padding-top: 4mm; }
+
+/* A faixa é escura, então o título da abertura é branco. */
+.abertura h1 { color: #fff; }

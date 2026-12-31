@@ -316,6 +316,21 @@ ASM_X64 = re.compile(
     re.VERBOSE | re.MULTILINE,
 )
 
+PALAVRAS_LUA = "and break do else elseif end false for function global goto if in local nil not or repeat return then true until while"
+BIBLIOTECAS_LUA = "coroutine debug io love math os package string table utf8"
+
+# A classe é uma biblioteca, o self, um nome com maiúscula, um campo especial (__index) e uma marca (<const>).
+LUA = re.compile(
+    r"""
+    (?P<r>--\[\[[\s\S]*?\]\]|--.*)
+    |(?P<t>"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\[\[[\s\S]*?\]\])
+    |(?P<c>\b(?:BIBLIOTECAS)(?=\.\w)|\bself\b|\b__\w+|\b_G\b|<(?:const|close)>|::\w+::|\b[A-Z]\w*)
+    |(?P<p>(?<![.\w])(?:PALAVRAS)\b)
+    |(?P<n>\b0x[\da-fA-F]+\b|\b\d+(?:\.\d+)?\b)
+    """.replace("PALAVRAS", "|".join(PALAVRAS_LUA.split())).replace("BIBLIOTECAS", "|".join(BIBLIOTECAS_LUA.split())),
+    re.VERBOSE | re.MULTILINE,
+)
+
 INSTRUCOES_ARM = """mov movk movi neg add adds sub subs mul madd msub umulh umull smull sdiv udiv and orr eor bic lsl lsr asr ubfx sxt[bhw] uxt[bh]
 adr adrp ldr ldrs?[bh] ldrsw str str[bh] ldp stp ldxr stxr ldaxr stlr ldadd cmp cset csel cinc cbn?z tbn?z b(?:\\.?(?:eq|ne|gt|ge|lt|le|lo|ls|hi|hs))? blr? ret eret svc hvc nop mrs msr isb
 fmov fadd fsub fmul fdiv fabd fcmp fcvt fcvt[anmpz]s scvtf dup umov addv cmeq cmgt bsl"""
@@ -400,7 +415,7 @@ def do_terminal(codigo):
     return "\n".join(f'<span class="xk">$</span> {colorir(l[2:], "Bash")}' if l.startswith("$ ") else f'<span class="r">{escape(l, quote=False)}</span>' for l in codigo.split("\n"))
 
 
-LINGUAGENS = {"Python": PYTHON, "C#": CSHARP, "Java": JAVA, "C++": CPP, "Go": GO, "COBOL": COBOL, "Rust": RUST, "C": C, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON}
+LINGUAGENS = {"Python": PYTHON, "C#": CSHARP, "Java": JAVA, "C++": CPP, "Go": GO, "COBOL": COBOL, "Rust": RUST, "C": C, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA}
 
 
 def lingua(codigo, linguagem):
