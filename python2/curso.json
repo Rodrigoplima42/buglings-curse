@@ -1,0 +1,15 @@
+{
+  "linguagem": "Python avançado",
+  "curso": "snakelings2",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/snakelings2",
+  "subtitulo": "A teoria dos 80 exercícios do snakelings2, com desenhos",
+  "versao": "Os exemplos foram conferidos no Python 3.15. O curso pede o 3.12 ou mais novo.",
+  "pdf": "avançado/apostila-python-avancado.pdf",
+  "exercicios": 80,
+  "pratica": "programas quebrados ou incompletos, que você conserta e vê funcionar na hora",
+  "exemplos": "É a continuação da apostila de Python: conta com funções, listas, dicionários, classes e exceções. O que vem depois do `#`, em verde, é o resultado da linha, ou o que ela mostra na tela. O nome de um erro, como `TypeError`, marca a linha que derruba o programa.",
+  "exemplo": "max([4, 9, 2])      # 9\nprint(\"Oi\")         # Oi\nlen(5)              # TypeError",
+  "marca": "O ovo mordido"
+}

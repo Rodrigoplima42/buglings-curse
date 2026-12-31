@@ -1,0 +1,30 @@
+/* As cores saem do logo do snakelings2: o ocre do fundo, o verde da naja e o amarelo dos olhos. */
+:root {
+  --faixa: #a87408; --sobre-faixa: #fbefcf; --marcador: #a87408;
+  --numero: #2f7049; --codigo: #23583a;
+  --papel: #fbf9f1; --papel-escuro: #ddd5bf;
+  --palavra: #a82a36; --texto: #8a5a06; --classe: #2c62be; --resultado: #23774f;
+}
+
+.capa .colecao, .abertura h1 { color: #ffffff; }
+.capa h1 { font-size: 52pt; }
+
+/* A legenda daqui tem duas linhas a mais que as outras. */
+.frente h1 { margin-bottom: 4mm; }
+.frente .tema { margin-top: 4mm; margin-bottom: 1mm; }
+.legenda { gap: 0.5mm 8mm; margin-top: 1mm; }
+.legenda svg { max-height: 14.5mm; }
+.creditos { margin-top: 2mm; padding-top: 2mm; }
+.sumario section { margin-bottom: 3.2mm; }
+.sumario .cap { font-size: 12pt; margin-bottom: 0.6mm; }
+.sumario a.linha { font-size: 8.8pt; line-height: 1.38; }
+
+/* O número da seção fica no capuz aberto da naja, visto de costas, com a coroa de casca em cima. */
+.secao h2 { min-height: 17.5mm; }
+.secao h2 > i {
+  width: 16mm; height: 16mm; padding-top: 1.6mm; color: #ffffff;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 13 C78 11 97 28 98 50 C98 70 84 84 74 96 C62 99 38 99 26 96 C16 84 2 70 2 50 C3 28 22 11 50 13 Z' fill='%2323583A' stroke='%2307150D' stroke-width='3'/%3E%3Cg fill='%23E0A81E' stroke='%2307150D' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M17 37 C8 48 9 62 16 72 C17 60 18 50 23 42 Z'/%3E%3Cpath d='M83 37 C92 48 91 62 84 72 C83 60 82 50 77 42 Z'/%3E%3C/g%3E%3Cpath d='M29 27 L25 9 L35 16 L41 4 L46 12 L51 1 L57 12 L64 5 L67 16 L76 10 L72 27 C60 20 41 20 29 27 Z' fill='%23E9DFCF' stroke='%238D7F66' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
