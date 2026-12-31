@@ -415,7 +415,23 @@ def do_terminal(codigo):
     return "\n".join(f'<span class="xk">$</span> {colorir(l[2:], "Bash")}' if l.startswith("$ ") else f'<span class="r">{escape(l, quote=False)}</span>' for l in codigo.split("\n"))
 
 
-LINGUAGENS = {"Python": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "Go": GO, "COBOL": COBOL, "Rust": RUST, "C": C, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA}
+PALAVRAS_RUBY = """alias and begin break case class def do else elsif end ensure extend false for if in include module next nil not or prepend
+private raise redo refine require rescue retry return self super then true undef unless until using when while yield loop"""
+
+# Um símbolo tem a cor de um tipo, e um nome com @, a de uma classe. O que está em #{ } fica com a cor do texto.
+RUBY = re.compile(
+    r"""
+    (?P<t>"(?:\\.|\#\{(?:[^{}"]|"[^"]*"|\{[^{}]*\})*\}|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|%w\[[^\]]*\]|(?<=[(,])\s?/(?:\\.|[^/\\\n])+/)
+    |(?P<r>\#.*)
+    |(?P<k>(?<![:\w]):[A-Za-z_]\w*[?!]?|\b[A-Za-z_]\w*:(?!:)(?=[\s,)}]|$)|\b(?:attr_reader|attr_writer|attr_accessor)\b)
+    |(?P<c>(?<!\w)@\w+|(?<!\w)\$\d|\b[A-Z]\w*)
+    |(?P<p>(?<![.\w])(?:PALAVRAS)\b(?![?!:])|\bblock_given\?|->)
+    |(?P<n>\b0x[\da-fA-F]+\b|\b\d[\d_]*(?:\.\d+)?\b)
+    """.replace("PALAVRAS", "|".join(PALAVRAS_RUBY.split())),
+    re.VERBOSE | re.MULTILINE,
+)
+
+LINGUAGENS = {"Python": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "Go": GO, "COBOL": COBOL, "Rust": RUST, "C": C, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY}
 
 
 def lingua(codigo, linguagem):

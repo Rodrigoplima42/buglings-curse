@@ -1,6 +1,6 @@
 # Apostilas do buglings
 
-São 25 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
+São 26 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
 
 ## Básico
 
@@ -29,6 +29,7 @@ São 25 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler 
 | [regexlings](https://github.com/Rodrigoplima42/regexlings), de Regex | [apostila-regex.pdf](pdf/basico/apostila-regex.pdf) |
 | [steplings](https://github.com/Rodrigoplima42/steplings), de Algoritmos | [apostila-algoritmos.pdf](pdf/basico/apostila-algoritmos.pdf) |
 | [lunarlings](https://github.com/Rodrigoplima42/lunarlings), de Lua | [apostila-lua.pdf](pdf/basico/apostila-lua.pdf) |
+| [rubylings](https://github.com/Rodrigoplima42/rubylings), de Ruby | [apostila-ruby.pdf](pdf/basico/apostila-ruby.pdf) |
 
 ## Avançado
 
@@ -54,7 +55,7 @@ python3 montar.py python     # gera o PDF, em uns 15 segundos
 
 Para os outros, troque `python` por `csharp`, `java`, `cpp`, `go`, `cobol`, `rust`, `c`, `bash`, `sql`, `javascript`,
 `typescript`, `webassembly`, `php`, `kotlin`, `git`, `poo`, `asm`, `arm`, `regex`, `web`,
-`algoritmos`, `lua`, `csharp2`, que é o C# avançado, ou `java2`, o Java avançado. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
+`algoritmos`, `lua`, `ruby`, `csharp2`, que é o C# avançado, ou `java2`, o Java avançado. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
 conferir os exemplos dos dois de C#, também do SDK do .NET 10; os dos dois de Java, do JDK 25; os de C++ e os de C, do g++ e do gcc no
 Linux (foram conferidos na versão 16); os de Go, do Go 1.27; os de COBOL, do GnuCOBOL 3.2; os de Rust, do Rust 1.88 ou
 mais novo (foram conferidos no 1.101); e os de Bash, do Bash 5 no Linux (foram conferidos no 5.3). Os de SQL usam o
@@ -69,6 +70,7 @@ Assembly ARM, do `binutils` e do `gcc` para `aarch64-linux-gnu`, com a bibliotec
 `qemu-aarch64-static` e o `qemu-system-aarch64` (foram conferidos no 11.1). Os de Regex, do
 GNU grep, do GNU sed e do Node (foram conferidos no 3.12, no 4.10 e no 26.13). Os de
 HTML, CSS e JS rodam no mesmo Chrome que faz o PDF (foram conferidos no 159). Os de Algoritmos, só do Python. Os de Lua, do Lua 5.5.
+Os de Ruby, do Ruby 3.4 ou mais novo (foram conferidos no 4.0).
 
 Menos no Python, no de Algoritmos e nos dois de C#, dá para conferir só alguns capítulos, com `python3 conferir.py java 05 06`. Com `--erros`,
 aparece o que o compilador disse em cada linha marcada com `não compila`.
@@ -149,9 +151,13 @@ No Lua, `-->` diz o que aparece na tela, e `-- erro:`, a mensagem do que o Lua r
 `-- digitado:` é o que a pessoa digita, um bloco com `-- nome.lua` vira arquivos, e um que começa com `-- no LÖVE` só
 funciona dentro do LÖVE: a conferência só vê se é Lua válido, sem rodar.
 
+No Ruby, o `#` mostra o valor da linha, como o `p` o escreve, ou o que o `puts` põe na tela. O nome de um erro, como
+`NoMethodError`, marca o que derruba o programa, e pode vir com a mensagem. Uma saída de várias linhas vem depois de uma linha em
+branco, e `# erro de sintaxe` marca o que o Ruby nem começa a rodar.
+
 Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol/`, `rust/`, `c/`, `bash/`,
 `sql/`, `javascript/`, `typescript/`, `webassembly/`, `php/`, `kotlin/`,
-`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/`, `lua/`, `csharp2/` ou `java2/`:
+`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/`, `lua/`, `ruby/`, `csharp2/` ou `java2/`:
 
 - `capitulos/`: o texto, um arquivo por capítulo. Veio da teoria e dos cabeçalhos dos exercícios do curso, mas é
   uma cópia: mudar lá não muda aqui, nem o contrário. Uma seção extra se escreve `## +75 Título`, com o número da que
@@ -159,7 +165,7 @@ Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol
 - `desenhos.py`: os desenhos. O texto chama cada um com `[desenho nome] legenda`.
 - `mascote.py`: a cobra, o tubarão e o javali (o filhote e o adulto de cada um), o ouriço, a marmota, o mamute, o caranguejo, o dinossauro, a
   tartaruga, o esquilo, a abelha, a coruja, a aranha, o elefante, a foca, a preguiça, o
-  camaleão, a formiga, o tatu, a zebra, o pato, o ratinho ou a oncinha, com as formas do logo.
+  camaleão, a formiga, o tatu, a zebra, o pato, o ratinho, a oncinha ou a raposinha, com as formas do logo.
 - `cores.py` e `tema.css`: as cores do logo, para os desenhos e para as páginas.
 - `curso.json`: o nome, a pasta do PDF (`basico` ou `avançado`), os créditos e as frases que mudam de um curso para o outro. `exercicios` diz quantos são, quando
   não são 100, e `pratica`, como eles são.
@@ -174,7 +180,7 @@ que parte os exemplos em comandos, serve às conferências de PHP e de Kotlin. O
 
 Crie uma pasta como a `csharp/`, com os mesmos arquivos. Em `base/realce.py`, ensine a colorir a linguagem nova. Para
 conferir os exemplos, o `conferir.py` sabe rodar Python, C#, Java, C++, Go, COBOL, Rust, C, Bash, SQL, JavaScript,
-TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly, Regex, HTML, CSS e Lua: outra linguagem precisa do seu próprio jeito.
+TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly, Regex, HTML, CSS, Lua e Ruby: outra linguagem precisa do seu próprio jeito.
 
 ## Licença
 

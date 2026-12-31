@@ -1,0 +1,13 @@
+{
+  "linguagem": "Ruby",
+  "curso": "rubylings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/rubylings",
+  "subtitulo": "A teoria dos 100 exercícios do rubylings, com desenhos",
+  "versao": "Os exemplos foram conferidos no Ruby 4.0. O curso pede o Ruby 3.4 ou mais novo.",
+  "pdf": "basico/apostila-ruby.pdf",
+  "exemplos": "O que vem depois do `#`, em verde, é o resultado da linha, ou o erro que ela dá. Uma saída de várias linhas aparece no fim.",
+  "exemplo": "2 + 2          # 4\nputs \"Oi\"      # Oi\nnil.upcase     # NoMethodError",
+  "marca": "O rubi rachado"
+}
