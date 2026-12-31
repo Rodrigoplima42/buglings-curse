@@ -9,6 +9,7 @@
 //     IO.println("oi");           // oi                      o que foi mostrado na tela
 //     Integer.parseInt("oi")      // NumberFormatException   a exceção
 //     int dia = "dez";            // não compila             o compilador precisa mesmo recusar
+//     List crua = textos;         // o javac avisa           o compilador precisa avisar, e só nas linhas marcadas
 // e também a saída inteira, quando ela vem em comentários depois do código. Os comentários que não são
 // resultado aparecem no fim, para ninguém achar que foram conferidos.
 
@@ -75,7 +76,7 @@ final String ANOTADOR = """
 
 final Pattern NOTA = Pattern.compile("(?s)^(.*\\S) {2,}// ([^\\n]*)$");
 final Pattern EXCECAO = Pattern.compile("\\w+(Exception|Error)");
-final Pattern TIPO = Pattern.compile("(?s)^(@\\w+\\s+)*((public|static|final|abstract|sealed|non-sealed)\\s+)*(class|record|enum|interface)\\s.*");
+final Pattern TIPO = Pattern.compile("(?s)^(@\\w+(\\([^)]*\\))?\\s+)*((public|static|final|abstract|sealed|non-sealed)\\s+)*(class|record|enum|@?interface)\\s.*");
 final Pattern METODO = Pattern.compile("(?s)^((public|static|final)\\s+)*(<[^(]*>\\s+)?(?!return|new|else|throw)[\\w<>\\[\\], ?]+\\s+\\w+\\([^)]*\\)\\s*(throws\\s+[\\w, ]+)?\\{.*\\}$");
 final Pattern COMANDO = Pattern.compile("(?s)^(if|for|while|do|try|switch|\\{).*\\}$");
 final Pattern CHAMADA = Pattern.compile("(?s)^[\\w.]+\\(.*\\);$");
@@ -104,7 +105,7 @@ record Secao(String numero, List<String> blocos) {}
 
 record Recusada(int bloco, int linha) {}
 
-record Traducao(StringBuilder imports, StringBuilder membros, StringBuilder comandos, List<Integer> recusadas, List<String> soltos) {}
+record Traducao(StringBuilder imports, StringBuilder membros, StringBuilder comandos, List<Integer> recusadas, List<String> avisos, List<String> soltos) {}
 
 record Programa(Map<String, byte[]> classes, List<Diagnostic<? extends JavaFileObject>> erros, String codigo) {}
 
@@ -192,8 +193,19 @@ Resultado conferirSecao(Secao secao, boolean verErros) throws Exception {
 void conferir(String secao, List<String> grupo, Resultado r, boolean verErros) throws Exception {
     Programa programa = compilar(grupo, null);
     String[] linhas = programa.codigo.split("\n");
+    var avisos = new ArrayList<String>();
+    grupo.forEach(bloco -> avisos.addAll(traduzir(bloco, -1).avisos));
     for (var d : programa.erros) {
+        if (d.getKind() != Diagnostic.Kind.ERROR && d.getLineNumber() > 0 && avisos.contains(linhas[(int) d.getLineNumber() - 1].strip())) {
+            continue;
+        }
         r.problema(secao, d.getMessage(null) + "\n      " + (d.getLineNumber() > 0 ? linhas[(int) d.getLineNumber() - 1].strip() : ""));
+    }
+    for (String aviso : avisos) {
+        r.certos++;
+        if (programa.erros.stream().noneMatch(d -> d.getLineNumber() > 0 && linhas[(int) d.getLineNumber() - 1].strip().equals(aviso))) {
+            r.problema(secao, "o javac não avisa, mas o texto diz que sim: " + aviso);
+        }
     }
     for (String bloco : grupo) {
         traduzir(bloco, -1).soltos.forEach(s -> r.soltos.add("seção " + secao + ": comentário comum, não conferido: " + s));
@@ -233,7 +245,7 @@ void conferir(String secao, List<String> grupo, Resultado r, boolean verErros) t
     for (int b = 0; b < grupo.size(); b++) {
         for (int n : traduzir(grupo.get(b), -1).recusadas) {
             r.recusas++;
-            var erros = compilar(grupo, new Recusada(b, n)).erros;
+            var erros = compilar(grupo, new Recusada(b, n)).erros.stream().filter(d -> d.getKind() == Diagnostic.Kind.ERROR).toList();
             String codigo = grupo.get(b).split("\n")[n].strip();
             if (erros.isEmpty()) {
                 r.problema(secao, "compila, mas o texto diz que não: " + codigo);
@@ -294,7 +306,7 @@ JavaFileObject fonte(String nome, String codigo) {
 
 // Separa o que fica dentro do main do que fica ao lado dele, e troca as linhas com resultado por chamadas ao anotador.
 Traducao traduzir(String bloco, int ligada) {
-    var t = new Traducao(new StringBuilder(), new StringBuilder(), new StringBuilder(), new ArrayList<>(), new ArrayList<>());
+    var t = new Traducao(new StringBuilder(), new StringBuilder(), new StringBuilder(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
     String[] linhas = bloco.split("\n", -1);
     boolean temComandos = false;
     for (int n = 0; n < linhas.length; ) {
@@ -318,7 +330,7 @@ Traducao traduzir(String bloco, int ligada) {
             continue;
         }
         // Um pedaço vai de uma linha na margem até a próxima. As que começam fechando algo são continuação.
-        while (n < linhas.length && (linhas[n].isEmpty() || linhas[n].startsWith(" ") || linhas[n].startsWith("}") || linhas[n - 1].matches("@\\w+"))) {
+        while (n < linhas.length && (linhas[n].isEmpty() || linhas[n].startsWith(" ") || linhas[n].startsWith("}") || linhas[n - 1].matches("@(?!interface)\\w+.*"))) {
             if (linhas[n].isEmpty() && (n + 1 == linhas.length || !linhas[n + 1].startsWith(" "))) {
                 break;
             }
@@ -340,6 +352,12 @@ Traducao traduzir(String bloco, int ligada) {
             t.comandos.append("__main();\n");
             temComandos = true;
         } else if (TIPO.matcher(parte).matches() || METODO.matcher(parte).matches()) {
+            if (nota.startsWith("não compila")) {
+                t.recusadas.add(n - 1);
+                if (n - 1 != ligada) {
+                    continue;
+                }
+            }
             t.membros.append(parte).append("\n");
         } else {
             temComandos = true;
@@ -347,6 +365,9 @@ Traducao traduzir(String bloco, int ligada) {
             if (nota.startsWith("não compila")) {
                 t.recusadas.add(n - 1);
                 t.comandos.append(n - 1 != ligada ? "" : instrucao ? parte + "\n" : "__A.valor(" + c + ", " + parte + ", \"\");\n");
+            } else if (nota.startsWith("o javac avisa")) {
+                t.avisos.add(parte.strip());
+                t.comandos.append(parte).append("\n");
             } else if (nota.isEmpty()) {
                 t.comandos.append(parte).append("\n");
             } else if (!instrucao) {

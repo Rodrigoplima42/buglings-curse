@@ -1,0 +1,15 @@
+{
+  "linguagem": "Java avançado",
+  "curso": "javalings2",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/javalings2",
+  "subtitulo": "A teoria dos 80 exercícios do javalings2, com desenhos",
+  "versao": "Os exemplos foram conferidos no Java 25. O curso pede o JDK 25 ou mais novo.",
+  "pdf": "avançado/apostila-java-avancado.pdf",
+  "exercicios": 80,
+  "pratica": "programas quebrados ou incompletos, que você conserta e vê funcionar na hora",
+  "exemplos": "É a continuação da apostila de Java: conta com classes, interfaces, records, coleções e lambdas. O que vem depois do `//`, em verde, é o resultado da linha. Uma linha sem `;` é uma expressão, e mostra quanto ela vale. O recado `não compila` marca o que o compilador recusa.",
+  "exemplo": "List.of(4, 2).size()           // 2\nIO.println(\"Oi\");              // Oi\nList<Object> l = new ArrayList<String>();   // não compila",
+  "marca": "A xícara espetada na presa"
+}

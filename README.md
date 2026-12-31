@@ -1,6 +1,6 @@
 # Apostilas do buglings
 
-São 24 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
+São 25 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
 
 ## Básico
 
@@ -37,6 +37,7 @@ Para quem já fez o curso básico da mesma linguagem.
 | Curso | Apostila |
 |-------|----------|
 | [sharplings2](https://github.com/Rodrigoplima42/sharplings2), de C# avançado | [apostila-csharp-avancado.pdf](pdf/avan%C3%A7ado/apostila-csharp-avancado.pdf) |
+| [javalings2](https://github.com/Rodrigoplima42/javalings2), de Java avançado | [apostila-java-avancado.pdf](pdf/avan%C3%A7ado/apostila-java-avancado.pdf) |
 
 ## Sobre as apostilas
 
@@ -53,8 +54,8 @@ python3 montar.py python     # gera o PDF, em uns 15 segundos
 
 Para os outros, troque `python` por `csharp`, `java`, `cpp`, `go`, `cobol`, `rust`, `c`, `bash`, `sql`, `javascript`,
 `typescript`, `webassembly`, `php`, `kotlin`, `git`, `poo`, `asm`, `arm`, `regex`, `web`,
-`algoritmos`, `lua` ou `csharp2`, que é o C# avançado. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
-conferir os exemplos dos dois de C#, também do SDK do .NET 10; os de Java, do JDK 25; os de C++ e os de C, do g++ e do gcc no
+`algoritmos`, `lua`, `csharp2`, que é o C# avançado, ou `java2`, o Java avançado. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
+conferir os exemplos dos dois de C#, também do SDK do .NET 10; os dos dois de Java, do JDK 25; os de C++ e os de C, do g++ e do gcc no
 Linux (foram conferidos na versão 16); os de Go, do Go 1.27; os de COBOL, do GnuCOBOL 3.2; os de Rust, do Rust 1.88 ou
 mais novo (foram conferidos no 1.101); e os de Bash, do Bash 5 no Linux (foram conferidos no 5.3). Os de SQL usam o
 SQLite que vem com o Python (foram conferidos no 3.54). Os de JavaScript e os de TypeScript precisam do Node 26 (foram
@@ -71,6 +72,8 @@ HTML, CSS e JS rodam no mesmo Chrome que faz o PDF (foram conferidos no 159). Os
 
 Menos no Python, no de Algoritmos e nos dois de C#, dá para conferir só alguns capítulos, com `python3 conferir.py java 05 06`. Com `--erros`,
 aparece o que o compilador disse em cada linha marcada com `não compila`.
+
+No Java avançado, `o javac avisa` marca o que compila com um aviso.
 
 No C++ há também a marca `indefinido`, para o que compila e não tem resultado certo. A conferência exige que o g++
 avise ou que o programa caia com as proteções ligadas.
@@ -148,19 +151,19 @@ funciona dentro do LÖVE: a conferência só vê se é Lua válido, sem rodar.
 
 Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol/`, `rust/`, `c/`, `bash/`,
 `sql/`, `javascript/`, `typescript/`, `webassembly/`, `php/`, `kotlin/`,
-`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/`, `lua/` ou `csharp2/`:
+`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/`, `lua/`, `csharp2/` ou `java2/`:
 
 - `capitulos/`: o texto, um arquivo por capítulo. Veio da teoria e dos cabeçalhos dos exercícios do curso, mas é
   uma cópia: mudar lá não muda aqui, nem o contrário. Uma seção extra se escreve `## +75 Título`, com o número da que
   vem depois.
 - `desenhos.py`: os desenhos. O texto chama cada um com `[desenho nome] legenda`.
-- `mascote.py`: a cobra, o tubarão (o filhote e o adulto), o javali, o ouriço, a marmota, o mamute, o caranguejo, o dinossauro, a
+- `mascote.py`: a cobra, o tubarão e o javali (o filhote e o adulto de cada um), o ouriço, a marmota, o mamute, o caranguejo, o dinossauro, a
   tartaruga, o esquilo, a abelha, a coruja, a aranha, o elefante, a foca, a preguiça, o
   camaleão, a formiga, o tatu, a zebra, o pato, o ratinho ou a oncinha, com as formas do logo.
 - `cores.py` e `tema.css`: as cores do logo, para os desenhos e para as páginas.
 - `curso.json`: o nome, a pasta do PDF (`basico` ou `avançado`), os créditos e as frases que mudam de um curso para o outro. `exercicios` diz quantos são, quando
   não são 100, e `pratica`, como eles são.
-- `conferir/`, em todos menos no Python e no de Algoritmos: o programa que compila e roda os exemplos. O `conferir.py` o chama sozinho. O de `csharp2/` usa o de `csharp/`.
+- `conferir/`, em todos menos no Python e no de Algoritmos: o programa que compila e roda os exemplos. O `conferir.py` o chama sozinho. O de `csharp2/` usa o de `csharp/`, e o de `java2/`, o de `java/`.
 
 Em `base/` está o que serve para todas: o visual, as letras, as peças dos desenhos e as cores do código. O `exemplos.py`,
 que parte os exemplos em comandos, serve às conferências de PHP e de Kotlin. O
