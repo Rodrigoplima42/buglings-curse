@@ -431,7 +431,23 @@ RUBY = re.compile(
     re.VERBOSE | re.MULTILINE,
 )
 
-LINGUAGENS = {"Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "Go": GO, "COBOL": COBOL, "Rust": RUST, "C": C, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY}
+PALAVRAS_ELIXIR = """after alias and case catch cond def defexception defimpl defmodule defp defprotocol defstruct do else end false fn for if import in nil not
+or quote raise receive rescue require reraise true try unless use when with"""
+
+# Um átomo tem a cor de um tipo, e um nome com maiúscula ou com @, a de uma classe. O que está em #{ } fica com a cor do texto.
+ELIXIR = re.compile(
+    r"""
+    (?P<t>~[a-zA-Z](?:"(?:\\.|[^"\\\n])*"|/(?:\\.|[^/\\\n])+/)|"(?:\\.|\#\{(?:[^{}"]|"[^"]*"|\{[^{}]*\})*\}|[^"\\\n])*")
+    |(?P<r>\#.*)
+    |(?P<k>(?<![:\w]):[A-Za-z_]\w*[?!]?|\b[a-z_]\w*[?!]?:(?=\s|$))
+    |(?P<c>(?<!\w)@\w+|\b__MODULE__\b|\b[A-Z]\w*)
+    |(?P<p>(?<![.\w])(?:PALAVRAS)\b(?![?!:(]|\.)|(?<![.\w])(?:raise|not|fn|if|for|case)\b(?=\())
+    |(?P<n>\b\d[\d_]*(?:\.\d+)?\b)
+    """.replace("PALAVRAS", "|".join(PALAVRAS_ELIXIR.split())),
+    re.VERBOSE | re.MULTILINE,
+)
+
+LINGUAGENS = {"Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "Go": GO, "COBOL": COBOL, "Rust": RUST, "C": C, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR}
 
 
 def lingua(codigo, linguagem):

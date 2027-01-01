@@ -1,0 +1,35 @@
+/* As cores saem do logo do elixlings: o roxo do fundo, o rosa do axolote e o âmbar da poção. */
+:root {
+  --faixa: #4e3a8e; --sobre-faixa: #d9ccf7; --marcador: #e0588c;
+  --numero: #7b3fc4; --codigo: #6a35ac;
+  --papel: #f9f7fe; --papel-escuro: #d8d0ec;
+  --palavra: #7b3fc4; --texto: #b02e66; --classe: #1f5c94; --resultado: #23774f;
+}
+
+.capa .colecao, .abertura h1 { color: #ffffff; }
+
+/* A legenda daqui tem uma linha a mais que as outras. */
+.frente h1 { margin-bottom: 4mm; }
+.frente .tema { margin-top: 3.5mm; margin-bottom: 1mm; }
+.legenda { gap: 0.3mm 8mm; margin-top: 1mm; }
+.legenda svg { max-height: 14mm; }
+.creditos { margin-top: 2mm; padding-top: 2mm; }
+.sumario section { margin-bottom: 5mm; }
+
+/* O número da seção fica no bojo do frasco do logo. */
+.secao h2 { min-height: 19mm; }
+.secao h2 > i {
+  top: 0; width: 15mm; height: 19mm; padding-top: 7.4mm; color: #3a1a02; font-size: 13.5pt;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 76'%3E%3Cpath d='M22 11 V22 A26 26 0 1 0 38 22 V11 Z' fill='%23EAF6FF' stroke='%233A2163' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpath d='M7.5 39 Q18 33 30 38 T52.500 39 A23 23 0 1 1 7.500 39 Z' fill='%23F5A81C'/%3E%3Cpath d='M14 31 q3 -5 8 -7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='20' y='2' width='20' height='11' rx='3' fill='%23C98F55' stroke='%233A2163' stroke-width='3'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
+
+/* Um código que vem depois de "Onde se erra" fica com ele, e uma seção não começa no pé da página, longe do primeiro exemplo. */
+.erra:has(+ pre) { break-after: avoid; }
+.secao > h2 + p:has(+ pre, + p + pre, + figure), .secao > h2 + p + p:has(+ pre, + figure) { break-after: avoid; break-inside: avoid; }
+
+/* Os átomos têm o lilás dos frascos deles, e os números, o âmbar. */
+pre .k { color: #1f7a8c; }
+pre .n { color: #96590a; }

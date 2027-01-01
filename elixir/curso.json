@@ -1,0 +1,13 @@
+{
+  "linguagem": "Elixir",
+  "curso": "elixlings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/elixlings",
+  "subtitulo": "A teoria dos 100 exercícios do elixlings, com desenhos",
+  "versao": "Os exemplos foram conferidos no Elixir 1.20, com o Erlang 27. O curso pede o Elixir 1.20 ou mais novo.",
+  "pdf": "basico/apostila-elixir.pdf",
+  "exemplos": "O que vem depois do `#`, em verde, é o valor da linha, o que ela mostra na tela ou o erro que ela dá. Uma saída de várias linhas aparece no fim.",
+  "exemplo": "2 + 2              # 4\nIO.puts(\"Oi\")      # Oi\n{:ok, x} = :erro   # MatchError",
+  "marca": "O frasco quebrado"
+}
