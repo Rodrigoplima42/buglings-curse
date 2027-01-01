@@ -130,6 +130,9 @@ RUST = re.compile(
     re.VERBOSE | re.MULTILINE,
 )
 
+# Na apostila de Rust avançado, unsafe e union também são palavras da linguagem.
+RUST_AVANCADO = re.compile(RUST.pattern.replace("|use|", "|use|unsafe|union|"), re.VERBOSE | re.MULTILINE)
+
 PALAVRAS_C = """break case const continue default do else enum extern for goto if inline register restrict return sizeof static struct switch typedef
 typeof union volatile while NULL true false _Alignas _Alignof _Generic _Static_assert _Thread_local"""
 TIPOS_C = "bool char double float int long short signed unsigned void"
@@ -447,7 +450,7 @@ ELIXIR = re.compile(
     re.VERBOSE | re.MULTILINE,
 )
 
-LINGUAGENS = {"Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "Go": GO, "COBOL": COBOL, "Rust": RUST, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR}
+LINGUAGENS = {"Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR}
 
 
 def lingua(codigo, linguagem):
@@ -468,6 +471,8 @@ def lingua(codigo, linguagem):
         return "Terminal" if re.match(r"(?:nasm|cat|qemu|aarch64|echo|ls)[\w-]* ", codigo) else linguagem
     if linguagem == "C avançado":  # o código, o Makefile e os comandos
         return "Terminal" if codigo.startswith("$ ") else "Makefile" if codigo.startswith("# Makefile") else linguagem
+    if linguagem == "Rust avançado":
+        return "Terminal" if codigo.startswith("$ ") else linguagem
     if linguagem == "Regex":  # um padrão com textos ou Python, que não levam etiqueta, e os outros lugares em que se usa regex
         if codigo.startswith("$ "):
             return "Terminal"

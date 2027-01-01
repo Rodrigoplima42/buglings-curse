@@ -1,0 +1,15 @@
+{
+  "linguagem": "Rust avançado",
+  "curso": "crablings2",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/crablings2",
+  "subtitulo": "A teoria dos 80 exercícios do crablings2, com desenhos",
+  "versao": "Os exemplos foram conferidos no Linux, com o Rust 1.101. O curso pede o Rust 1.88 ou mais novo.",
+  "pdf": "avançado/apostila-rust-avancado.pdf",
+  "exercicios": 80,
+  "pratica": "programas quebrados ou incompletos, que você conserta e vê funcionar na hora",
+  "exemplos": "É a continuação da apostila de Rust: conta com posse, empréstimos, traits e closures. O que vem depois do `//`, em verde, é o resultado da linha. Alguns recados são avisos: `não compila`, `o rustc avisa`, `panic`, para o que derruba o programa, `trava`, para o que espera para sempre, e `indefinido`, quando o Rust não garante nada. Um `.await` solto conta com um executor em volta.",
+  "exemplo": "size_of::<u64>()     // 8\nprintln!(\"Oi\");      // Oi\nvec![1, 2][5];       // panic",
+  "marca": "O baiacu vermelho"
+}

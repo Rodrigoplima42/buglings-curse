@@ -1,0 +1,41 @@
+/* As cores saem do logo do crablings2: o verde do mar, aqui no fundo, e o vermelho do caranguejo. */
+:root {
+  --faixa: #14584a; --sobre-faixa: #bfe9dd; --marcador: #c73a22;
+  --numero: #b0331d; --codigo: #1a6b57;
+  --papel: #f3fbf8; --papel-escuro: #cbe6de;
+  --palavra: #bb3a20; --texto: #7d4a94; --classe: #16697a; --resultado: #23774f;
+}
+
+.capa .colecao, .abertura h1 { color: #ffffff; }
+
+/* A legenda daqui tem uma linha a mais que as outras. */
+.frente h1 { margin-bottom: 4mm; }
+.frente .tema { margin-top: 3.5mm; margin-bottom: 1mm; }
+.legenda { gap: 0.3mm 8mm; margin-top: 1mm; }
+.legenda svg { max-height: 13.5mm; }
+.creditos { margin-top: 2mm; padding-top: 2mm; }
+
+/* As 83 seções precisam caber em uma folha só do sumário. */
+.sumario section { margin-bottom: 2.4mm; }
+.sumario .cap { margin-bottom: 0.6mm; }
+.sumario a.linha { line-height: 1.26; }
+
+/* O nome dos blocos que não são de Rust. */
+pre[data-lingua] { padding-top: 4.4mm; }
+pre[data-lingua]::before {
+  content: attr(data-lingua); float: right; margin: -4.4mm 0 0; padding: 0 2mm; border-radius: 0 0 1.6mm 1.6mm;
+  background: #e3e6ec; color: #3d4657; font: 700 7.5pt/4mm Nunito; letter-spacing: 0.02em;
+}
+
+/* O número da seção fica na palma da garra do adulto. */
+.secao h2 { min-height: 20mm; padding-top: 4mm; margin-bottom: 0.5mm; } /* a garra precisa caber no título, senão a quebra de página a corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 14.5mm; top: 5.2mm; padding-top: 0; color: #fff; background: none; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 50%; top: -4.7mm; width: 14.4mm; height: 18.24mm; margin-left: -7.2mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-46 -98 90 114'%3E%3Cpath d='M2 12 C-32 12 -48 -20 -39 -53 C-34 -72 -20 -86 0 -94 C-7 -82 -9 -73 -8 -65 L1 -62 L-7 -54 L2 -50 L-4 -43 L6 -33 L9 -44 L15 -41 L14 -52 L21 -50 L19 -62 C21 -69 25 -75 33 -79 C45 -52 38 8 2 12 Z' fill='%23C73A22' stroke='%235E140A' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M-29 -58 C-34 -42 -33 -26 -25 -11' fill='none' stroke='%23FF9A7F' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }

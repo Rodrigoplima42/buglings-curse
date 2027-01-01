@@ -8,11 +8,14 @@ Confere, dentro de cada seção:
     let a: i32 = "a";        // não compila     precisa ser recusado
     let mut a = 1;           // o rustc avisa   precisa compilar, e com aviso
     v[9]                     // panic           precisa compilar, e derrubar o programa
+    fila.recv()              // trava           precisa compilar, e nunca acabar
+    lista.get_unchecked(9)   // indefinido      precisa compilar, e a biblioteca do Rust, ou um aviso dele, acusar o engano
 e a saída inteira do bloco, quando ela vem em comentários depois de uma linha em branco. Uma marca em qualquer linha de uma
 função ou de um bloco vale para ele todo. "// digitado: Ana" é uma linha que a pessoa digita.
 
 Funções e tipos vão para fora da main, e o resto para dentro dela. Os blocos de uma seção formam um programa só: quando um
 deles repete o nome de uma função ou de um tipo, começa outro. Um bloco com a própria main fica como está.
+Um .await fora de uma função roda em um executor de poucas linhas. Um bloco que começa com "$ " é do terminal, e não é conferido.
 Os outros comentários aparecem no fim, para ninguém achar que foram conferidos.
 """
 
@@ -25,10 +28,17 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
-MARCAS = ("não compila", "o rustc avisa", "panic")
+MARCAS = ("não compila", "o rustc avisa", "panic", "trava", "indefinido")
 # Um aviso destes em uma linha sem marca é um engano do exemplo. Os outros só dizem que algo sobrou.
 GRAVES = {"unused_must_use", "unreachable_patterns", "unreachable_code", "unconditional_recursion", "unused_comparisons", "unused_labels"}
-ITEM = re.compile(r"^(?:pub |unsafe |async )*(?:fn|struct|enum|impl|trait|mod|use|const|static|type|macro_rules!)\b")
+ITEM = re.compile(r"^(?:pub |unsafe |async )*(?:fn|struct|enum|impl|trait|mod|use|const|static|type|extern)\b|^macro_rules!")
+EXECUTOR = """fn __esperar(f: impl std::future::Future<Output = ()>) {
+    let mut f = std::pin::pin!(f);
+    let mut cx = std::task::Context::from_waker(std::task::Waker::noop());
+    while f.as_mut().poll(&mut cx).is_pending() {
+        std::thread::sleep(std::time::Duration::from_millis(1));
+    }
+}"""
 NOME = re.compile(r"^(?:pub |unsafe |async )*(?:fn|struct|enum|trait|mod|const|static|type) (\w+)|^impl.* for .*?(?= \{|$)")
 COMENTARIO = re.compile(r"(?:^|\s+)//(?!/) ?(.*)$")
 TEXTO = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])\'')
@@ -77,6 +87,8 @@ def codigos(arquivo):
         if linha.startswith("    ") or (not linha.strip() and bloco):
             bloco.append(linha[4:])
             continue
+        if bloco and bloco[0].startswith("$ "):
+            bloco = []
         if bloco:
             yield secao, "\n".join(bloco).strip("\n").split("\n")
             bloco = []
@@ -103,6 +115,7 @@ def ler(secao, linhas):
     p_atual, funda, solta = None, 0, False
     for linha in linhas:
         codigo, nota = separar(linha)
+        nota = "" if nota.startswith("SAFETY") else nota
         if not codigo:
             if p_atual and funda:
                 p_atual.linhas.append("")
@@ -154,6 +167,8 @@ def programas(arquivo):
 def tem_valor(x):
     """Uma expressão solta. As que acabam com chave só são um valor se não forem um laço, um if ou um bloco."""
     comando = re.match(r"(?:'\w+: *)?(?:if|for|while|loop|match|unsafe|\{)", x.cabeca)
+    if re.fullmatch(r"unsafe \{ .*[^;] \}", x.codigo):  # em uma linha só, sem ponto e vírgula no fim, dá um valor
+        return True
     return not x.item and not x.codigo.endswith(";") and not (x.codigo.endswith("}") and comando)
 
 
@@ -174,7 +189,10 @@ def fonte(p, com=None, ate=None):
             por(n, x.codigo)
     if propria:
         return "\n".join(texto) + "\n", dono
-    por(-1, "fn main() {")
+    espera = any(".await" in x.codigo for _, x in vale if not x.item)
+    if espera:
+        por(-1, EXECUTOR)
+    por(-1, "fn main() {" + " __esperar(async {" * espera)
     for n, x in enumerate(p.pecas):
         if x.abre:
             por(-1, f'print!("\\x01B{n}\\x02");')
@@ -188,7 +206,7 @@ def fonte(p, com=None, ate=None):
                 por(n, x.codigo)
         if x.saida:
             por(-1, f'print!("\\x01S{n}\\x02");')
-    por(-1, "}")
+    por(-1, " });" * espera + "}")
     return "\n".join(texto) + "\n", dono
 
 
@@ -209,18 +227,18 @@ def compilar(pasta, codigo, so_olhar=False):
     return r.returncode == 0, erros, avisos
 
 
-def rodar(pasta, p):
+def rodar(pasta, p, prazo=10):
     entrada = "\n".join(p.digitado) + ("\n" if p.digitado else "")
     try:
-        return subprocess.run(["./e"], cwd=pasta, input=entrada, capture_output=True, text=True, timeout=10)
+        return subprocess.run(["./e"], cwd=pasta, input=entrada, capture_output=True, text=True, timeout=prazo)
     except subprocess.TimeoutExpired:
-        return subprocess.CompletedProcess([], 124, "", "demorou mais de 10 segundos")
+        return subprocess.CompletedProcess([], 124, "", f"demorou mais de {prazo} segundos")
 
 
 def conferir(pasta, p):
     """(programas, resultados, marcas, problemas, erros mostrados, comentários soltos)"""
     pasta = Path(pasta)
-    r = {"resultados": 0, "não compila": 0, "o rustc avisa": 0, "panic": 0, "problemas": [], "erros": [], "soltos": []}
+    r = {"resultados": 0, **dict.fromkeys(MARCAS, 0), "problemas": [], "erros": [], "soltos": []}
     problema = lambda x, *t: r["problemas"].append(f"seção {p.secao}: PROBLEMA: {' '.join(x.codigo.split())[:110] if x else 'o programa'}\n      " + "\n      ".join(t))
     mostra = lambda x, t: r["erros"].append(f"seção {p.secao}: {' '.join(x.codigo.split())[:110]}   // {x.marca}\n      {t}")
 
@@ -245,6 +263,16 @@ def conferir(pasta, p):
                 passou, erros, _ = compilar(pasta, volta)
             r["não compila"] += not passou
             problema(x, "devia não compilar, e compilou") if passou else mostra(x, " / ".join(f"{c} {m}".strip() for _, c, m in erros[:2]))
+        elif x.marca in ("trava", "indefinido"):
+            volta, dele = fonte(p, n, n)
+            passou, erros, avisos = compilar(pasta, volta)
+            if x.marca == "trava":
+                certo = passou and rodar(pasta, p, 2).returncode == 124
+            else:
+                certo = passou and (any(dele[l - 1] == n for l, _, _ in avisos) or "unsafe precondition" in rodar(pasta, p).stderr)
+            r[x.marca] += certo
+            if not certo:
+                problema(x, f"devia ser {x.marca}, e não foi", *(m for _, _, m in erros[:2]))
         elif x.marca == "panic":
             volta, _ = fonte(p, n, n)
             passou, erros, _ = compilar(pasta, volta)
@@ -254,7 +282,7 @@ def conferir(pasta, p):
             else:
                 r["panic"] += 1
                 mostra(x, " ".join(saiu.stderr.split("panicked at")[-1].split("note:")[0].split()))
-    if any(x.marca in ("não compila", "panic") for x in p.pecas):
+    if any(x.marca and x.marca != "o rustc avisa" for x in p.pecas):
         compilar(pasta, codigo)
     saiu = rodar(pasta, p)
     if saiu.returncode:
@@ -305,7 +333,7 @@ def main():
     soma = lambda c: sum(r[c] for r in feitos)
     print(
         f"{len(lista)} programas, {soma('resultados')} resultados conferidos, {soma('não compila')} trechos que não compilam, "
-        f"{soma('o rustc avisa')} com aviso, {soma('panic')} com panic, {len(problemas)} problemas"
+        f"{soma('o rustc avisa')} com aviso, {soma('panic')} com panic, {soma('trava')} que travam, {soma('indefinido')} indefinidos, {len(problemas)} problemas"
     )
     return bool(problemas)
 
