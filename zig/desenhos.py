@@ -251,12 +251,12 @@ def funcao_guardada():
 # 3. Arrays e ponteiros
 
 
-@desenho(174)
+@desenho(182)
 def array():
     d = fila(340, 58, ("7", "9", "10"), 104, 50, 23)
     for i, x in enumerate(centros(340, 3, 104)):
-        d += mono(x, 130, f"[{i}]", 20, NOITE_M)
-    return d + nota(236, 158, "0 passos", 15) + nota(444, 158, "len - 1", 15)
+        d += mono(x, 140, f"[{i}]", 20, NOITE_M)
+    return d + nota(236, 167, "0 passos", 15) + nota(444, 167, "len - 1", 15)
 
 
 @desenho(190)
@@ -1013,11 +1013,11 @@ def _cena_2():
 
 
 def _cena_3():
-    return facho(334, 274, 240, 428, 196) + fila(334, 146, ("2", "0", "2", "7"), 94, 74, 36, cores={1: RAIO, 2: RAIO}) + _brilhos((120, 40, 11), (600, 52, 13), (470, 40, 8))
+    return g(facho(0, 0, -94, 94, -92), 334, 58, 1, 180) + fila(334, 196, ("2", "0", "2", "7"), 94, 74, 36, cores={1: RAIO, 2: RAIO}, sombra="#0E061F") + _brilhos((120, 40, 11), (600, 52, 13), (500, 100, 8))
 
 
 def _cena_4():
-    d = placa(330, 30, (("patas", "4"), ("dedos", "20"), ("neon", "true")), 120, 130, "Lagartixa", tam=26, passo=70)
+    d = placa(330, 30, (("patas", "4"), ("dedos", "16"), ("neon", "true")), 120, 130, "Lagartixa", tam=26, passo=70)
     return d + lagartixa(150, 298, 0.98, "direita", bracos=((72, 224), (190, 150))) + _neon("M40 90 L56 70 L40 52 L56 30") + _brilhos((654, 24, 11))
 
 
@@ -1061,8 +1061,9 @@ def cena(numero):
 
 def capa():
     """A lagartixa comprida da capa: cada janela é uma letra. 900 de largura por 400 de altura."""
-    d = _neon("M60 60 L96 96 L60 132 L96 168") + _neon("M700 40 L740 76 L780 40 L820 76 L856 44") + _brilhos((190, 50, 16), (560, 44, 14), (120, 350, 13), (840, 340, 17))
-    return d + raio(330, 56, 1.7, 12) + fila(412, 206, "zig", 126, 118, 66, cores={0: RAIO}) + raio(700, 340, 1.5, -14)
+    d = _neon("M60 60 L96 96 L60 132 L96 168") + _neon("M700 40 L740 76 L780 40 L820 76 L856 44") + _brilhos((190, 50, 16), (560, 44, 14), (40, 250, 12), (850, 130, 15))
+    d += f'<ellipse cx="450" cy="352" rx="425" ry="36" fill="{NOITE_P}"/>'
+    return d + raio(330, 56, 1.7, 12) + fila(412, 206, "zig", 126, 118, 66, cores={0: RAIO}, sombra="#0E061F")
 
 
 def borda(cor):
@@ -1070,7 +1071,7 @@ def borda(cor):
     def patas(y, x, passo):
         d = f'<path d="M0 560 V{y} H840 V560 Z"/>'
         while x < 870:
-            for k in (-76, -38, 0, 38, 76):
+            for k in (-66, -22, 22, 66):
                 px, py = x + 27 * math.sin(math.radians(k)), y - 8 - 25 * math.cos(math.radians(k))
                 d += f'<path d="M{x} {y - 6} L{px:.1f} {py:.1f}" stroke="{cor}" stroke-width="9" stroke-linecap="round"/><circle cx="{px:.1f}" cy="{py:.1f}" r="7.5"/>'
             d += f'<path d="M{x - 13} {y + 4} V{y - 8} A13 12 0 0 1 {x + 13} {y - 8} V{y + 4} Z"/>'

@@ -30,16 +30,18 @@ def cabeca(x, y, s=1.0, humor="feliz"):
     return g(_CABECA + _olhos(humor) + boca, x - 120 * s, y - 99 * s, s)
 
 
-def mao(x, y, s=1.0, gira=0):
-    """Uma pata do logo: cinco dedos em leque, com a ponta redonda. Os dedos vão para baixo."""
-    pontas = [(round(17 * math.sin(a), 1), round(15 * math.cos(a), 1)) for a in (math.radians(k) for k in (-82, -42, 0, 42, 82))]
-    d = "".join(linha(f"M0 0 L{px} {py}", PELE_P, 10) + bola(px, py, 7, PELE, PELE_P, 2.5) for px, py in pontas)
-    d += "".join(linha(f"M0 0 L{px} {py}", PELE, 5.5) for px, py in pontas) + bola(0, 0, 8, PELE)
+def mao(x, y, s=1.0, gira=0, pele=PELE):
+    """Uma pata do logo: quatro dedos, com a ponta redonda. Os dedos vão para baixo."""
+    dedos = "M-6.3 1 L-14 12 M-2.25 1 L-5 18 M2.25 1 L5 18 M6.3 1 L14 12"
+    d = ""
+    for cor, folga in ((PELE_P, 2.5), (pele, 0)):
+        d += f'<ellipse cx="0" cy="0" rx="{10 + folga}" ry="{7 + folga}" fill="{cor}"/>' + linha(dedos, cor, 5.5 + 2 * folga)
+        d += "".join(bola(px, py, 4.6 + folga, cor) for px, py in ((-14, 12), (-5, 18), (5, 18), (14, 12)))
     return g(d, x, y, s, gira)
 
 
-def _membro(d, largo=15):
-    return linha(d, PELE_P, largo + 6) + linha(d, PELE, largo)
+def _membro(d, largo=15, pele=PELE):
+    return linha(d, PELE_P, largo + 6) + linha(d, pele, largo)
 
 
 def lagartixa(x, y, s=1.0, humor="feliz", bracos=None, segura=""):
@@ -68,8 +70,8 @@ def centros(x, quantos, l):
     return [x + (i - (quantos - 1) / 2) * l for i in range(quantos)]
 
 
-def fila(x, y, itens, l=54, a=44, tam=18, com_cabeca=True, cores=None, humor="feliz", vazias=(), apagadas=()):
-    """Um array: a lagartixa comprida, com uma janela para cada item. x, y é o meio das janelas."""
+def fila(x, y, itens, l=54, a=44, tam=18, com_cabeca=True, cores=None, humor="feliz", vazias=(), apagadas=(), sombra="#DCE8E6"):
+    """Um array: a lagartixa comprida, com uma janela para cada item. x, y é o meio das janelas. sombra é a cor do chão embaixo das patas."""
     n = len(itens)
     alto, s = a + 18, (a + 40) / 118
     esq, dir_ = x - n * l / 2 - 12, x + n * l / 2 + 12
@@ -78,8 +80,11 @@ def fila(x, y, itens, l=54, a=44, tam=18, com_cabeca=True, cores=None, humor="fe
     c = a * 2
     d = f'<path d="M{dir_ - 12} {y - alto * 0.5:.1f} C{dir_ + c * 0.3:.1f} {y - alto * 0.46:.1f} {dir_ + c * 0.5:.1f} {y - alto * 0.02:.1f} {dir_ + c * 0.82:.1f} {y - alto * 0.3:.1f} Q{dir_ + c * 0.96:.1f} {y - alto * 0.44:.1f} {dir_ + c:.1f} {y - alto * 0.3:.1f} C{dir_ + c * 0.8:.1f} {y + alto * 0.34:.1f} {dir_ + c * 0.36:.1f} {y + alto * 0.5:.1f} {dir_ - 12} {y + alto * 0.5:.1f} Z" fill="{PELE}" stroke="{PELE_P}" stroke-width="2.8" stroke-linejoin="round"/>'
     d += linha(f"M{dir_ + c * 0.16:.1f} {y - alto * 0.32:.1f} V{y + alto * 0.36:.1f} M{dir_ + c * 0.36:.1f} {y - alto * 0.15:.1f} V{y + alto * 0.27:.1f} M{dir_ + c * 0.56:.1f} {y - alto * 0.06:.1f} V{y + alto * 0.14:.1f}", PELE_E, 4)
-    for px in (esq + a * 0.42, dir_ - a * 0.42):
-        d += mao(round(px, 1), round(pe, 1), a / 60) + _membro(f"M{px:.1f} {y + alto / 2 - 6:.1f} V{pe:.1f}", a * 0.26)
+    # As quatro patas: as duas do outro lado do corpo ficam mais para dentro, mais altas e na sombra.
+    patas = ((esq + a * 0.98, pe - a * 0.13, PELE_E), (dir_ - a * 0.98, pe - a * 0.13, PELE_E), (esq + a * 0.36, pe, PELE), (dir_ - a * 0.36, pe, PELE))
+    d += "".join(f'<ellipse cx="{px:.1f}" cy="{chao + a * 0.38:.1f}" rx="{a * 0.42:.1f}" ry="{a * 0.075:.1f}" fill="{sombra}"/>' for px, chao, _ in patas)
+    for px, chao, pele in patas:
+        d += mao(round(px, 1), round(chao, 1), a / 56, 0, pele) + _membro(f"M{px:.1f} {y + alto / 2 - 6:.1f} V{chao:.1f}", a * 0.25, pele)
     if com_cabeca:  # o pescoço, atrás da cabeça
         esq -= 16
     d += caixa(round(esq, 1), topo, round(dir_ - esq, 1), alto, PELE, PELE_P, round(alto * 0.3, 1), 2.8)
