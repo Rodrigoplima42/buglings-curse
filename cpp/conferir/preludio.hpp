@@ -21,6 +21,7 @@
 #include <vector>
 
 #include <cxxabi.h>
+#include <unistd.h>
 
 namespace conferir {
 
@@ -28,7 +29,18 @@ inline std::ostringstream tela;
 inline std::istringstream teclado;
 inline std::streambuf* saida_de_verdade = nullptr;
 
+#ifdef CONFERIR_STDOUT
+// O std::print não passa pelo cout: a saída padrão vira um arquivo, e as anotações vão para a de verdade.
+inline std::FILE* tela_do_c = nullptr;
+inline int saida_do_c = -1;
+#endif
+
 inline void inicio(const char* digitado) {
+#ifdef CONFERIR_STDOUT
+    saida_do_c = dup(1);
+    tela_do_c = std::tmpfile();
+    dup2(fileno(tela_do_c), 1);
+#endif
     saida_de_verdade = std::cout.rdbuf(tela.rdbuf());
     teclado.str(digitado);
     std::cin.rdbuf(teclado.rdbuf());
@@ -73,13 +85,29 @@ template <typename T> std::string mostrar(const T& v) {
     }
 }
 
+inline std::string mostrar(std::string_view s) { return entre('"', std::string(s)); }
+
 inline void anotar(int id, const std::string& texto) {
+#ifdef CONFERIR_STDOUT
+    std::string tudo = '\x01' + std::to_string(id) + '\x02' + texto + '\x03';
+    if (write(saida_do_c, tudo.data(), tudo.size()) < 0) std::abort();
+    return;
+#endif
     std::ostream(saida_de_verdade) << '\x01' << id << '\x02' << texto << '\x03' << std::flush;
 }
 
 /** O que saiu na tela desde a última vez. */
 inline void saida(int id) {
-    anotar(id, tela.str());
+    std::string do_c;
+#ifdef CONFERIR_STDOUT
+    std::fflush(stdout);
+    std::rewind(tela_do_c);
+    for (int c; (c = std::fgetc(tela_do_c)) != EOF;) do_c += static_cast<char>(c);
+    if (ftruncate(fileno(tela_do_c), 0) != 0) std::abort();
+    std::rewind(tela_do_c);
+    lseek(1, 0, SEEK_SET);
+#endif
+    anotar(id, tela.str() + do_c);
     tela.str("");
 }
 

@@ -72,6 +72,13 @@ CPP = re.compile(
     re.VERBOSE | re.MULTILINE,
 )
 
+# Na apostila de C++ avançado aparecem mais palavras da linguagem. Ficam só lá, para a outra não mudar.
+CPP_AVANCADO = re.compile(
+    CPP.pattern.replace("|".join(PALAVRAS_CPP.split()), "|".join(PALAVRAS_CPP.split() + """alignas alignof co_await co_return co_yield concept consteval
+    constinit decltype final mutable noexcept requires static_assert thread_local typename union""".split())),
+    re.VERBOSE | re.MULTILINE,
+)
+
 PALAVRAS_GO = """break case chan const continue default defer else fallthrough for func go goto if import interface iota map package range return
 select struct switch type var true false nil"""
 TIPOS_GO = """any bool byte comparable error float32 float64 int int8 int16 int32 int64 rune string uint uint8 uint16 uint32 uint64"""
@@ -450,7 +457,7 @@ ELIXIR = re.compile(
     re.VERBOSE | re.MULTILINE,
 )
 
-LINGUAGENS = {"Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR}
+LINGUAGENS = {"Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "C++ avançado": CPP_AVANCADO, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR}
 
 
 def lingua(codigo, linguagem):

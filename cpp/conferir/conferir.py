@@ -1,6 +1,7 @@
 """Compila e roda os exemplos de C++ da apostila, e compara com o resultado escrito depois do //.
 
 Quem o chama é o conferir.py da raiz: conferir.py cpp [capítulos] [--erros]. Precisa do g++, com C++20.
+A apostila de C++ avançado também o usa: com --mais e um cabeçalho, ele o põe antes de cada exemplo e passa para o C++23.
 
 Confere, dentro de cada seção:
     2 + 2                  // 4                    uma linha sem ; é uma expressão, e a nota é o valor
@@ -8,6 +9,8 @@ Confere, dentro de cada seção:
     v.at(9)                // std::out_of_range    a exceção
     int n = "oi";          // não compila          precisa ser recusada pelo compilador ou pelo ligador
     v[9]                   // indefinido           precisa compilar, e o g++ avisa ou o programa cai com as verificações ligadas
+    lancar();              // cai                  precisa compilar e derrubar o programa na hora
+    m.lock();              // trava                precisa compilar e não acabar em 2 segundos
 e a saída inteira, quando ela vem em comentários depois de uma linha em branco. O comentário "// digitado: Ana 20" é o que
 a pessoa digita. Os outros comentários aparecem no fim, para ninguém achar que foram conferidos.
 
@@ -24,15 +27,17 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 VERIFICACOES = "-fsanitize=undefined -fno-sanitize=null,integer-divide-by-zero -fsanitize-trap=undefined -D_GLIBCXX_ASSERTIONS"
-OPCOES = f"-std=c++20 -Wall -Wextra -Wno-unused -Wno-unused-parameter -Wno-sign-compare -ftrivial-auto-var-init=pattern {VERIFICACOES} -fdiagnostics-plain-output".split()
+MAIS = Path(sys.argv[sys.argv.index("--mais") + 1]).resolve() if "--mais" in sys.argv else None
+MARCAS = ("não compila", "indefinido", "cai", "trava")
+OPCOES = f"-std=c++{23 if MAIS else 20} -Wall -Wextra -Wno-unused -Wno-unused-parameter -Wno-sign-compare -ftrivial-auto-var-init=pattern {VERIFICACOES} -fdiagnostics-plain-output".split()
 
 LITERAIS = re.compile(r"""(?<=\d)'(?=\d)|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])'|'\\.'""")
-CONTROLE = r"(?:if|for|while|switch|do|try|else|return|delete|throw|using|namespace|struct|class|enum|template)\b"
+CONTROLE = r"(?:if|for|while|switch|do|try|else|return|delete|throw|using|namespace|struct|class|enum|union|template)\b"
 FUNCAO = re.compile(rf"(?!{CONTROLE})[^=;{{(]*(?:operator\W+)?\([^;{{]*\)[^;{{]*\{{.*\}}\s*$", re.S)
 ANUNCIO = re.compile(rf"(?!{CONTROLE})[\w:<>,]+[&*]?\s+[\w:]+\(([^()]*)\)(?:\s*const)?;\s*$")
 PARAMETRO = re.compile(r"\s*(?:const\s+)?(?:int|double|char|bool|std::[\w<>:]+|[A-Z]\w*)\b[&*]*(?:\s+\w+)?\s*$")
 VARIAVEL = re.compile(rf"(?:(?:static|inline|const|constexpr)\s+)*(?!{CONTROLE})(?:[\w:]+(?:<.*?>+)?)\s*[&*]*\s+[&*]?(\w+)\s*(?:=|\{{|\(|;|\[)")
-TIPO = re.compile(r"(?:template\s*<.*?>\s*)?(?:struct|class|enum class|enum|namespace)\s+(\w+)", re.S)
+TIPO = re.compile(r"(?:template\s*<.*?>\s*)?(?:struct|class|enum class|enum|union|namespace)\s+(\w+)", re.S)
 
 
 @dataclass
@@ -40,7 +45,7 @@ class Peca:
     linhas: list
     nota: str = ""
     saida: list = field(default_factory=list)
-    retiradas: dict = field(default_factory=dict)  # {linha dentro da peça: "não compila" ou "indefinido"}
+    retiradas: dict = field(default_factory=dict)  # {linha dentro da peça: uma das MARCAS}
 
     @property
     def mascara(self):
@@ -53,7 +58,7 @@ class Peca:
     @property
     def fora_do_main(self):
         m = self.mascara.strip()
-        if re.match(r"(?:template|namespace|struct|class|enum)\b|using\s+\w+\s*=", m) or FUNCAO.match(m):
+        if re.match(r"(?:template|namespace|struct|class|enum|union|constinit)\b|using\s+\w+\s*=", m) or FUNCAO.match(m):
             return True
         a = ANUNCIO.match(m)
         return bool(a) and all(PARAMETRO.match(p) for p in a[1].split(",") if p.strip())
@@ -126,11 +131,11 @@ def pecas(linhas):
         peca, fundo = Peca([]), 0
         while True:
             codigo, nota = separar(linhas[i])
-            if nota in ("não compila", "indefinido"):
+            if nota in MARCAS:
                 peca.retiradas[len(peca.linhas)] = nota
             elif nota and peca.nota:
                 comuns.append(peca.nota)
-            if nota not in ("não compila", "indefinido"):
+            if nota not in MARCAS:
                 peca.nota = nota or peca.nota
             peca.linhas.append(codigo)
             m = sem_literais(codigo)
@@ -198,9 +203,9 @@ def compilar(pasta, nome, texto, *opcoes):
     return r.returncode, [l.split(": ", 1)[1] for l in r.stderr.splitlines() if re.search(r"(error|warning|undefined reference)", l) and ": " in l]
 
 
-def rodar(programa):
+def rodar(programa, espera=5):
     try:
-        r = subprocess.run([programa], capture_output=True, text=True, timeout=5)
+        r = subprocess.run([programa], capture_output=True, text=True, timeout=espera)
     except subprocess.TimeoutExpired:
         return None, "não termina"
     return r.returncode, r.stdout
@@ -239,6 +244,12 @@ def conferir(pasta, numero, secao, lista, digitado):
                 recados.append(f"{trecho}\n      " + "\n      ".join(m for m in mensagens if "warning" not in m))
                 if not codigo:
                     problemas.append(f"{trecho}\n      compilou")
+            elif marca in ("cai", "trava"):
+                indefinidos += 1
+                codigo, mensagens = compilar(pasta, nome, texto)
+                fim = rodar(pasta / nome, 2)[0] if not codigo else 0
+                if codigo or fim != (-6 if marca == "cai" else None):  # -6 é o std::terminate
+                    problemas.append(f"{trecho}\n      {marca}? " + ("não compilou: " + "; ".join(mensagens) if codigo else f"terminou com {fim}"))
             else:
                 indefinidos += 1
                 codigo, mensagens = compilar(pasta, nome, texto, "-O1", "-include", str(AQUI / "cerca.hpp"))
@@ -250,12 +261,12 @@ def conferir(pasta, numero, secao, lista, digitado):
 
 
 def main():
-    capitulos, so = Path(sys.argv[1]), [a for a in sys.argv[2:] if a != "--erros"]
+    capitulos, so = Path(sys.argv[1]), [a for a in sys.argv[2:] if re.fullmatch(r"\d\d", a)]
     arquivos = [a for a in sorted(capitulos.glob("*.md")) if not so or a.name[:2] in so]
     lista = [p for a in arquivos for p in programas(a)]
     with tempfile.TemporaryDirectory() as t:
         pasta = Path(t)
-        (pasta / "preludio.hpp").write_text((AQUI / "preludio.hpp").read_text(encoding="utf-8"), encoding="utf-8")
+        (pasta / "preludio.hpp").write_text((MAIS.read_text(encoding="utf-8") if MAIS else "") + (AQUI / "preludio.hpp").read_text(encoding="utf-8"), encoding="utf-8")
         # Já traduzido, o prelúdio não é lido de novo a cada exemplo. O -O1 é dos indefinidos, e precisa de outra tradução.
         partes = [["g++", *OPCOES, *o, "-x", "c++-header", str(pasta / "preludio.hpp"), "-o", str(pasta / "preludio.hpp.gch" / n)] for o, n in (([], "a"), (["-O1"], "b"))]
         (pasta / "preludio.hpp.gch").mkdir()
@@ -276,7 +287,7 @@ def main():
         for c in comuns:
             print(f"seção {secao}: comentário comum, não conferido: {c}")
     soma = [sum(r[i] for r in resultados) for i in range(3)]
-    print(f"{len(lista)} programas, {soma[0]} resultados conferidos, {soma[1]} linhas que não compilam, {soma[2]} indefinidas, {ruins} problemas")
+    print(f"{len(lista)} programas, {soma[0]} resultados conferidos, {soma[1]} linhas que não compilam, {soma[2]} indefinidas ou que caem, {ruins} problemas")
     sys.exit(1 if ruins else 0)
 
 

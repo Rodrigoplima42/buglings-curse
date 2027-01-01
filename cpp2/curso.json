@@ -1,0 +1,15 @@
+{
+  "linguagem": "C++ avançado",
+  "curso": "cpplings2",
+  "autor": "Rodrigoplima42",
+  "ano": 2027,
+  "repositorio": "https://github.com/Rodrigoplima42/cpplings2",
+  "subtitulo": "A teoria dos 80 exercícios do cpplings2, com desenhos",
+  "versao": "Os exemplos foram conferidos no Linux, com o g++ 16 e o C++23. O curso pede o g++ 14 ou mais novo.",
+  "pdf": "avançado/apostila-cpp-avancado.pdf",
+  "exercicios": 80,
+  "pratica": "programas quebrados ou incompletos, que você conserta e vê funcionar na hora",
+  "exemplos": "É a continuação da apostila de C++: conta com classes, referências, ponteiros e lambdas. O que vem depois do `//`, em verde, é o resultado da linha. Uma linha sem `;` é uma expressão, e mostra quanto ela vale. Alguns recados são avisos: `não compila`, `cai`, para o que derruba o programa, `trava`, para o que espera para sempre, e `indefinido`, quando o C++ não garante nada.",
+  "exemplo": "std::string(3, 'x')        // \"xxx\"\nstd::println(\"Oi\");        // Oi\nstd::vector<int>()[0]      // indefinido",
+  "marca": "A maçã espetada"
+}

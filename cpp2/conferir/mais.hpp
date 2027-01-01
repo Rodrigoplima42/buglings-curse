@@ -1,0 +1,27 @@
+// O que os exemplos de C++ avançado usam a mais que os do básico.
+#define CONFERIR_STDOUT
+#include <any>
+#include <atomic>
+#include <barrier>
+#include <concepts>
+#include <condition_variable>
+#include <coroutine>
+#include <cstddef>
+#include <cstdlib>
+#include <cstring>
+#include <expected>
+#include <future>
+#include <generator>
+#include <latch>
+#include <list>
+#include <memory_resource>
+#include <mutex>
+#include <print>
+#include <queue>
+#include <ranges>
+#include <semaphore>
+#include <span>
+#include <string_view>
+#include <thread>
+#include <type_traits>
+#include <variant>
