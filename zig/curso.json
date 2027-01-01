@@ -1,0 +1,13 @@
+{
+  "linguagem": "Zig",
+  "curso": "ziglings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/ziglings",
+  "subtitulo": "A teoria dos 100 exercícios do ziglings, com desenhos",
+  "versao": "Os exemplos foram conferidos no Zig 0.17.1, e o curso pede o 0.17. A linguagem ainda muda de uma versão para outra.",
+  "pdf": "basico/apostila-zig.pdf",
+  "exemplos": "O que vem depois de `//`, em verde, é o valor da linha, o que ela mostra ou o erro que ela dá. `alocador`, `io` e `print` já existem em todos. Uma saída de várias linhas vem no fim.",
+  "exemplo": "7 / 2                        // 3\nprint(\"{d}\\n\", .{2 + 2});   // 4\nconst n: u8 = 300;           // não compila",
+  "marca": "A lâmpada quebrada"
+}

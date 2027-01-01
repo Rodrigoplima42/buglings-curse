@@ -458,9 +458,26 @@ ELIXIR = re.compile(
 )
 
 # Um arquivo de idioma: as chaves, os textos e os números.
+PALAVRAS_ZIG = """addrspace align allowzero and anyframe asm break callconv catch comptime const continue defer else enum errdefer error export
+extern false fn for if inline linksection noalias noinline nosuspend null opaque or orelse packed pub resume return struct suspend switch test
+threadlocal true try undefined union unreachable var volatile while"""
+
+# A classe é uma função embutida, como @intCast, ou um nome com maiúscula. Uma linha que começa com \\\\ é texto puro.
+ZIG = re.compile(
+    r"""
+    (?P<r>//.*)
+    |(?P<t>\\\\.*|@?"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+')
+    |(?P<c>@[A-Za-z]\w*|(?<![\w])[A-Z](?:\w*[a-z]\w*)?\b)
+    |(?P<n>\b0[xbo][\da-fA-F_]+\b|\b\d[\d_]*(?:\.\d+)?\b)
+    |(?P<k>(?<!\.)\b(?:[iu]\d+|[iu]size|f16|f32|f64|f80|f128|bool|void|type|anytype|anyerror|anyopaque|noreturn|comptime_int|comptime_float|c_int|c_uint|c_long)\b)
+    |(?P<p>(?<!\.)\b(?:PALAVRAS)\b)
+    """.replace("PALAVRAS", "|".join(PALAVRAS_ZIG.split())),
+    re.VERBOSE | re.MULTILINE,
+)
+
 YAML = re.compile(r"""(?P<r>\#.*)|(?P<t>"(?:\\.|[^"\\\n])*")|(?P<k>[\w-]+:(?=\s|$))|(?P<n>\b\d+\b)""", re.MULTILINE)
 
-LINGUAGENS = {"Rails": RUBY, "YAML": YAML, "Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "C++ avançado": CPP_AVANCADO, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR, "análise de dados": PYTHON}
+LINGUAGENS = {"Rails": RUBY, "YAML": YAML, "Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "C++ avançado": CPP_AVANCADO, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR, "análise de dados": PYTHON, "Zig": ZIG}
 
 
 PEDACO_ERB = re.compile(r"<%[=#]?[\s\S]*?%>")
@@ -493,7 +510,7 @@ def lingua(codigo, linguagem):
         return "Terminal" if codigo.startswith("$ ") else "Makefile" if codigo.startswith("# Makefile") else linguagem
     if linguagem == "Rails":  # o console, o terminal e o HTML que sai de uma página
         return "Terminal" if codigo.startswith("$ ") else "HTML" if codigo.startswith("<") else linguagem
-    if linguagem == "Rust avançado":
+    if linguagem in ("Rust avançado", "Zig"):
         return "Terminal" if codigo.startswith("$ ") else linguagem
     if linguagem == "Regex":  # um padrão com textos ou Python, que não levam etiqueta, e os outros lugares em que se usa regex
         if codigo.startswith("$ "):
