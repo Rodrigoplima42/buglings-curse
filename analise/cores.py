@@ -1,0 +1,19 @@
+"""As cores da apostila de análise de dados, tiradas do logo do pandalings."""
+
+AZUL, AZUL_E, AZUL_M, AZUL_C = "#2F4A7D", "#1E3159", "#4A6FB5", "#DCE6F7"
+PELO, PELO_E, PRETO, PRETO_E, PRETO_C = "#FFFDF7", "#8F8A85", "#2B2A33", "#121117", "#4A4854"
+ROSA, IRIS = "#FF9EA8", "#3A2317"
+BAMBU, BAMBU_E, BAMBU_M, BAMBU_C = "#7CC04B", "#2C5A1C", "#B9E68A", "#E4F5D2"
+FOLHA = "#4E9433"
+MEL, MEL_E, MEL_C = "#FFC94D", "#B57A0A", "#FFF0C2"
+MADEIRA, MADEIRA_E, MADEIRA_C = "#D9B382", "#85602F", "#F5E7D2"
+CINZA, CINZA_E = "#ECEEF1", "#B4BCC6"
+VERDE = "#2F7D32"
+PAPEL, PAPEL_E = "#F7F9F2", "#D5DDC7"
+
+# O papel de cada uma nas peças de base/traco.py.
+BORDA = PAPEL_E
+DESTAQUE, DESTAQUE_E = MEL, MEL_E
+MAQUINA, MAQUINA_M, MAQUINA_E = AZUL_M, AZUL, AZUL_E
+CERTO = VERDE
+FIO = MADEIRA_E

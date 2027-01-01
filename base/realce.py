@@ -457,7 +457,7 @@ ELIXIR = re.compile(
     re.VERBOSE | re.MULTILINE,
 )
 
-LINGUAGENS = {"Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "C++ avançado": CPP_AVANCADO, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR}
+LINGUAGENS = {"Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "C++ avançado": CPP_AVANCADO, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR, "análise de dados": PYTHON}
 
 
 def lingua(codigo, linguagem):

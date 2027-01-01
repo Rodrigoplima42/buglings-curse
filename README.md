@@ -1,6 +1,6 @@
 # Apostilas do buglings
 
-São 31 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
+São 32 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
 
 ## Básico
 
@@ -31,6 +31,7 @@ São 31 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler 
 | [lunarlings](https://github.com/Rodrigoplima42/lunarlings), de Lua | [apostila-lua.pdf](pdf/basico/apostila-lua.pdf) |
 | [rubylings](https://github.com/Rodrigoplima42/rubylings), de Ruby | [apostila-ruby.pdf](pdf/basico/apostila-ruby.pdf) |
 | [elixlings](https://github.com/Rodrigoplima42/elixlings), de Elixir | [apostila-elixir.pdf](pdf/basico/apostila-elixir.pdf) |
+| [pandalings](https://github.com/Rodrigoplima42/pandalings), de Análise de dados | [apostila-analise-de-dados.pdf](pdf/basico/apostila-analise-de-dados.pdf) |
 
 ## Avançado
 
@@ -60,7 +61,7 @@ python3 montar.py python     # gera o PDF, em uns 15 segundos
 
 Para os outros, troque `python` por `csharp`, `java`, `cpp`, `go`, `cobol`, `rust`, `c`, `bash`, `sql`, `javascript`,
 `typescript`, `webassembly`, `php`, `kotlin`, `git`, `poo`, `asm`, `arm`, `regex`, `web`,
-`algoritmos`, `lua`, `ruby`, `elixir`, `csharp2`, que é o C# avançado, `java2`, o Java avançado, `python2`, o Python avançado, `c2`, o C avançado, `rust2`, o Rust avançado, ou `cpp2`, o C++ avançado. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
+`algoritmos`, `lua`, `ruby`, `elixir`, `analise`, que é a de análise de dados, `csharp2`, que é o C# avançado, `java2`, o Java avançado, `python2`, o Python avançado, `c2`, o C avançado, `rust2`, o Rust avançado, ou `cpp2`, o C++ avançado. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
 conferir os exemplos dos dois de C#, também do SDK do .NET 10; os dos dois de Java, do JDK 25; os dos dois de C++ e os dos dois de C, do g++ e do gcc no
 Linux (foram conferidos na versão 16; os de C avançado usam também o `make`); os de Go, do Go 1.27; os de COBOL, do GnuCOBOL 3.2; os dos dois de Rust, do Rust 1.88 ou
 mais novo (foram conferidos no 1.101); e os de Bash, do Bash 5 no Linux (foram conferidos no 5.3). Os de SQL usam o
@@ -76,6 +77,8 @@ Assembly ARM, do `binutils` e do `gcc` para `aarch64-linux-gnu`, com a bibliotec
 GNU grep, do GNU sed e do Node (foram conferidos no 3.12, no 4.10 e no 26.13). Os de
 HTML, CSS e JS rodam no mesmo Chrome que faz o PDF (foram conferidos no 159). Os de Algoritmos, só do Python. Os de Lua, do Lua 5.5.
 Os de Ruby, do Ruby 3.4 ou mais novo (foram conferidos no 4.0). Os de Elixir, do Elixir 1.20 ou mais novo (foram conferidos no 1.20.5, com o Erlang 27).
+Os de análise de dados, do NumPy, do pandas 3 e do matplotlib (foram conferidos no 2.5, no 3.0 e no 3.11). O matplotlib e o pandas também
+são precisos para montar essa apostila, porque os gráficos dela são desenhados por eles.
 
 Menos no Python básico, no de Algoritmos e nos dois de C#, dá para conferir só alguns capítulos, com `python3 conferir.py java 05 06`. Com `--erros`,
 aparece o que o compilador disse em cada linha marcada com `não compila`.
@@ -177,9 +180,14 @@ No Elixir, o `#` mostra o valor da linha, como o `inspect` o escreve, ou o que a
 `MatchError`, marca o que derruba o programa. `não compila` marca o que o Elixir recusa, e `o Elixir avisa`, o módulo que compila
 com um aviso: um módulo sem essa marca não pode dar nenhum.
 
+No de análise de dados, o `#` mostra o valor da linha, como o `print` o escreve. Uma tabela vem nas linhas de baixo. O nome de um
+erro, como `KeyError`, marca o que derruba o programa, e `aviso:`, o que só avisa. `[tabela nome]`, com as colunas e as linhas
+embaixo, aparece na página e vira um DataFrame, e um bloco que começa com `# nome.csv` vira um arquivo. Os arquivos de `dados/` são
+cópias dos do curso.
+
 Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol/`, `rust/`, `c/`, `bash/`,
 `sql/`, `javascript/`, `typescript/`, `webassembly/`, `php/`, `kotlin/`,
-`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/`, `lua/`, `ruby/`, `elixir/`, `csharp2/`, `java2/`, `python2/`, `c2/`, `rust2/` ou `cpp2/`:
+`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/`, `lua/`, `ruby/`, `elixir/`, `analise/`, `csharp2/`, `java2/`, `python2/`, `c2/`, `rust2/` ou `cpp2/`:
 
 - `capitulos/`: o texto, um arquivo por capítulo. Veio da teoria e dos cabeçalhos dos exercícios do curso, mas é
   uma cópia: mudar lá não muda aqui, nem o contrário. Uma seção extra se escreve `## +75 Título`, com o número da que
@@ -187,7 +195,7 @@ Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol
 - `desenhos.py`: os desenhos. O texto chama cada um com `[desenho nome] legenda`.
 - `mascote.py`: a cobra, o tubarão, o javali, o dinossauro, o caranguejo e o ouriço (o filhote e o adulto de cada um), a marmota, o mamute, a
   tartaruga, o esquilo, a abelha, a coruja, a aranha, o elefante, a foca, a preguiça, o
-  camaleão, a formiga, o tatu, a zebra, o pato, o ratinho, a oncinha, a raposinha ou o axolote, com as formas do logo.
+  camaleão, a formiga, o tatu, a zebra, o pato, o ratinho, a oncinha, a raposinha, o axolote ou o panda, com as formas do logo.
 - `cores.py` e `tema.css`: as cores do logo, para os desenhos e para as páginas.
 - `curso.json`: o nome, a pasta do PDF (`basico` ou `avançado`), os créditos e as frases que mudam de um curso para o outro. `exercicios` diz quantos são, quando
   não são 100, e `pratica`, como eles são.
@@ -202,7 +210,7 @@ que parte os exemplos em comandos, serve às conferências de PHP e de Kotlin. O
 
 Crie uma pasta como a `csharp/`, com os mesmos arquivos. Em `base/realce.py`, ensine a colorir a linguagem nova. Para
 conferir os exemplos, o `conferir.py` sabe rodar Python, C#, Java, C++, Go, COBOL, Rust, C, Bash, SQL, JavaScript,
-TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly, Regex, HTML, CSS, Lua, Ruby e Elixir: outra linguagem precisa do seu próprio jeito.
+TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly, Regex, HTML, CSS, Lua, Ruby, Elixir e a análise de dados com pandas: outra linguagem precisa do seu próprio jeito.
 
 ## Licença
 

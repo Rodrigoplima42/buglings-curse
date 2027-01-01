@@ -1,0 +1,14 @@
+{
+  "linguagem": "análise de dados",
+  "curso": "pandalings",
+  "autor": "Rodrigoplima42",
+  "ano": 2027,
+  "repositorio": "https://github.com/Rodrigoplima42/pandalings",
+  "subtitulo": "A teoria dos 100 exercícios do pandalings, com NumPy, pandas e matplotlib",
+  "versao": "Os exemplos foram conferidos no Python 3.15, com NumPy 2.5, pandas 3.0 e matplotlib 3.11. O curso pede o Python 3.12 e o pandas 3. Os dados são inventados.",
+  "pdf": "basico/apostila-analise-de-dados.pdf",
+  "pratica": "programas quebrados ou incompletos, que você conserta e vê funcionar na hora",
+  "exemplos": "É preciso já saber o básico de Python: funções, listas e dicionários. O que vem depois do `#`, em verde, é o resultado, e uma tabela sai embaixo da linha que a mostra. Do capítulo 2 em diante, todos contam com estas três linhas no começo:",
+  "exemplo": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nnp.array([3, 5]) * 2      # [ 6 10]",
+  "marca": "O bambu quebrado"
+}
