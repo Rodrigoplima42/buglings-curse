@@ -1,0 +1,41 @@
+/* As cores saem do logo do c_lings2: o roxo do fundo, o verde escuro do dinossauro e o laranja dos espinhos. */
+:root {
+  --faixa: #6c4bb0; --sobre-faixa: #dfd2f8; --marcador: #6c4bb0;
+  --numero: #5a3a9e; --codigo: #135a54;
+  --papel: #f9f6fe; --papel-escuro: #d3c7ea;
+  --palavra: #6a3fb8; --texto: #a04a0c; --classe: #0f6f80; --resultado: #23774f;
+}
+
+.capa .colecao, .abertura h1 { color: #ffffff; }
+
+/* A legenda daqui tem uma linha a mais que as outras. */
+.frente h1 { margin-bottom: 4mm; }
+.frente .tema { margin-top: 3.5mm; margin-bottom: 1mm; }
+.legenda { gap: 0.3mm 8mm; margin-top: 1mm; }
+.legenda svg { max-height: 13.5mm; }
+.creditos { margin-top: 2mm; padding-top: 2mm; }
+.sumario section { margin-bottom: 3mm; }
+
+/* O nome dos blocos que não são de C. */
+pre[data-lingua] { padding-top: 4.4mm; }
+pre[data-lingua]::before {
+  content: attr(data-lingua); float: right; margin: -4.4mm 0 0; padding: 0 2mm; border-radius: 0 0 1.6mm 1.6mm;
+  background: #e3e6ec; color: #3d4657; font: 700 7.5pt/4mm Nunito; letter-spacing: 0.02em;
+}
+pre + pre { margin-top: 2.4mm; }
+
+/* O número da seção fica na palma de uma pegada de dinossauro, com as garras de fora. */
+.secao h2 { min-height: 20mm; padding-top: 4mm; margin-bottom: 0.5mm; } /* as garras precisam caber no título, senão a quebra de página as corta */
+.secao + .secao { margin-top: calc(10mm - var(--aperto, 0) * 2mm); }
+.secao h2 > i { height: 14.5mm; top: 5.6mm; padding-top: 0; color: #fff; background: none; }
+.secao h2 > i::before {
+  content: ""; position: absolute; left: 50%; top: -4.9mm; width: 14.4mm; height: 20mm; margin-left: -7.2mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 200'%3E%3Cg stroke-linejoin='round' stroke-width='5'%3E%3Cpath d='M57 44 L72 4 L87 44 Z M7 66 L4 16 L40 54 Z M137 66 L140 16 L104 54 Z' fill='%23fff8e8' stroke='%2305201f'/%3E%3Cpath d='M72 196 C34 196 14 172 16 142 C17 130 21 120 28 112 C12 92 2 56 20 46 C36 38 50 62 57 88 C52 62 52 30 72 30 C92 30 92 62 87 88 C94 62 108 38 124 46 C142 56 132 92 116 112 C123 120 127 130 128 142 C130 172 110 196 72 196 Z' fill='%231f7f76' stroke='%2305201f'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
+
+/* As 83 seções precisam caber em uma folha só do sumário. */
+.sumario a.linha { line-height: 1.32; }

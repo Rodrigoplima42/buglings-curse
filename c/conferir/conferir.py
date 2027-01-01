@@ -13,6 +13,12 @@ a pessoa digita. Os outros comentários aparecem no fim, para ninguém achar que
 uma memória não devolvida também são problemas.
 
 Os blocos de uma seção formam um programa só. Quando um deles repete um nome, começa outro programa.
+
+Serve também à apostila de C avançado, que passa mais cabeçalhos com --mais. Nela há blocos que são arquivos:
+    // soma.h                                      a primeira linha do bloco diz o nome, e um bloco pode ter vários
+    int total;             // não liga             compila, mas o ligador recusa
+    $ gcc -c soma.c                                um comando, rodado na pasta desses arquivos, com o que ele mostra embaixo
+Os arquivos de uma seção são compilados juntos, e as notas das linhas com printf são comparadas, na ordem, com o que saiu.
 """
 
 import re
@@ -34,7 +40,7 @@ LUGAR = re.compile(r"(?:o \S+, )?n[ao] (?:pilha|heap|área fixa)$")  # diz onde 
 
 LITERAIS = re.compile(r""""(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+'""")
 CONTROLE = r"(?:if|for|while|switch|do|else|return|goto|sizeof|case|default)\b"
-TIPOS = r"(?:(?:static|const|unsigned|signed|struct|union|enum)\s+)*(?!" + CONTROLE + r")(?:void|bool|char|short|int|long long|long|float|double|unsigned|FILE|\w+_t|va_list|[A-Z]\w*)\b(?:\s+const\b)?"
+TIPOS = r"(?:(?:static|extern|inline|volatile|_Thread_local|const|unsigned|signed|struct|union|enum)\s+)*(?!" + CONTROLE + r")(?:(?<=struct )\w+|atomic_\w+|void|bool|char|short|int|long long|long|float|double|unsigned|FILE|\w+_t|va_list|[A-Z]\w*)\b(?:\s+const\b)?"
 FUNCAO = re.compile(rf"{TIPOS}[\s*]+\w+\([^;{{]*\)\s*\{{.*\}}\s*$", re.S)
 ANUNCIO = re.compile(rf"{TIPOS}[\s*]+\w+\([^;{{]*\);\s*$")
 VARIAVEL = re.compile(rf"{TIPOS}[\s*]*(?=[\s*(]).*;\s*$", re.S)
@@ -65,7 +71,7 @@ class Peca:
     @property
     def fora_do_main(self):
         m = self.mascara
-        return self.global_ or m.startswith("#define") or bool(FUNCAO.match(m) or ANUNCIO.match(m) or (TIPO.match(m) and not re.match(r"(?:struct|union|enum) \w+ \w+", m)))
+        return self.global_ or m.startswith(("#define", "static ", "typedef ", "_Static_assert")) or bool(FUNCAO.match(m) or ANUNCIO.match(m) or (TIPO.match(m) and not re.match(r"(?:struct|union|enum) \w+ \w+", m)))
 
     @property
     def expressao(self):
@@ -165,7 +171,9 @@ def pecas(linhas):
             m = sem_literais(codigo)
             fundo += sum(m.count(c) for c in ABERTAS) - sum(m.count(c) for c in FECHADAS)
             i += 1
-            if i >= len(linhas) or codigo.startswith("#") or (fundo == 0 and not linhas[i].startswith((" ", "}"))):
+            if codigo.endswith("\\"):  # uma macro continua na linha de baixo
+                continue
+            if i >= len(linhas) or (codigo.startswith("#") and fundo == 0) or (fundo == 0 and not linhas[i].startswith((" ", "}"))):
                 break
         if len(peca.linhas) > 1 and peca.nota and separar(linhas[i - 1])[1] != peca.nota:
             comuns.append(peca.nota)
@@ -178,6 +186,8 @@ def programas(arquivo):
     """Uma lista de (seção, peças, digitado, comentários comuns). Blocos da mesma seção se juntam enquanto não repetem um nome."""
     lista, nomes = [], set()
     for secao, bloco in codigos(arquivo):
+        if de_arquivo(bloco):
+            continue
         novas, digitado, comuns = pecas(bloco)
         daqui = set().union(*(p.nomes for p in novas if p.codigo().strip())) if novas else set()
         if lista and lista[-1][0] == secao and not nomes & daqui and not digitado:
@@ -188,6 +198,86 @@ def programas(arquivo):
             lista.append((secao, novas, digitado, comuns))
             nomes = daqui
     return lista
+
+
+ARQUIVO = re.compile(r"(?://|#) ((?:\w+\.[ch])|Makefile)$")
+
+
+def de_arquivo(bloco):
+    """Um bloco que não é um trecho de programa: arquivos com nome, ou comandos do terminal."""
+    return bool(ARQUIVO.match(bloco[0])) or bloco[0].startswith("$ ")
+
+
+def projetos(arquivo):
+    """{seção: [blocos de arquivos e de terminal]}."""
+    daqui = {}
+    for secao, bloco in codigos(arquivo):
+        if de_arquivo(bloco):
+            daqui.setdefault(secao, []).append(bloco)
+    return daqui
+
+
+def conferir_projeto(pasta, blocos):
+    """Os arquivos de uma seção, compilados juntos, e os comandos que os usam. Devolve (certos, recusas, problemas, recados)."""
+    pasta.mkdir()
+    certos, recusas, problemas, recados, marcas, esperado, arquivos = 0, 0, [], [], [], [], {}
+    ambiente = {"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8", "HOME": str(pasta)}
+
+    def juntar(com=None):
+        for nome, linhas in arquivos.items():
+            (pasta / nome).write_text("\n".join(c for n, (c, marca) in enumerate(linhas) if not marca or (nome, n) == com) + "\n", encoding="utf-8")
+        fontes = [n for n in arquivos if n.endswith(".c")]
+        return subprocess.run(["gcc", "-std=gnu17", "-O0", "-Wall", "-Wextra", "-fdiagnostics-plain-output", *fontes, "-o", "programa_conferido"], capture_output=True, text=True, cwd=pasta, env=ambiente)
+
+    for bloco in blocos:
+        if bloco[0].startswith("$ "):
+            continue
+        for linha in bloco:
+            if m := ARQUIVO.match(linha):
+                nome = m[1]
+                arquivos[nome] = []
+                continue
+            codigo, nota = separar(linha) if nome != "Makefile" else (linha, "")
+            marca = nota if nota in ("não compila", "não liga") else ""
+            if marca:
+                marcas.append((nome, len(arquivos[nome]), marca, codigo.strip()))
+            elif nota and "printf" in codigo:
+                esperado.append(nota)
+            elif nota:
+                recados.append(f"comentário comum, não conferido: {nota}")
+            arquivos[nome].append((codigo, marca))
+    if any("int main(" in c for linhas in arquivos.values() for c, _ in linhas):
+        for nome, n, marca, codigo in marcas:
+            r, recusas = juntar((nome, n)), recusas + 1
+            recados.append(f"{codigo}\n      " + r.stderr.strip().replace("\n", "\n      "))
+            if not r.returncode or ("ld returned" in r.stderr) != (marca == "não liga"):
+                problemas.append(f"{codigo}\n      era para ser: {marca}\n      {r.stderr}")
+        r = juntar()
+        if r.returncode or r.stderr:
+            problemas.append("os arquivos não compilaram limpos:\n" + r.stderr)
+        else:
+            saiu = subprocess.run([pasta / "programa_conferido"], capture_output=True, text=True, cwd=pasta, timeout=5).stdout.splitlines()
+            certos += len(esperado)
+            if saiu != esperado:
+                problemas.append(f"os arquivos\n      escrito: {esperado}\n      obtido:  {saiu}")
+    for bloco in blocos:
+        if not bloco[0].startswith("$ "):
+            continue
+        if not arquivos:
+            recados.append("comandos não rodados: " + " ; ".join(l[2:] for l in bloco if l.startswith("$ ")))
+            continue
+        pedidos = []
+        for linha in bloco:
+            if linha.startswith("$ "):
+                pedidos.append((linha[2:], []))
+            else:
+                pedidos[-1][1].append(linha)
+        for comando, saida in pedidos:
+            r = subprocess.run(["bash", "-c", comando], capture_output=True, text=True, cwd=pasta, env=ambiente, timeout=20)
+            certos += 1
+            if (r.stdout + r.stderr).splitlines() != saida:
+                problemas.append(f"$ {comando}\n      escrito: {saida}\n      obtido:  {(r.stdout + r.stderr).splitlines()}")
+    return certos, recusas, problemas, recados
 
 
 def fonte(lista, com=None):
@@ -292,18 +382,27 @@ def conferir(pasta, numero, lista, digitado):
 
 
 def main():
-    capitulos, so = Path(sys.argv[1]), [a for a in sys.argv[2:] if a != "--erros"]
+    opcoes = sys.argv[2:]
+    mais = Path(opcoes.pop(opcoes.index("--mais") + 1)).read_text(encoding="utf-8") if "--mais" in opcoes else ""
+    capitulos, so = Path(sys.argv[1]), [a for a in opcoes if not a.startswith("--")]
     arquivos = [a for a in sorted(capitulos.glob("*.md")) if not so or a.name[:2] in so]
     lista = [p for a in arquivos for p in programas(a)]
     with tempfile.TemporaryDirectory() as t:
         pasta = Path(t)
-        (pasta / "preludio.h").write_text((AQUI / "preludio.h").read_text(encoding="utf-8"), encoding="utf-8")
+        (pasta / "preludio.h").write_text((AQUI / "preludio.h").read_text(encoding="utf-8") + mais, encoding="utf-8")
         subprocess.run(["gcc", "-std=gnu17", "-O1", "-Wall", "-c", str(AQUI / "apoio.c"), "-o", str(pasta / "apoio.o")], check=True)
         with ThreadPoolExecutor(4) as varios:
             resultados = list(varios.map(lambda p: conferir(pasta, p[0], *p[1][1:3]), enumerate(lista)))
+        juntos = [(secao, conferir_projeto(pasta / f"projeto{secao}", blocos)) for a in arquivos for secao, blocos in projetos(a).items()]
     ruins = 0
     for (secao, *_), (*_, problemas, recados) in zip(lista, resultados):
         for r in recados if "--erros" in sys.argv else ():
+            print(f"seção {secao}: {r}")
+        for p in problemas:
+            ruins += 1
+            print(f"seção {secao}: PROBLEMA: {p}")
+    for secao, (_, _, problemas, recados) in juntos:
+        for r in recados if "--erros" in sys.argv else [r for r in recados if r.startswith("com")]:
             print(f"seção {secao}: {r}")
         for p in problemas:
             ruins += 1
@@ -312,6 +411,8 @@ def main():
         for c in comuns:
             print(f"seção {secao}: comentário comum, não conferido: {c}")
     soma = [sum(r[i] for r in resultados) for i in range(4)]
+    soma[0] += sum(r[0] for _, r in juntos)
+    soma[1] += sum(r[1] for _, r in juntos)
     print(f"{len(lista)} programas, {soma[0]} resultados conferidos, {soma[1]} linhas que não compilam, {soma[2]} com aviso, {soma[3]} indefinidas, {ruins} problemas")
     sys.exit(1 if ruins else 0)
 

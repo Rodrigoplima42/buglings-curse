@@ -1,6 +1,6 @@
 # Apostilas do buglings
 
-São 28 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
+São 29 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
 
 ## Básico
 
@@ -41,6 +41,7 @@ Para quem já fez o curso básico da mesma linguagem.
 | [sharplings2](https://github.com/Rodrigoplima42/sharplings2), de C# avançado | [apostila-csharp-avancado.pdf](pdf/avan%C3%A7ado/apostila-csharp-avancado.pdf) |
 | [javalings2](https://github.com/Rodrigoplima42/javalings2), de Java avançado | [apostila-java-avancado.pdf](pdf/avan%C3%A7ado/apostila-java-avancado.pdf) |
 | [snakelings2](https://github.com/Rodrigoplima42/snakelings2), de Python avançado | [apostila-python-avancado.pdf](pdf/avan%C3%A7ado/apostila-python-avancado.pdf) |
+| [c_lings2](https://github.com/Rodrigoplima42/c_lings2), de C avançado | [apostila-c-avancado.pdf](pdf/avan%C3%A7ado/apostila-c-avancado.pdf) |
 
 ## Sobre as apostilas
 
@@ -57,9 +58,9 @@ python3 montar.py python     # gera o PDF, em uns 15 segundos
 
 Para os outros, troque `python` por `csharp`, `java`, `cpp`, `go`, `cobol`, `rust`, `c`, `bash`, `sql`, `javascript`,
 `typescript`, `webassembly`, `php`, `kotlin`, `git`, `poo`, `asm`, `arm`, `regex`, `web`,
-`algoritmos`, `lua`, `ruby`, `elixir`, `csharp2`, que é o C# avançado, `java2`, o Java avançado, ou `python2`, o Python avançado. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
-conferir os exemplos dos dois de C#, também do SDK do .NET 10; os dos dois de Java, do JDK 25; os de C++ e os de C, do g++ e do gcc no
-Linux (foram conferidos na versão 16); os de Go, do Go 1.27; os de COBOL, do GnuCOBOL 3.2; os de Rust, do Rust 1.88 ou
+`algoritmos`, `lua`, `ruby`, `elixir`, `csharp2`, que é o C# avançado, `java2`, o Java avançado, `python2`, o Python avançado, ou `c2`, o C avançado. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
+conferir os exemplos dos dois de C#, também do SDK do .NET 10; os dos dois de Java, do JDK 25; os de C++ e os dos dois de C, do g++ e do gcc no
+Linux (foram conferidos na versão 16; os de C avançado usam também o `make`); os de Go, do Go 1.27; os de COBOL, do GnuCOBOL 3.2; os de Rust, do Rust 1.88 ou
 mais novo (foram conferidos no 1.101); e os de Bash, do Bash 5 no Linux (foram conferidos no 5.3). Os de SQL usam o
 SQLite que vem com o Python (foram conferidos no 3.54). Os de JavaScript e os de TypeScript precisam do Node 26 (foram
 conferidos no 26.13). Os de TypeScript, também do TypeScript 7, que a conferência procura em
@@ -96,6 +97,9 @@ No Rust, são `panic`, para o que derruba o programa, e `o rustc avisa`, para o 
 
 No C, são `o gcc avisa`, para o que compila com um aviso, e `indefinido`, como no C++. A conferência também acusa um
 exemplo que pede memória e não devolve, que escreve fora do pedaço pedido ou que o usa depois do `free`.
+
+No C avançado, um bloco com `// nome.c`, `// nome.h` ou `# Makefile` vira arquivos: os da seção são compilados um a um e juntados.
+`não liga` marca a linha que o ligador recusa, e um bloco que começa com `$ ` roda no terminal, na pasta desses arquivos.
 
 No Bash, são `erro:`, para o que sai pela saída de erros, `(nada)`, para um comando que não mostra nada, e `por exemplo`,
 para um valor que muda a cada vez, como o número de um processo. Cada seção roda como um script só, em uma pasta vazia,
@@ -166,19 +170,19 @@ com um aviso: um módulo sem essa marca não pode dar nenhum.
 
 Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol/`, `rust/`, `c/`, `bash/`,
 `sql/`, `javascript/`, `typescript/`, `webassembly/`, `php/`, `kotlin/`,
-`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/`, `lua/`, `ruby/`, `elixir/`, `csharp2/`, `java2/` ou `python2/`:
+`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/`, `lua/`, `ruby/`, `elixir/`, `csharp2/`, `java2/`, `python2/` ou `c2/`:
 
 - `capitulos/`: o texto, um arquivo por capítulo. Veio da teoria e dos cabeçalhos dos exercícios do curso, mas é
   uma cópia: mudar lá não muda aqui, nem o contrário. Uma seção extra se escreve `## +75 Título`, com o número da que
   vem depois.
 - `desenhos.py`: os desenhos. O texto chama cada um com `[desenho nome] legenda`.
-- `mascote.py`: a cobra, o tubarão e o javali (o filhote e o adulto de cada um), o ouriço, a marmota, o mamute, o caranguejo, o dinossauro, a
+- `mascote.py`: a cobra, o tubarão, o javali e o dinossauro (o filhote e o adulto de cada um), o ouriço, a marmota, o mamute, o caranguejo, a
   tartaruga, o esquilo, a abelha, a coruja, a aranha, o elefante, a foca, a preguiça, o
   camaleão, a formiga, o tatu, a zebra, o pato, o ratinho, a oncinha, a raposinha ou o axolote, com as formas do logo.
 - `cores.py` e `tema.css`: as cores do logo, para os desenhos e para as páginas.
 - `curso.json`: o nome, a pasta do PDF (`basico` ou `avançado`), os créditos e as frases que mudam de um curso para o outro. `exercicios` diz quantos são, quando
   não são 100, e `pratica`, como eles são.
-- `conferir/`, em todos menos no Python básico e no de Algoritmos: o programa que compila e roda os exemplos. O `conferir.py` o chama sozinho. O de `csharp2/` usa o de `csharp/`, e o de `java2/`, o de `java/`.
+- `conferir/`, em todos menos no Python básico e no de Algoritmos: o programa que compila e roda os exemplos. O `conferir.py` o chama sozinho. O de `csharp2/` usa o de `csharp/`, o de `java2/`, o de `java/`, e o de `c2/`, o de `c/`.
 
 Em `base/` está o que serve para todas: o visual, as letras, as peças dos desenhos e as cores do código. O `exemplos.py`,
 que parte os exemplos em comandos, serve às conferências de PHP e de Kotlin. O
