@@ -70,7 +70,7 @@ class Conferidor
       elsif esperado
         notas.delete(fim)
         @certos += 1
-        obtido = saiu.empty? ? valor.inspect : tela.lines(chomp: true).last.to_s.rstrip
+        obtido = saiu.empty? ? mostrar(valor) : tela.lines(chomp: true).last.to_s.rstrip
         obtido = tela.chomp if saiu.lines.size > 1
         @problemas << "#{trecho}\n      escrito: #{esperado}\n      obtido:  #{obtido}" if obtido != esperado
         tela = +"" unless saiu.empty?
@@ -95,6 +95,8 @@ class Conferidor
     @soltos.concat(notas.values)
   end
 
+  def mostrar(valor) = valor.inspect
+
   def rodar(trecho, linha)
     $stdout = StringIO.new
     valor = Timeout.timeout(10) { eval(trecho, @escopo, "exemplo", linha) }
@@ -105,6 +107,8 @@ class Conferidor
     $stdout = STDOUT
   end
 end
+
+return unless $PROGRAM_NAME == __FILE__ # a conferência de Rails usa só as classes
 
 mostrar_erros = ARGV.delete("--erros")
 pasta, *quais = ARGV

@@ -1,0 +1,15 @@
+{
+  "linguagem": "Rails",
+  "curso": "railings",
+  "exercicios": 80,
+  "autor": "Rodrigoplima42",
+  "ano": 2027,
+  "repositorio": "https://github.com/Rodrigoplima42/railings",
+  "subtitulo": "A teoria dos 80 exercícios do railings, com desenhos",
+  "versao": "Os exemplos foram conferidos no Rails 8.1, com o Ruby 4.0. O curso pede o Ruby 3.4 ou mais novo.",
+  "pdf": "basico/apostila-rails.pdf",
+  "pratica": "arquivos quebrados ou incompletos de um mesmo app, que você conserta e vê funcionar na hora",
+  "exemplos": "É preciso já saber o básico de Ruby. Um código com um nome no canto vai naquele arquivo, e os comentários dele são explicações. Sem nome, ele é do console: o que vem depois do `#` é o resultado, ou o erro. Muitos usam estes quatro trens, todos já gravados:",
+  "exemplo": "Trem.pluck(:nome)     # [\"Norte\", \"Sul\", \"Expresso\", \"Litoral\"]\nTrem.find(1).cor      # \"azul\"\nTrem.find(99)         # ActiveRecord::RecordNotFound",
+  "marca": "A roda quebrada"
+}

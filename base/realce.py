@@ -457,7 +457,20 @@ ELIXIR = re.compile(
     re.VERBOSE | re.MULTILINE,
 )
 
-LINGUAGENS = {"Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "C++ avançado": CPP_AVANCADO, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR, "análise de dados": PYTHON}
+# Um arquivo de idioma: as chaves, os textos e os números.
+YAML = re.compile(r"""(?P<r>\#.*)|(?P<t>"(?:\\.|[^"\\\n])*")|(?P<k>[\w-]+:(?=\s|$))|(?P<n>\b\d+\b)""", re.MULTILINE)
+
+LINGUAGENS = {"Rails": RUBY, "YAML": YAML, "Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "C++ avançado": CPP_AVANCADO, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR, "análise de dados": PYTHON}
+
+
+PEDACO_ERB = re.compile(r"<%[=#]?[\s\S]*?%>")
+
+
+def lingua_do_lugar(lugar):
+    """Na apostila de Rails, o nome do arquivo diz em que linguagem ele é."""
+    if lugar.endswith(".erb") or lugar in ("uma página", "um formulário"):
+        return "ERB"
+    return {"js": "JavaScript", "yml": "YAML"}.get(lugar.rpartition(".")[2], "Rails")
 
 
 def lingua(codigo, linguagem):
@@ -478,6 +491,8 @@ def lingua(codigo, linguagem):
         return "Terminal" if re.match(r"(?:nasm|cat|qemu|aarch64|echo|ls)[\w-]* ", codigo) else linguagem
     if linguagem == "C avançado":  # o código, o Makefile e os comandos
         return "Terminal" if codigo.startswith("$ ") else "Makefile" if codigo.startswith("# Makefile") else linguagem
+    if linguagem == "Rails":  # o console, o terminal e o HTML que sai de uma página
+        return "Terminal" if codigo.startswith("$ ") else "HTML" if codigo.startswith("<") else linguagem
     if linguagem == "Rust avançado":
         return "Terminal" if codigo.startswith("$ ") else linguagem
     if linguagem == "Regex":  # um padrão com textos ou Python, que não levam etiqueta, e os outros lugares em que se usa regex
@@ -541,7 +556,20 @@ def _pagina(codigo):
     return saida + colorir(codigo[fim:], "HTML")
 
 
+def _erb(codigo):
+    """Uma página do Rails: HTML, com Ruby dentro das marcas."""
+    saida, fim = "", 0
+    for m in PEDACO_ERB.finditer(codigo):
+        abre = re.match(r"<%[=#]?", m[0])[0]
+        dentro = f'<span class="r">{escape(m[0], quote=False)}</span>' if abre == "<%#" else f'<span class="p">{escape(abre)}</span>{colorir(m[0][len(abre):-2], "Ruby")}<span class="p">%&gt;</span>'
+        saida += colorir(codigo[fim : m.start()], "HTML") + dentro
+        fim = m.end()
+    return saida + colorir(codigo[fim:], "HTML")
+
+
 def colorir(codigo, linguagem, so_codigo=False):
+    if linguagem == "ERB":
+        return _erb(codigo)
     if linguagem == "PHP" and not so_codigo and re.search(r"<\?(?:php|=)", codigo):
         return _pagina(codigo)
     if linguagem == "Regex" and re.match("padrão ", codigo):

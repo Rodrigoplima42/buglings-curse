@@ -1,0 +1,27 @@
+pt-BR:
+  date: { formats: { default: "%d/%m/%Y" } }
+  number:
+    format: { delimiter: ".", separator: ",", precision: 2 }
+    currency:
+      format: { format: "%u %n", unit: "R$", delimiter: ".", separator: ",", precision: 2 }
+    percentage:
+      format: { delimiter: "", format: "%n%" }
+  errors:
+    format: "%{attribute} %{message}"
+    messages: &mensagens
+      blank: "não pode ficar em branco"
+      required: "precisa existir"
+      taken: "já está em uso"
+      invalid: "não é válido"
+      confirmation: "não é igual a %{attribute}"
+      inclusion: "não está na lista"
+      not_a_number: "não é um número"
+      not_an_integer: "precisa ser um número inteiro"
+      greater_than: "precisa ser maior que %{count}"
+      greater_than_or_equal_to: "precisa ser maior ou igual a %{count}"
+      too_long: "é longo demais (máximo: %{count} letras)"
+  activerecord:
+    errors:
+      messages:
+        record_invalid: "A validação falhou: %{errors}"
+        restrict_dependent_destroy: { has_many: "Existem %{record} ligados a este registro" }

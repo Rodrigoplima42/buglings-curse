@@ -1,0 +1,2 @@
+class ViagensController < ApplicationController
+end

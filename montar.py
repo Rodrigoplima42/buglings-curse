@@ -67,6 +67,8 @@ def ler_capitulo(arquivo):
             blocos.append(("separa", ""))
         elif re.match(r"\[(?:nova|usa|confere(?: \d)?|arquivo [^\]]+|pagina [^\]]+)\]", trecho):  # as páginas da apostila de HTML, CSS e JS: ver base/paginas.py
             blocos.append(("web", trecho))
+        elif re.fullmatch(r"\[em [^\]]+\]", trecho):  # o lugar do código que vem a seguir, como em [em config/routes.rb]
+            blocos.append(("em", trecho[4:-1]))
         elif trecho.startswith("[desenho "):
             blocos.append(("desenho", trecho))
         elif trecho.startswith("[tabela "):  # os dados com que um exemplo de SQL começa. Tabelas seguidas ficam lado a lado
@@ -122,6 +124,7 @@ class Apostila:
 
         self.desenhos = desenhos
         self.lingua = lambda codigo: realce.lingua(codigo, self.dados["linguagem"])
+        self.lingua_do_lugar = realce.lingua_do_lugar
         self.colorir = lambda codigo, lingua="": realce.colorir(codigo, lingua or self.lingua(codigo))
         self.capitulos = [ler_capitulo(a) for a in sorted((self.pasta / "capitulos").glob("*.md"))]
         self.paginas = {}  # {"s31": 58}, preenchido depois das provas
@@ -131,7 +134,7 @@ class Apostila:
 
     def blocos(self, lista):
         """Os blocos de uma seção. Na de POO, os de cada linguagem ficam em uma faixa da cor dela, com o nome na margem."""
-        saida, parte, self.cena = "", "", []
+        saida, parte, self.cena, self.lugar = "", "", [], ""
         for tipo, t in lista:
             if tipo == "parte":
                 saida += ("</div>" if parte else "") + f'<div class="parte" data-parte="{t}"><div class="nome"><b>{t}</b></div>'
@@ -146,6 +149,9 @@ class Apostila:
             if longas:
                 sys.exit(f"Linhas de código com mais de {COLUNAS} colunas:\n" + "\n".join(longas))
             self.cena.append((t, True))
+            if self.lugar:  # o nome do arquivo, no canto
+                lugar, self.lugar = self.lugar, ""
+                return f'<pre data-lingua="{escape(lugar)}">{self.colorir(t, self.lingua_do_lugar(lugar))}</pre>'
             if parte:
                 return f"<pre>{self.colorir(t, parte)}</pre>"
             lingua = self.lingua(t)  # a que não é a da apostila tem o nome escrito no canto
@@ -154,6 +160,9 @@ class Apostila:
         if tipo == "web":
             return self.web(t)
         if tipo == "separa":
+            return ""
+        if tipo == "em":
+            self.lugar = t
             return ""
         if tipo == "desenho":
             nome, _, legenda = t.removeprefix("[desenho ").partition("]")

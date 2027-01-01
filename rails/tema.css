@@ -1,0 +1,60 @@
+/* As cores saem do logo do railings: o vermelho do fundo, o azul do boné e o cinza do guaxinim. */
+:root {
+  --faixa: #b23a34; --sobre-faixa: #ffdcd3; --marcador: #d8343a;
+  --numero: #b02a28; --codigo: #2c5a99;
+  --papel: #fcf7f3; --papel-escuro: #e4d3c8;
+  --palavra: #b32a2a; --texto: #96500a; --classe: #2c5a99; --resultado: #23774f;
+}
+
+.capa .colecao, .abertura h1 { color: #ffffff; }
+
+/* A apresentação dos exemplos daqui é mais comprida. */
+.frente h1 { margin-bottom: 4mm; }
+.frente .tema { margin-top: 4mm; margin-bottom: 1mm; }
+.legenda { gap: 0.3mm 8mm; margin-top: 1mm; }
+.legenda svg { max-height: 14mm; }
+.creditos { margin-top: 2mm; padding-top: 2mm; }
+
+/* As 83 seções precisam caber em uma folha só do sumário. */
+.sumario section { margin-bottom: 2.6mm; }
+.sumario .cap { margin-bottom: 0.6mm; }
+.sumario a.linha { line-height: 1.3; }
+
+/* O nome do arquivo em que o código vai, ou da linguagem. */
+pre[data-lingua] { padding-top: 5mm; }
+pre[data-lingua]::before {
+  content: attr(data-lingua); float: right; margin: -5mm 0 0; padding: 0 2.2mm; border-radius: 0 0 1.6mm 1.6mm;
+  background: #dce8f7; color: #1e3a66; font: 700 8pt/4.4mm Nunito; letter-spacing: 0.01em;
+}
+pre[data-lingua="Terminal"]::before { background: #e3e6ec; color: #3d4657; }
+pre[data-lingua="HTML"]::before { background: #d2f0de; color: #185c3b; }
+pre .k { color: #7a3f8f; }
+pre + pre { margin-top: 2.4mm; }
+/* Uma página e o HTML que sai dela ficam juntos. */
+pre:has(+ pre[data-lingua="HTML"]) { break-after: avoid; }
+
+/* O número da seção fica na frente de uma locomotiva. */
+.secao h2 { min-height: 18.5mm; }
+.secao h2 > i {
+  width: 15mm; height: 17.4mm; top: 0.5mm; padding-top: 0; padding-bottom: 0.6mm; color: #1e3a66; font-size: 13.5pt;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 116'%3E%3Crect x='38' y='3' width='24' height='18' rx='3' fill='%233A3F4C' stroke='%2322252E' stroke-width='4'/%3E%3Cpath d='M16 84 H84 L96 110 H4 Z' fill='%23D8343A' stroke='%236E1218' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M30 88 L24 107 M50 88 V107 M70 88 L76 107' stroke='%236E1218' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='54' r='39' fill='%233F78BF' stroke='%231E3A66' stroke-width='4.500'/%3E%3Ccircle cx='50' cy='54' r='29' fill='%23FFF0C4' stroke='%231E3A66' stroke-width='3'/%3E%3Ccircle cx='15' cy='82' r='6.500' fill='%23FFD25A' stroke='%238A5A0C' stroke-width='3'/%3E%3Ccircle cx='85' cy='82' r='6.500' fill='%23FFD25A' stroke='%238A5A0C' stroke-width='3'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* As tabelas com que alguns exemplos começam. */
+.dados { display: flex; flex-wrap: wrap; gap: 3mm 7mm; align-items: flex-start; break-inside: avoid; break-after: avoid; }
+.dados table { width: auto; border-collapse: separate; border-spacing: 0; border: 0.5mm solid #1e3a66; border-radius: 2.2mm; font: 9pt/1.35 "JetBrains Mono"; }
+.dados caption { text-align: left; font: 600 11pt/1.2 Fredoka; color: #2c5a99; padding: 0 0 1mm 0.6mm; }
+.dados th { font: 700 8.8pt/1.35 "JetBrains Mono"; color: #fff; background: #3f78bf; padding: 0.8mm 2.6mm; }
+.dados tr:first-child th:first-child { border-top-left-radius: 1.7mm; }
+.dados tr:first-child th:last-child { border-top-right-radius: 1.7mm; }
+.dados td { padding: 0.65mm 2.6mm; border-top: 0.25mm solid var(--papel-escuro); line-height: 1.35; }
+.dados tr:nth-child(2) td { border-top: none; }
+.dados td.numero { text-align: right; }
+.dados td.nulo { color: #8a919c; }
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
+
+/* Uma seção não começa no pé da página, longe do primeiro exemplo. */
+.erra:has(+ pre) { break-after: avoid; }
+.secao > h2 + p:has(+ pre, + .dados, + p + pre, + figure), .secao > h2 + p + p:has(+ pre, + .dados, + figure) { break-after: avoid; break-inside: avoid; }
