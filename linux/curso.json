@@ -1,0 +1,15 @@
+{
+  "linguagem": "Linux",
+  "curso": "pinguinlings",
+  "autor": "Rodrigoplima42",
+  "ano": 2027,
+  "exercicios": 72,
+  "repositorio": "https://github.com/Rodrigoplima42/pinguinlings",
+  "subtitulo": "A teoria das 72 missões do pinguinlings, com desenhos",
+  "versao": "Os comandos foram conferidos no Fedora 45, com as mensagens em português.",
+  "pdf": "basico/apostila-linux.pdf",
+  "pratica": "missões que você cumpre no terminal, em uma máquina de treino que some ao fechar",
+  "exemplos": "O que vem depois do `$` é o que se digita, e as linhas de baixo são a resposta. Um comando sem nada embaixo não mostra nada: deu certo. O `#` no lugar do `$` é o terminal do root, e `...` marca um pedaço que ficou de fora. As datas e os números dos processos serão outros no seu.",
+  "exemplo": "$ mkdir fotos\n$ cat nada.txt\ncat: nada.txt: Arquivo ou diretório inexistente",
+  "marca": "O boneco de neve que derreteu"
+}

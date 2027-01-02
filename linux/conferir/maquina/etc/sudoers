@@ -1,0 +1,4 @@
+# Quem pode usar o sudo. Um % no começo quer dizer "o grupo".
+root    ALL=(ALL) ALL
+%wheel  ALL=(ALL) ALL
+%sudo   ALL=(ALL) ALL

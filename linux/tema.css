@@ -1,0 +1,39 @@
+/* As cores saem do logo do pinguinlings: o azul do pinguim, o vermelho do gorro e o amarelo do fundo. */
+:root {
+  --faixa: #1f3553; --sobre-faixa: #ffd95a; --marcador: #e4483b;
+  --numero: #b8342a; --codigo: #235a8f;
+  --papel: #f4f9fd; --papel-escuro: #cddfee;
+  --palavra: #b8342a; --texto: #9a5a08; --classe: #6a3fa8; --resultado: #41566b;
+}
+
+.capa .colecao, .abertura h1 { color: #fff; }
+
+/* A legenda daqui tem uma linha a mais que as outras. */
+.frente h1 { margin-bottom: 4mm; }
+.frente .tema { margin-top: 3.5mm; margin-bottom: 1mm; }
+.legenda { gap: 0.3mm 8mm; margin-top: 1mm; }
+.legenda svg { max-height: 14.5mm; }
+.creditos { margin-top: 2mm; padding-top: 2mm; }
+
+/* O cifrão do prompt não faz parte do comando. */
+pre .xk { color: #8a9bab; }
+pre .k { color: #235a8f; }
+pre + pre { margin-top: 2.4mm; }
+
+/* O número da seção fica no gorro do pinguim. */
+.secao h2 > i {
+  top: 0.8mm; width: 14.8mm; height: 15.4mm; padding: 0 0 1.2mm; color: #fff; font-size: 15pt;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 150'%3E%3Cpath d='M12 112 C8 44 36 22 72 22 C108 22 136 44 132 112 Z' fill='%23E4483B' stroke='%23A52B22' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M34 36 C26 56 24 78 25 104 M110 36 C118 56 120 78 119 104' fill='none' stroke='%23C5372C' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='4' y='106' width='136' height='34' rx='16' fill='%23FFF3E2' stroke='%23D9BE9A' stroke-width='5'/%3E%3Ccircle cx='72' cy='19' r='15' fill='%23FFF3E2' stroke='%23D9BE9A' stroke-width='5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Sem isto, um parágrafo que apresenta um código pode deixar uma linha sozinha na página seguinte. */
+.puxa { break-inside: avoid; }
+
+/* Um código que vem depois de "Onde se erra" fica com ele, e uma seção não começa no pé da página, longe do primeiro exemplo. */
+.erra:has(+ pre) { break-after: avoid; }
+.secao > h2 + p:has(+ pre, + p + pre, + figure), .secao > h2 + p + p:has(+ pre, + figure) { break-after: avoid; break-inside: avoid; }
+
+/* São 76 seções, em uma folha só. */
+.sumario section { margin-bottom: 3.4mm; }
+.sumario .cap { margin-bottom: 0.7mm; }
+.sumario a.linha { line-height: 1.33; }

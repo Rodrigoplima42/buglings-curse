@@ -174,6 +174,18 @@ BASH = re.compile(
     re.VERBOSE | re.MULTILINE,
 )
 
+# Na apostila de Linux, a palavra é o nome do programa, no começo, depois de um cano ou de um sudo, e a classe é uma variável.
+LINUX = re.compile(
+    r"""
+    (?P<r>(?<!\S)\#.*)
+    |(?P<t>'[^']*'|"[^"]*")
+    |(?P<c>\$\w+|\b[A-Z_]+(?==))
+    |(?P<p>(?:^[ ]*|(?<=\|\ )|(?<=&&\ )|(?<=sudo\ )|(?<=sudo\ -u\ maria\ )|(?<=LC_ALL=C\ ))[a-z~./][\w./~-]*(?!\S))
+    |(?P<k>(?<=\s)-{1,2}[A-Za-z0-9+][\w+-]*)
+    """,
+    re.VERBOSE | re.MULTILINE,
+)
+
 PALAVRAS_SQL = """ABORT ADD AFTER ALL ALTER ANALYZE AND AS ASC BEFORE BEGIN BETWEEN BY CASCADE CASE CAST CHECK COLUMN COMMIT CONFLICT CONSTRAINT CREATE
 CROSS CURRENT CURRENT_DATE CURRENT_TIMESTAMP DEFAULT DEFERRED DELETE DESC DISTINCT DO DROP EACH ELSE END EXCEPT EXISTS EXPLAIN FIRST FOLLOWING FOR FOREIGN FROM
 FULL GROUP HAVING IF IN INDEX INNER INSERT INTERSECT INTO IS JOIN KEY LAST LEFT LIKE LIMIT NOT NOTHING NULL NULLS OFFSET ON OR ORDER OUTER OVER
@@ -420,9 +432,9 @@ def do_padrao(codigo):
     return "\n".join(saida)
 
 
-def do_terminal(codigo):
-    """Os comandos depois de um cifrão, e o que eles mostram."""
-    return "\n".join(f'<span class="xk">$</span> {colorir(l[2:], "Bash")}' if l.startswith("$ ") else f'<span class="r">{escape(l, quote=False)}</span>' for l in codigo.split("\n"))
+def do_terminal(codigo, sinais=("$ ",), linguagem="Bash"):
+    """Os comandos depois de um cifrão, e o que eles mostram. Na apostila de Linux, depois de um # também: é o terminal do root."""
+    return "\n".join(f'<span class="xk">{l[0]}</span> {colorir(l[2:], linguagem)}' if l.startswith(sinais) else f'<span class="r">{escape(l, quote=False)}</span>' for l in codigo.split("\n"))
 
 
 PALAVRAS_RUBY = """alias and begin break case class def do else elsif end ensure extend false for if in include module next nil not or prepend
@@ -477,7 +489,7 @@ ZIG = re.compile(
 
 YAML = re.compile(r"""(?P<r>\#.*)|(?P<t>"(?:\\.|[^"\\\n])*")|(?P<k>[\w-]+:(?=\s|$))|(?P<n>\b\d+\b)""", re.MULTILINE)
 
-LINGUAGENS = {"Rails": RUBY, "YAML": YAML, "Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "C++ avançado": CPP_AVANCADO, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR, "análise de dados": PYTHON, "Zig": ZIG, "redes neurais": PYTHON}
+LINGUAGENS = {"Rails": RUBY, "YAML": YAML, "Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "C++ avançado": CPP_AVANCADO, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR, "análise de dados": PYTHON, "Zig": ZIG, "redes neurais": PYTHON, "Linux": LINUX}
 
 
 PEDACO_ERB = re.compile(r"<%[=#]?[\s\S]*?%>")
@@ -593,6 +605,8 @@ def colorir(codigo, linguagem, so_codigo=False):
         return do_padrao(codigo)
     if linguagem == "Terminal" and codigo.startswith("$ "):
         return do_terminal(codigo)
+    if linguagem == "Linux" and codigo.startswith("$ "):
+        return do_terminal(codigo, ("$ ", "# "), linguagem)
     saida, fim = [], 0
     for m in LINGUAGENS[linguagem].finditer(codigo):
         aberto = linguagem == "Bash" and m.lastgroup == "t" and "$" in m[0] and m[0][0] not in "'\\" and codigo[m.start() - 2 : m.start()] != "'\n"

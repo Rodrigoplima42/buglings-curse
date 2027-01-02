@@ -1,0 +1,4 @@
+export PATH=/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+export EDITOR=nano PAGER=less
+umask 022
+[ -n "$BASH_VERSION" ] && [ -f ~/.bashrc ] && . ~/.bashrc
