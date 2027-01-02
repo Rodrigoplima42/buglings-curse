@@ -477,7 +477,7 @@ ZIG = re.compile(
 
 YAML = re.compile(r"""(?P<r>\#.*)|(?P<t>"(?:\\.|[^"\\\n])*")|(?P<k>[\w-]+:(?=\s|$))|(?P<n>\b\d+\b)""", re.MULTILINE)
 
-LINGUAGENS = {"Rails": RUBY, "YAML": YAML, "Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "C++ avançado": CPP_AVANCADO, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR, "análise de dados": PYTHON, "Zig": ZIG}
+LINGUAGENS = {"Rails": RUBY, "YAML": YAML, "Python": PYTHON, "Python avançado": PYTHON, "C#": CSHARP, "C# avançado": CSHARP, "Java": JAVA, "Java avançado": JAVA, "C++": CPP, "C++ avançado": CPP_AVANCADO, "Go": GO, "COBOL": COBOL, "Rust": RUST, "Rust avançado": RUST_AVANCADO, "C": C, "C avançado": C, "Makefile": BASH, "Bash": BASH, "SQL": SQL, "JavaScript": JAVASCRIPT, "TypeScript": TYPESCRIPT, "WAT": WAT, "CHIP-8": CHIP8, "Terminal": BASH, "PHP": PHP, "HTML": HTML, "CSS": CSS, "Kotlin": KOTLIN, "Git": GIT, "Assembly x64": ASM_X64, "Assembly ARM": ASM_ARM, "Regex": PYTHON, "Algoritmos": PYTHON, "Lua": LUA, "Ruby": RUBY, "Elixir": ELIXIR, "análise de dados": PYTHON, "Zig": ZIG, "redes neurais": PYTHON}
 
 
 PEDACO_ERB = re.compile(r"<%[=#]?[\s\S]*?%>")

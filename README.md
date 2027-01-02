@@ -1,6 +1,6 @@
 # Apostilas do buglings
 
-São 34 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
+São 35 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler ou imprimir. Os exercícios ficam nos cursos.
 
 ## Básico
 
@@ -34,6 +34,7 @@ São 34 apostilas em PDF, uma para cada curso: a teoria, com desenhos, para ler 
 | [pandalings](https://github.com/Rodrigoplima42/pandalings), de Análise de dados | [apostila-analise-de-dados.pdf](pdf/basico/apostila-analise-de-dados.pdf) |
 | [railings](https://github.com/Rodrigoplima42/railings), de Rails | [apostila-rails.pdf](pdf/basico/apostila-rails.pdf) |
 | [ziglings](https://github.com/Rodrigoplima42/ziglings), de Zig | [apostila-zig.pdf](pdf/basico/apostila-zig.pdf) |
+| [neurolings](https://github.com/Rodrigoplima42/neurolings), de Redes neurais | [apostila-redes-neurais.pdf](pdf/basico/apostila-redes-neurais.pdf) |
 
 ## Avançado
 
@@ -63,7 +64,7 @@ python3 montar.py python     # gera o PDF, em uns 15 segundos
 
 Para os outros, troque `python` por `csharp`, `java`, `cpp`, `go`, `cobol`, `rust`, `c`, `bash`, `sql`, `javascript`,
 `typescript`, `webassembly`, `php`, `kotlin`, `git`, `poo`, `asm`, `arm`, `regex`, `web`,
-`algoritmos`, `lua`, `ruby`, `elixir`, `analise`, que é a de análise de dados, `rails`, `zig`, `csharp2`, que é o C# avançado, `java2`, o Java avançado, `python2`, o Python avançado, `c2`, o C avançado, `rust2`, o Rust avançado, ou `cpp2`, o C++ avançado. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
+`algoritmos`, `lua`, `ruby`, `elixir`, `analise`, que é a de análise de dados, `rails`, `zig`, `neuro`, que é a de redes neurais, `csharp2`, que é o C# avançado, `java2`, o Java avançado, `python2`, o Python avançado, `c2`, o C avançado, `rust2`, o Rust avançado, ou `cpp2`, o C++ avançado. Precisa do Python 3.12 ou mais novo, do Chrome ou Chromium e do `poppler-utils`. Para
 conferir os exemplos dos dois de C#, também do SDK do .NET 10; os dos dois de Java, do JDK 25; os dos dois de C++ e os dos dois de C, do g++ e do gcc no
 Linux (foram conferidos na versão 16; os de C avançado usam também o `make`); os de Go, do Go 1.27; os de COBOL, do GnuCOBOL 3.2; os dos dois de Rust, do Rust 1.88 ou
 mais novo (foram conferidos no 1.101); e os de Bash, do Bash 5 no Linux (foram conferidos no 5.3). Os de SQL usam o
@@ -82,6 +83,7 @@ Os de Ruby, do Ruby 3.4 ou mais novo (foram conferidos no 4.0). Os de Elixir, do
 Os de análise de dados, do NumPy, do pandas 3 e do matplotlib (foram conferidos no 2.5, no 3.0 e no 3.11). O matplotlib e o pandas também
 são precisos para montar essa apostila, porque os gráficos dela são desenhados por eles. Os de Rails, do Ruby, do Node e do Rails, que
 a conferência procura na pasta do railings, ao lado desta, e depois nas gems instaladas (foram conferidos no Rails 8.1). Os de Zig, do Zig 0.17 (foram conferidos no 0.17.1).
+Os de redes neurais, só do NumPy (foram conferidos no 2.5).
 
 Menos no Python básico, no de Algoritmos e nos dois de C#, dá para conferir só alguns capítulos, com `python3 conferir.py java 05 06`. Com `--erros`,
 aparece o que o compilador disse em cada linha marcada com `não compila`.
@@ -198,9 +200,13 @@ No Zig, o `//` mostra o valor da linha ou o que ela põe na tela. As marcas são
 mensagem, e `vaza`, para a memória que não foi devolvida. Um exemplo sem essa marca não pode vazar nada. Os blocos `test` rodam com o
 `zig test`, um bloco que começa com `// nome.zig` é um arquivo inteiro, e um com `$ ` roda no terminal, na pasta dele.
 
+Nas redes neurais, o `#` mostra o valor da linha ou o que ela imprime, e há o nome do erro e `aviso:`. O `np` já existe em todos os exemplos, e
+`pecas.py` é uma cópia do arquivo do curso. As curvas, os acertos e os nomes inventados dos desenhos são de treinos de verdade:
+`python3 neuro/conferir/medir.py` treina as redes em poucos segundos e guarda tudo em `neuro/medidas.json`.
+
 Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol/`, `rust/`, `c/`, `bash/`,
 `sql/`, `javascript/`, `typescript/`, `webassembly/`, `php/`, `kotlin/`,
-`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/`, `lua/`, `ruby/`, `elixir/`, `analise/`, `rails/`, `zig/`, `csharp2/`, `java2/`, `python2/`, `c2/`, `rust2/` ou `cpp2/`:
+`git/`, `poo/`, `asm/`, `arm/`, `regex/`, `web/`, `algoritmos/`, `lua/`, `ruby/`, `elixir/`, `analise/`, `rails/`, `zig/`, `neuro/`, `csharp2/`, `java2/`, `python2/`, `c2/`, `rust2/` ou `cpp2/`:
 
 - `capitulos/`: o texto, um arquivo por capítulo. Veio da teoria e dos cabeçalhos dos exercícios do curso, mas é
   uma cópia: mudar lá não muda aqui, nem o contrário. Uma seção extra se escreve `## +75 Título`, com o número da que
@@ -208,7 +214,7 @@ Cada curso tem a sua pasta, `python/`, `csharp/`, `java/`, `cpp/`, `go/`, `cobol
 - `desenhos.py`: os desenhos. O texto chama cada um com `[desenho nome] legenda`.
 - `mascote.py`: a cobra, o tubarão, o javali, o dinossauro, o caranguejo e o ouriço (o filhote e o adulto de cada um), a marmota, o mamute, a
   tartaruga, o esquilo, a abelha, a coruja, a aranha, o elefante, a foca, a preguiça, o
-  camaleão, a formiga, o tatu, a zebra, o pato, o ratinho, a oncinha, a raposinha, o axolote, o panda, o guaxinim ou a lagartixa, com as formas do logo.
+  camaleão, a formiga, o tatu, a zebra, o pato, o ratinho, a oncinha, a raposinha, o axolote, o panda, o guaxinim, a lagartixa ou o polvo, com as formas do logo.
 - `cores.py` e `tema.css`: as cores do logo, para os desenhos e para as páginas.
 - `curso.json`: o nome, a pasta do PDF (`basico` ou `avançado`), os créditos e as frases que mudam de um curso para o outro. `exercicios` diz quantos são, quando
   não são 100, e `pratica`, como eles são.
@@ -223,9 +229,13 @@ que parte os exemplos em comandos, serve às conferências de PHP e de Kotlin. O
 
 Crie uma pasta como a `csharp/`, com os mesmos arquivos. Em `base/realce.py`, ensine a colorir a linguagem nova. Para
 conferir os exemplos, o `conferir.py` sabe rodar Python, C#, Java, C++, Go, COBOL, Rust, C, Bash, SQL, JavaScript,
-TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly, Regex, HTML, CSS, Lua, Ruby, Rails, Elixir, Zig e a análise de dados com pandas: outra linguagem precisa do seu próprio jeito.
+TypeScript, WebAssembly, PHP, Kotlin, Git, Assembly, Regex, HTML, CSS, Lua, Ruby, Rails, Elixir, Zig, a análise de dados com pandas e as redes neurais com NumPy: outra linguagem precisa do seu próprio jeito.
 
 ## Licença
 
 [MIT](LICENSE), como os cursos. Pode copiar, imprimir, mudar e distribuir, mantendo o aviso de licença. As letras têm outra
 licença, também livre, a SIL OFL: está em `base/letras/OFL.txt`.
+
+Os números escritos à mão da apostila de redes neurais (`neuro/conferir/dados/digitos.npz`) vêm do conjunto
+[Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80), de E. Alpaydin e C. Kaynak (1998), do UCI, com licença
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

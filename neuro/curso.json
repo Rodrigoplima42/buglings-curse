@@ -1,0 +1,15 @@
+{
+  "linguagem": "redes neurais",
+  "curso": "neurolings",
+  "autor": "Rodrigoplima42",
+  "ano": 2026,
+  "repositorio": "https://github.com/Rodrigoplima42/neurolings",
+  "subtitulo": "A teoria dos 150 exercícios do neurolings, com desenhos",
+  "versao": "Exemplos conferidos no Python 3.15, com o NumPy 2.5. Os números à mão são do Optical Recognition of Handwritten Digits, de E. Alpaydin e C. Kaynak (UCI, 1998), com licença CC BY 4.0.",
+  "pdf": "basico/apostila-redes-neurais.pdf",
+  "exercicios": 150,
+  "pratica": "programas quebrados ou incompletos, que você conserta até a rede aprender",
+  "exemplos": "É preciso saber o básico de Python. O que vem depois de `#`, em verde, é o valor da linha ou o que ela mostra. `np`, o NumPy, já existe em todos, e `pecas.py` é o arquivo do curso com as peças já feitas.",
+  "exemplo": "x = np.array([1, 2, 3])\nx * 2                  # [2 4 6]\nprint(x.mean())        # 2.0",
+  "marca": "O polvo tonto"
+}
